@@ -1,67 +1,40 @@
-# ZorphDark Design System (`DESIGN-SYSTEM.md`)
+# ZorphDark Design System
 
-Single source of truth for ZorphDark's visual identity, distilled from `archive/redesign/` mockups and locked via **Zelenia Design Studio (`brand-discovery`)**.
+Visual identity source of truth for ZorphDark (`lang="es"`).
 
-## 1. Brand Personality & Anti-Slop Anchor
+## Identity & Layout
 
-- **Archetype**: Nocturnal literary micro-essay & speculative reflection blog (`lang="es"`).
-- **3 Personality Words**: Nocturnal · Contemplative · Crisp.
-- **3 Anti-Attributes**:
-  - Not a cluttered magazine / CMS layout (no sidebars, no ad widgets, no meta clutter).
-  - Not neon cyberpunk dark mode (no pure `#000000` with screaming green).
-  - Not a generic SaaS card grid (no heavy bordered boxes or elevated glass cards around posts).
+- **Tone**: Nocturnal · Contemplative · Crisp. No sidebars, ad clutter, pure `#000`, neon accents, or boxed card grids.
+- **Layout**: Deep slate-navy canvas with darkened hero backdrop fading seamlessly into a single `max-width: 38rem` reading lane; `1px` hairline dividers between posts; right-aligned epigraph `<blockquote>` + `.cite-author`; sage-green solely for links, `#tags`, and tag titles; minimal `zD` monogram header.
 
-## 2. Visual Signature & Layout Rhythm
+## Color Tokens (`src/styles/tokens.css`)
 
-1. Deep slate-navy canvas fading seamlessly from darkened atmospheric hero photography into the reading surface.
-2. Single-column centered reading lane (`max-width: 38rem`) with generous vertical rhythm and `1px` horizontal hairline dividers between posts.
-3. Right-aligned epigraph `<blockquote>` + muted `.cite-author` attribution directly beneath article titles.
-4. Restrained botanical sage-green as the sole accent color for inline links, `#tags`, and tag archive headings.
-5. Whisper-quiet chrome: circular `zD` outline monogram top-left, understated top-right navigation, and a subtle share action aligned opposite `#tags`.
+Single CSS source of truth — zero hex literals elsewhere.
 
-## 3. Color Palette Tokens (`src/styles/tokens.css`)
+| Token | Value | Role |
+| :--- | :--- | :--- |
+| `--zd-bg-canvas` | `#071017` | Page background |
+| `--zd-bg-surface` | `#0d1b26` | Hero / dialog surface |
+| `--zd-bg-subtle` | `#112230` | Hover / code fill |
+| `--zd-border-hairline` | `#1f3242` | Dividers & strokes |
+| `--zd-border-strong` | `#355066` | Focus / interactive borders |
+| `--zd-text-primary` | `#e6edf3` | Copy & headings (~15.8:1 AAA) |
+| `--zd-text-secondary` | `#94a7b8` | Meta, dates, attributions (~7.4:1 AAA) |
+| `--zd-text-muted` | `#7e93a6` | Captions / placeholders (~5.7:1 AA+) |
+| `--zd-accent-sage` | `#7dd390` | Links, `#tags`, focus ring (~10.6:1 AAA) |
+| `--zd-accent-sage-hover` | `#9ee4ad` | Hover / active (~12.8:1 AAA) |
+| `--zd-focus-ring` | `#7dd390` | Keyboard focus ring |
 
-All color values live **exclusively** in `src/styles/tokens.css`. Zero hex literals are allowed in component templates, stylesheets, or TypeScript modules.
+## Typography (Google Fonts, SIL OFL, `display=swap`)
 
-| Token | Role | Value | WCAG Contrast on Canvas (`#071017`) |
-| :--- | :--- | :--- | :--- |
-| `--zd-bg-canvas` | Primary page background | `#071017` | — |
-| `--zd-bg-surface` | Elevated / hero / dialog surface | `#0d1b26` | — |
-| `--zd-bg-subtle` | Hover / code block fill | `#112230` | — |
-| `--zd-border-hairline` | Dividers & outline strokes | `#1f3242` | Decorative / subtle |
-| `--zd-border-strong` | Focus / interactive outline | `#355066` | UI component |
-| `--zd-text-primary` | Body copy & headings | `#e6edf3` | ~15.8:1 (AAA) |
-| `--zd-text-secondary` | Epigraph authors, dates, meta | `#94a7b8` | ~7.4:1 (AAA) |
-| `--zd-text-muted` | Subtle captions / placeholders | `#7e93a6` | ~5.7:1 (AA+) |
-| `--zd-accent-sage` | Inline links, `#tags`, tag title | `#7dd390` | ~10.6:1 (AAA) |
-| `--zd-accent-sage-hover` | Link hover / active | `#9ee4ad` | ~12.8:1 (AAA) |
-| `--zd-focus-ring` | Keyboard focus ring | `#7dd390` | ~10.6:1 (AAA) |
+- **Display (`--zd-font-display`)**: `Instrument Serif` (400 regular/italic) — titles `>= 2rem`, hero/article `<h1>`, tag headings.
+- **Body/UI (`--zd-font-sans`)**: `Hanken Grotesk` (400/500/600) — prose (`1.0625rem`, `line-height: 1.72`), nav/meta/buttons `>= 1rem`.
+- **Mono (`--zd-font-mono`)**: `JetBrains Mono` (400/500) — `<code>`, `<pre>`, `<kbd>`, `<samp>` only.
+- Use `font-size-adjust: from-font` with generic fallbacks for CLS = 0. Touch targets `>= 44×44px`.
 
-## 4. Typography (Google Fonts — SIL OFL)
+## Media, Motion & Voice
 
-- **Display / Titles (`--zd-font-display`)**: **`Instrument Serif`** (400 regular & italic).
-  - Reserve for display titles (`>= 2rem`), hero/article `<h1>`, and tag headers (`#ciencia-ficcion`). Keep italic emphasis sparse.
-- **Body & UI (`--zd-font-sans`)**: **`Hanken Grotesk`** (400 / 500 / 600).
-  - Crisp, legible geometric sans for body prose, navigation, metadata, buttons, and footer.
-- **Code / Technical Blocks (`--zd-font-mono`)**: **`JetBrains Mono`** (400 / 500).
-  - Used **exclusively** inside `<code>`, `<pre>`, `<kbd>`, and `<samp>`. Never for decorative uppercase badges.
-- **Loading & Fallback Calibration**:
-  - Load via Google Fonts with `display=swap` and `<link rel="preconnect">`.
-  - Apply `font-size-adjust: from-font` on body/display families with clean generic fallbacks (`Georgia, serif`, `sans-serif`, `monospace`) to maintain CLS = 0.
-- **Scale & Readability**:
-  - Navigation links, metadata labels, and buttons use at least `1rem` (`text-base`).
-  - Body prose: `1.0625rem` (`17px`), `line-height: 1.72`, `max-width: 38rem`.
-  - Interactive mobile touch targets: minimum `44px × 44px` with zero overlap.
-
-## 5. Art Direction, Media & Motion
-
-- **Atmospheric Backdrops**: Darkened WebP photography (`public/images/hero-home.webp`, `public/images/hero-tag.webp`) with zero baked-in text and heavy CSS gradient scrims fading into `--zd-bg-canvas`.
-- **Body Images**: Always `loading="lazy"`, `decoding="async"`, with explicit `width`/`height` (localized to `/images/posts/*.webp` when available) for CLS = 0.
-- **View Transitions**: Enabled via Angular `withViewTransitions()`, subtle opacity/transform transitions, **unique** `view-transition-name: post-title-<slug>` per article title (never duplicated on screen), and disabled under `@media (prefers-reduced-motion: reduce)`.
-- **Iconography**: Minimal inline SVG icons (`stroke="currentColor"`, `stroke-width="1.5"`), never emojis as UI icons.
-
-## 6. Voice & Copy Rules
-
-- Language: Spanish (`lang="es"`).
-- Tone: Concise, reflective, direct literary voice matching the author's archive. Avoid AI clichés (*Descubre, Eleva, Transforma, Bienvenido a, Soluciones*).
-- Never leak legacy Blogger noise (`?m=1`, `?showComment=`, `blogspot.com`, `feedburner`, `UA-6630811-1`).
+- **Images**: Hero WebP backdrops with gradient scrims fading into `--zd-bg-canvas`; body images `loading="lazy"`, `decoding="async"`, explicit `width`/`height`.
+- **Motion**: Angular `withViewTransitions()` with unique `view-transition-name: post-title-<slug>`; respect `prefers-reduced-motion: reduce`.
+- **Icons**: Inline SVG (`stroke="currentColor"`, `stroke-width="1.5"`), no emoji UI icons.
+- **Voice**: Concise, reflective Spanish prose; avoid AI clichés (*Descubre, Eleva, Transforma, Bienvenido a, Soluciones*).
