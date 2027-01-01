@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 /**
  * Compiles `src/content/posts/*.md` and `src/content/pages/*.md` into:
- * - `src/app/data/generated-index.json` (compact metadata, no post bodies)
+ * - `src/app/data/generated-index.json` (tiny eager site metadata: years, tags, pages, pagination)
+ * - `public/data/posts-index.json` (lazy-loaded post summaries for archive/year/tag/adjacent nav)
  * - `public/data/pagination.json`
  * - `public/data/page-N.json` (12 posts per chunk)
  * - `public/data/posts/YYYY-MM-slug.json` (without hardcoded prev/next links)
  * - `public/data/pages/slug.json`
- * - `public/data/comments/*.json` (copied from `src/content/comments/`)
+ * - `public/data/comments/*.json` (sanitized copy from `src/content/comments/`)
  *
- * Legacy HTML bodies are preserved as-is; plain Markdown bodies are converted to HTML.
+ * Legacy HTML bodies are sanitized with an allowlist; Markdown bodies (`format: markdown`) are converted to HTML.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,8 +19,10 @@ const ROOT = process.cwd();
 const POSTS_SRC = path.join(ROOT, 'src/content/posts');
 const PAGES_SRC = path.join(ROOT, 'src/content/pages');
 const COMMENTS_SRC = path.join(ROOT, 'src/content/comments');
+const PUBLIC_DIR = path.join(ROOT, 'public');
 const INDEX_OUT = path.join(ROOT, 'src/app/data/generated-index.json');
 const DATA_OUT = path.join(ROOT, 'public/data');
+const POSTS_INDEX_OUT = path.join(DATA_OUT, 'posts-index.json');
 const POSTS_OUT = path.join(DATA_OUT, 'posts');
 const PAGES_OUT = path.join(DATA_OUT, 'pages');
 const COMMENTS_DIR = path.join(DATA_OUT, 'comments');
@@ -30,10 +33,10 @@ const SITE_DESCRIPTION = '...liberando ideas posteriores a esta década';
 const DEFAULT_AUTHOR = 'Alejandro Cuba Ruiz';
 const PAGE_SIZE = 12;
 
-export function slugify(value) {
+export function slugify(value, fallback = 'entrada') {
   const normalized = String(value).trim().toLowerCase().normalize('NFD');
   const withoutDiacritics = normalized.replace(/\p{Diacritic}/gu, '');
-  return withoutDiacritics.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'entrada';
+  return withoutDiacritics.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || fallback;
 }
 
 function unquoteYaml(raw) {
@@ -114,17 +117,91 @@ function escapeHtml(text) {
     .replaceAll('"', '&quot;');
 }
 
+const SAFE_IFRAME_HOSTS = ['www.youtube.com', 'www.youtube-nocookie.com', 'player.vimeo.com'];
+
+export function isSafeUrl(rawUrl, allowDataImage = false) {
+  const cleaned = String(rawUrl).trim().replace(/[\u0000-\u0020\u007f]+/g, '');
+  if (!cleaned) return false;
+  if (cleaned.startsWith('/') || cleaned.startsWith('#') || cleaned.startsWith('?')) {
+    return !cleaned.startsWith('//');
+  }
+  const colonIdx = cleaned.indexOf(':');
+  if (colonIdx === -1) return true;
+  const scheme = cleaned.slice(0, colonIdx).toLowerCase();
+  if (scheme === 'https' || scheme === 'http' || scheme === 'mailto') {
+    return true;
+  }
+  if (allowDataImage && scheme === 'data') {
+    return /^data:image\/(png|jpeg|jpg|webp|gif);/i.test(cleaned);
+  }
+  return false;
+}
+
+function isAllowedIframeSrc(rawUrl) {
+  try {
+    const parsed = new URL(rawUrl);
+    return parsed.protocol === 'https:' && SAFE_IFRAME_HOSTS.includes(parsed.hostname.toLowerCase());
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Deterministic build-time HTML sanitizer for legacy posts and comments.
+ * Strips dangerous elements (`<script>`, `<style>`, `<object>`, `<embed>`, `<form>`, etc.),
+ * inline event handlers (`on*`), `srcdoc`, and unsafe URL schemes (`javascript:`, `vbscript:`, etc.).
+ */
+export function sanitizeHtml(html) {
+  if (!html) return '';
+  let out = String(html);
+
+  // Drop dangerous container elements and their contents.
+  out = out.replace(/<(script|style|object|embed|applet|svg|math|form|template|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
+  out = out.replace(/<(script|style|object|embed|applet|form|base|meta|link|input|button|select|textarea)\b[^>]*\/?>/gi, '');
+
+  // Strip untrusted iframes while preserving allowlisted YouTube/Vimeo embeds.
+  out = out.replace(/<iframe\b([^>]*)>[\s\S]*?<\/iframe>/gi, (match, attrs) => {
+    const srcMatch = /\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i.exec(attrs);
+    const src = srcMatch ? (srcMatch[1] ?? srcMatch[2] ?? srcMatch[3] ?? '') : '';
+    if (!isAllowedIframeSrc(src)) return '';
+    const cleanedAttrs = attrs
+      .replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+      .replace(/\s+srcdoc\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+    return `<iframe${cleanedAttrs}></iframe>`;
+  });
+
+  // Strip inline event handlers, srcdoc, and unsafe href/src/xlink:href/poster/formaction attributes.
+  out = out.replace(/<([a-z][a-z0-9-]*)\b([^>]*)>/gi, (full, tag, attrs) => {
+    if (!attrs) return full;
+    let cleaned = attrs
+      .replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+      .replace(/\s+srcdoc\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+      .replace(
+        /\s+(href|src|xlink:href|poster|formaction)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi,
+        (attrFull, name, dq, sq, bare) => {
+          const val = dq ?? sq ?? bare ?? '';
+          const allowData = name.toLowerCase() === 'src' && tag.toLowerCase() === 'img';
+          return isSafeUrl(val, allowData) ? attrFull : '';
+        },
+      );
+    return `<${tag}${cleaned}>`;
+  });
+
+  return out;
+}
+
 function renderInlineMarkdown(text) {
   let out = escapeHtml(text);
   // Inline code first so markers inside backticks stay literal
   out = out.replace(/`([^`]+)`/g, '<code>$1</code>');
-  // Images
-  out = out.replace(
-    /!\[([^\]]*)\]\(([^)\s]+)\)/g,
-    '<img src="$2" alt="$1" loading="lazy" decoding="async" />',
-  );
-  // Links
+  // Images (only allow safe URL schemes)
+  out = out.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, url) => {
+    if (!isSafeUrl(url, true)) return alt;
+    return `<img src="${url}" alt="${alt}" loading="lazy" decoding="async" />`;
+  });
+  // Links (only allow safe URL schemes)
   out = out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, url) => {
+    if (!isSafeUrl(url, false)) return label;
     const isExternal = /^https?:\/\//i.test(url) && !url.startsWith(CANONICAL_ORIGIN);
     return isExternal
       ? `<a href="${url}" rel="noopener noreferrer" target="_blank">${label}</a>`
@@ -308,13 +385,18 @@ function cleanDir(dir, predicate = () => true) {
 function normalizeEntry(filePath, isPage) {
   const raw = fs.readFileSync(filePath, 'utf-8');
   const { data, body } = parseFrontmatter(raw);
-  const contentHtml = data.format === 'markdown' ? markdownToHtml(body) : body.trim();
+  const rawHtml = data.format === 'markdown' ? markdownToHtml(body) : body.trim();
+  const contentHtml = sanitizeHtml(rawHtml);
   const plainText = stripHtml(contentHtml);
   const title = String(data.title || path.basename(filePath, '.md'));
-  const dateStr = String(data.date || new Date().toISOString());
-  const parsedDate = new Date(dateStr);
-  const safeDate = Number.isNaN(parsedDate.getTime()) ? new Date() : parsedDate;
-  const isoDate = data.date ? String(data.date) : safeDate.toISOString();
+  if (!data.date) {
+    throw new Error(`Missing required "date" frontmatter in ${path.relative(ROOT, filePath)}`);
+  }
+  const isoDate = String(data.date);
+  const safeDate = new Date(isoDate);
+  if (Number.isNaN(safeDate.getTime())) {
+    throw new Error(`Invalid "date" frontmatter ("${isoDate}") in ${path.relative(ROOT, filePath)}`);
+  }
   const year = data.year ? Number(data.year) : safeDate.getUTCFullYear();
   const month = data.month
     ? String(data.month).padStart(2, '0')
@@ -383,11 +465,29 @@ function runBuild() {
     .map((f) => normalizeEntry(path.join(PAGES_SRC, f), true))
     .sort((a, b) => a.slug.localeCompare(b.slug));
 
-  // 2. Copy read-only legacy comments into public/data/comments/
+  // 2. Copy and sanitize read-only legacy comments into public/data/comments/
   cleanDir(COMMENTS_DIR, (n) => n.endsWith('.json'));
   if (fs.existsSync(COMMENTS_SRC)) {
     for (const name of fs.readdirSync(COMMENTS_SRC).filter((f) => f.endsWith('.json'))) {
-      fs.copyFileSync(path.join(COMMENTS_SRC, name), path.join(COMMENTS_DIR, name));
+      const rawComments = JSON.parse(fs.readFileSync(path.join(COMMENTS_SRC, name), 'utf-8'));
+      const sanitizedComments = Array.isArray(rawComments)
+        ? rawComments.map((c) => ({
+            ...c,
+            contentHtml: sanitizeHtml(c?.contentHtml || ''),
+          }))
+        : [];
+      fs.writeFileSync(path.join(COMMENTS_DIR, name), JSON.stringify(sanitizedComments), 'utf-8');
+    }
+  }
+
+  // 2b. Validate local `/images/...` references exist inside `public/`
+  for (const entry of [...posts, ...pages]) {
+    const imgMatches = entry.contentHtml.matchAll(/\bsrc\s*=\s*"(\/images\/[^"?#]+)"/gi);
+    for (const m of imgMatches) {
+      const localPath = path.join(PUBLIC_DIR, m[1]);
+      if (!fs.existsSync(localPath)) {
+        console.warn(`WARN: missing local image ${m[1]} referenced in ${entry.originalPath}`);
+      }
     }
   }
 
@@ -471,6 +571,19 @@ function runBuild() {
     (a, b) => b.count - a.count || a.name.localeCompare(b.name, 'es'),
   );
 
+  const postsIndex = posts.map((p) => ({
+    title: p.title,
+    slug: p.slug,
+    originalPath: p.originalPath,
+    year: p.year,
+    month: p.month,
+    date: p.date,
+    updated: p.updated,
+    description: p.description,
+    tags: p.tags.map((name, idx) => ({ name, slug: p.tagSlugs[idx] })),
+    wordCount: p.wordCount,
+  }));
+
   const siteIndex = {
     canonicalOrigin: CANONICAL_ORIGIN,
     title: SITE_TITLE,
@@ -488,21 +601,10 @@ function runBuild() {
       updated: pg.updated,
       description: pg.description,
     })),
-    posts: posts.map((p) => ({
-      title: p.title,
-      slug: p.slug,
-      originalPath: p.originalPath,
-      year: p.year,
-      month: p.month,
-      date: p.date,
-      updated: p.updated,
-      description: p.description,
-      tags: p.tags.map((name, idx) => ({ name, slug: p.tagSlugs[idx] })),
-      wordCount: p.wordCount,
-    })),
   };
 
   fs.writeFileSync(INDEX_OUT, JSON.stringify(siteIndex), 'utf-8');
+  fs.writeFileSync(POSTS_INDEX_OUT, JSON.stringify(postsIndex), 'utf-8');
 
   console.log(
     `Built content: ${totalPosts} posts (${totalPages} pages), ${pages.length} static pages, ${years.length} years, ${tags.length} tags.`,

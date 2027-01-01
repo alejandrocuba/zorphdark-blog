@@ -4,13 +4,15 @@
  * - Exact `.html` files served with HTTP 200 OK (zero trailing-slash redirect).
  * - Directory routes (`/archivo/`, `/2024/`, `/etiqueta/.../`) serve `index.html`.
  * - Unknown routes return physical `404.html` with HTTP 404.
- * - Applies exact Content-Type for `.xml`, `.json`, `.webp`, `.svg`, `.js`, `.css`.
+ * - Parses and applies `public/_headers` (including CSP) for production parity.
  */
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const DIST = path.resolve(process.cwd(), 'dist/analog/public');
+const ROOT = process.cwd();
+const DIST = path.resolve(ROOT, 'dist/analog/public');
+const HEADERS_FILE = path.resolve(ROOT, 'public/_headers');
 const PORT = Number(process.env.PORT || 4173);
 
 const MIME = {
@@ -28,6 +30,7 @@ const MIME = {
   '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
+  '.woff2': 'font/woff2',
   '.wasm': 'application/wasm',
   '.pf_fragment': 'application/octet-stream',
   '.pf_index': 'application/octet-stream',
@@ -35,14 +38,49 @@ const MIME = {
   '.pagefind': 'application/octet-stream',
 };
 
-function sendFile(res, filePath, status = 200) {
+function parseHeadersFile(filePath) {
+  if (!fs.existsSync(filePath)) return [];
+  const rules = [];
+  let current = null;
+  for (const rawLine of fs.readFileSync(filePath, 'utf-8').split(/\r?\n/)) {
+    if (!rawLine.trim() || rawLine.trim().startsWith('#')) continue;
+    if (!rawLine.startsWith(' ') && !rawLine.startsWith('\t')) {
+      const pattern = rawLine.trim();
+      const escaped = pattern.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replaceAll('*', '.*');
+      current = { regex: new RegExp(`^${escaped}$`), headers: {} };
+      rules.push(current);
+    } else if (current) {
+      const colonIdx = rawLine.indexOf(':');
+      if (colonIdx > 0) {
+        const name = rawLine.slice(0, colonIdx).trim();
+        const value = rawLine.slice(colonIdx + 1).trim();
+        current.headers[name] = value;
+      }
+    }
+  }
+  return rules;
+}
+
+const headerRules = parseHeadersFile(HEADERS_FILE);
+
+function headersForPath(pathname, defaultContentType) {
+  const result = { 'Content-Type': defaultContentType };
+  for (const rule of headerRules) {
+    if (rule.regex.test(pathname)) {
+      Object.assign(result, rule.headers);
+    }
+  }
+  return result;
+}
+
+function sendFile(res, filePath, reqPath, status = 200) {
   const ext = path.extname(filePath).toLowerCase();
   const contentType =
     path.basename(filePath) === 'rss.xml'
       ? 'application/rss+xml; charset=utf-8'
       : MIME[ext] || 'application/octet-stream';
   const data = fs.readFileSync(filePath);
-  res.writeHead(status, { 'Content-Type': contentType });
+  res.writeHead(status, headersForPath(reqPath, contentType));
   res.end(data);
 }
 
@@ -60,21 +98,21 @@ const server = http.createServer((req, res) => {
 
   // Exact file match (including /YYYY/MM/slug.html and /p/slug.html)
   if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
-    sendFile(res, candidate, 200);
+    sendFile(res, candidate, pathname, 200);
     return;
   }
 
   // Directory index match (/archivo, /archivo/, /2024/, /etiqueta/tag/)
   const indexCandidate = path.join(candidate, 'index.html');
   if (fs.existsSync(indexCandidate) && fs.statSync(indexCandidate).isFile()) {
-    sendFile(res, indexCandidate, 200);
+    sendFile(res, indexCandidate, pathname, 200);
     return;
   }
 
   // Real physical 404.html with HTTP 404
   const notFoundFile = path.join(DIST, '404.html');
   if (fs.existsSync(notFoundFile)) {
-    sendFile(res, notFoundFile, 404);
+    sendFile(res, notFoundFile, pathname, 404);
     return;
   }
 

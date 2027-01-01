@@ -10,7 +10,7 @@ import {
   // @ts-expect-error ESM build script module without declaration file
 } from '../../../scripts/new-post.mjs';
 // @ts-expect-error ESM build script module without declaration file
-import { markdownToHtml, parseFrontmatter } from '../../../scripts/build-content.mjs';
+import { isSafeUrl, markdownToHtml, parseFrontmatter, sanitizeHtml } from '../../../scripts/build-content.mjs';
 
 const tempDirs: string[] = [];
 
@@ -86,5 +86,28 @@ describe('build-content.mjs helpers', () => {
     expect(html).toContain('<blockquote>Cita</blockquote>');
     expect(html).not.toContain('<script>');
     expect(html).toContain('&lt;script&gt;');
+  });
+
+  it('rejects unsafe URL schemes in Markdown links and images', () => {
+    const html = markdownToHtml('[click](javascript:alert(1)) ![x](data:text/html,<script>) [ok](https://example.com)');
+    expect(html).not.toContain('javascript:');
+    expect(html).not.toContain('data:text/html');
+    expect(html).toContain('href="https://example.com"');
+    expect(isSafeUrl('javascript:void(0)')).toBe(false);
+    expect(isSafeUrl('https://www.zorphdark.com')).toBe(true);
+    expect(isSafeUrl('/2025/01/test.html')).toBe(true);
+  });
+
+  it('sanitizes dangerous HTML tags, event handlers, and untrusted iframes', () => {
+    const dirty =
+      '<p onclick="alert(1)">Hola</p><script>evil()</script><img src="https://example.com/a.jpg" onerror="boom()" alt="ok" /><a href="javascript:alert(2)">bad</a><iframe src="https://evil.example/x"></iframe><iframe src="https://www.youtube.com/embed/abc"></iframe>';
+    const clean = sanitizeHtml(dirty);
+    expect(clean).toContain('<p>Hola</p>');
+    expect(clean).not.toContain('<script');
+    expect(clean).not.toContain('onclick');
+    expect(clean).not.toContain('onerror');
+    expect(clean).not.toContain('javascript:');
+    expect(clean).not.toContain('evil.example');
+    expect(clean).toContain('youtube.com/embed/abc');
   });
 });
