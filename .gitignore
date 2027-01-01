@@ -19,6 +19,11 @@ out-tsc/
 .parcel-cache/
 .wrangler/
 public/pagefind/
+public/data/
+public/sitemap.xml
+public/rss.xml
+public/llms.txt
+src/app/data/generated-index.json
 
 # Python virtual environment & caches
 .venv/
