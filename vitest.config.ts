@@ -22,7 +22,14 @@ export default defineConfig({
     reporters: ['default'],
     server: {
       deps: {
-        inline: ['@angular/core', '@angular/common', '@angular/platform-browser', '@angular/router'],
+        inline: [
+          '@angular/core',
+          '@angular/common',
+          '@angular/platform-browser',
+          '@angular/router',
+          'sanitize-html',
+          'htmlparser2',
+        ],
       },
     },
   },
