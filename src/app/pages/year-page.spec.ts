@@ -1,0 +1,51 @@
+import { TestBed } from '@angular/core/testing';
+import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
+import { BehaviorSubject } from 'rxjs';
+import { describe, expect, it } from 'vitest';
+import { ensureTestBed } from '../../test-setup';
+import { YearPage } from './year-page';
+import { ContentStore } from '../data/content-store';
+
+describe('YearPage', () => {
+  it('renders year heading, post links, and adjacent year navigation', async () => {
+    ensureTestBed();
+    const paramMap$ = new BehaviorSubject(convertToParamMap({ year: '2025' }));
+    const mockStore = {
+      getPostsByYear: () => [
+        {
+          title: 'Entrada 2025',
+          slug: 'entrada-2025',
+          originalPath: '/2025/02/entrada-2025.html',
+          year: 2025,
+          month: '02',
+          date: '2025-02-10T10:00:00Z',
+          updated: '2025-02-10T10:00:00Z',
+          description: 'Desc',
+          tags: [],
+          wordCount: 55,
+          noindex: false,
+          draft: false,
+        },
+      ],
+      getAdjacentYears: () => ({ prev: 2024, next: 2026 }),
+    };
+
+    await TestBed.configureTestingModule({
+      imports: [YearPage],
+      providers: [
+        provideRouter([]),
+        { provide: ActivatedRoute, useValue: { paramMap: paramMap$.asObservable() } },
+        { provide: ContentStore, useValue: mockStore },
+      ],
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(YearPage);
+    fixture.detectChanges();
+
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('h1')?.textContent?.trim()).toBe('2025');
+    expect(el.querySelector('a[href="/2025/02/entrada-2025.html"]')?.textContent).toContain('Entrada 2025');
+    expect(el.querySelector('a[href="/2024"]')).not.toBeNull();
+    expect(el.querySelector('a[href="/2026"]')).not.toBeNull();
+  });
+});

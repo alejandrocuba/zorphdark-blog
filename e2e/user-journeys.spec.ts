@@ -1,0 +1,85 @@
+import { test, expect } from '@playwright/test';
+
+test.describe('ZorphDark user journeys & technical SEO', () => {
+  test('homepage prerenders 12 posts, lang=es, RSS link, canonical, valid JSON-LD, and loads page-2.json', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (err) => errors.push(err.message));
+
+    const resp = await page.goto('/');
+    expect(resp?.status()).toBe(200);
+    expect(await page.locator('html').getAttribute('lang')).toBe('es');
+    expect(await page.locator('h1').count()).toBe(1);
+    expect(await page.locator('article').count()).toBe(12);
+
+    const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
+    expect(canonical).toBe('https://www.zorphdark.com/');
+    const rss = await page.locator('link[rel="alternate"][type="application/rss+xml"]').getAttribute('href');
+    expect(rss).toBe('https://www.zorphdark.com/rss.xml');
+
+    const jsonLd = await page.locator('script#zorphdark-jsonld').textContent();
+    expect(jsonLd).toBeTruthy();
+    expect(() => JSON.parse(jsonLd!)).not.toThrow();
+
+    // Load page-2.json via manual fallback button
+    const loadMore = page.getByRole('button', { name: /Cargar más/i });
+    await loadMore.scrollIntoViewIfNeeded();
+    await loadMore.click();
+    await expect.poll(async () => page.locator('article').count()).toBeGreaterThanOrEqual(24);
+    expect(errors).toEqual([]);
+  });
+
+  test('legacy .html post route returns HTTP 200 on hard reload with zero trailing-slash redirect', async ({ page }) => {
+    await page.goto('/archivo/');
+    await expect(page.locator('h1')).toHaveText(/Archivo/i);
+    await page.goto('/2025/');
+    const firstPostHref = await page.locator('ul li a').first().getAttribute('href');
+    expect(firstPostHref).toMatch(/^\/\d{4}\/\d{2}\/.+\.html$/);
+
+    const resp = await page.goto(firstPostHref!);
+    expect(resp?.status()).toBe(200);
+    expect(new URL(page.url()).pathname).toBe(firstPostHref);
+    expect(await page.locator('h1').count()).toBe(1);
+    const jsonLd = await page.locator('script#zorphdark-jsonld').textContent();
+    expect(jsonLd).toContain('BlogPosting');
+  });
+
+  test('static pages and tag archive resolve cleanly', async ({ page }) => {
+    const pubResp = await page.goto('/p/publicaciones.html');
+    expect(pubResp?.status()).toBe(200);
+    await expect(page.locator('h1')).toBeVisible();
+
+    const tagResp = await page.goto('/etiqueta/ciencia-ficcion/');
+    expect(tagResp?.status()).toBe(200);
+    await expect(page.locator('h1')).toContainText('#');
+  });
+
+  test('missing route returns real HTTP 404 and SPA navigation clears noindex meta', async ({ page }) => {
+    const notFoundResp = await page.goto('/2099/01/no-existe.html');
+    expect(notFoundResp?.status()).toBe(404);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+
+    await page.getByRole('link', { name: 'Volver al inicio' }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  });
+
+  test('static SEO/edge artifacts respond with valid content', async ({ request }) => {
+    const robots = await request.get('/robots.txt');
+    expect(robots.status()).toBe(200);
+    expect(await robots.text()).toContain('Sitemap: https://www.zorphdark.com/sitemap.xml');
+
+    const sitemap = await request.get('/sitemap.xml');
+    expect(sitemap.status()).toBe(200);
+    const sitemapText = await sitemap.text();
+    expect(sitemapText).toContain('https://www.zorphdark.com/');
+    expect(sitemapText).not.toContain('zorphdark.blogspot.com');
+
+    const rss = await request.get('/rss.xml');
+    expect(rss.status()).toBe(200);
+    expect(await rss.text()).toContain('<rss version="2.0"');
+
+    const llms = await request.get('/llms.txt');
+    expect(llms.status()).toBe(200);
+    expect(await llms.text()).toContain('# ZorphDark');
+  });
+});

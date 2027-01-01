@@ -1,0 +1,39 @@
+/* Single source of truth for all colors, fonts, spacing, and radii (zero hex literals outside this file). */
+:root {
+  color-scheme: dark;
+
+  --zd-bg-canvas: #071017;
+  --zd-bg-surface: #0d1b26;
+  --zd-bg-subtle: #112230;
+  --zd-bg-overlay: rgba(7, 16, 23, 0.86);
+
+  --zd-border-hairline: #1f3242;
+  --zd-border-strong: #355066;
+
+  --zd-text-primary: #e6edf3;
+  --zd-text-secondary: #94a7b8;
+  --zd-text-muted: #7e93a6;
+
+  --zd-accent-sage: #7dd390;
+  --zd-accent-sage-hover: #9ee4ad;
+  --zd-accent-sage-soft: rgba(125, 211, 144, 0.14);
+  --zd-accent-sage-underline: rgba(125, 211, 144, 0.45);
+
+  --zd-focus-ring: #7dd390;
+  --zd-danger-text: #f59e9e;
+
+  --zd-font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --zd-font-sans: 'Hanken Grotesk', 'Segoe UI', sans-serif;
+  --zd-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --zd-measure: 38rem;
+  --zd-header-height: 4.75rem;
+  --zd-radius-sm: 0.375rem;
+  --zd-radius-md: 0.625rem;
+  --zd-radius-full: 9999px;
+
+  --zd-hero-scrim-top: rgba(7, 16, 23, 0.62);
+  --zd-hero-scrim-mid: rgba(7, 16, 23, 0.48);
+  --zd-hero-scrim-bottom: #071017;
+  --zd-shadow-dialog: 0 24px 64px rgba(0, 0, 0, 0.65);
+}
