@@ -11,7 +11,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import initialFeedPage from '../../../public/data/page-1.json';
+import { ActivatedRoute } from '@angular/router';
 import { ContentStore } from '../data/content-store';
 import type { FeedPostItem } from '../data/content.model';
 import { CANONICAL_ORIGIN } from '../data/slug-utils';
@@ -99,6 +99,7 @@ import { ArticleCard } from '../ui/article-card';
   `,
 })
 export class HomePage implements OnInit, AfterViewInit, OnDestroy {
+  private readonly route = inject(ActivatedRoute);
   private readonly store = inject(ContentStore);
   private readonly seo = inject(SeoMeta);
   private readonly platformId = inject(PLATFORM_ID);
@@ -127,7 +128,7 @@ export class HomePage implements OnInit, AfterViewInit, OnDestroy {
   }
 
   constructor() {
-    const preloaded = initialFeedPage as FeedPostItem[];
+    const preloaded = (this.route.snapshot.data['initialPosts'] as FeedPostItem[] | undefined) ?? [];
     if (preloaded.length > 0) {
       this.loadedPages.add(1);
       this.posts.set(preloaded);

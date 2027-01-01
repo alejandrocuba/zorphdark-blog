@@ -44,6 +44,9 @@ export default defineConfig(() => ({
   build: {
     target: ['es2022'],
   },
+  optimizeDeps: {
+    exclude: ['front-matter'],
+  },
   resolve: {
     mainFields: ['module'],
   },

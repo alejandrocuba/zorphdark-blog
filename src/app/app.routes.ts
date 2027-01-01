@@ -2,6 +2,7 @@ import { inject } from '@angular/core';
 import { ResolveFn, Routes, UrlMatcher, UrlSegment } from '@angular/router';
 import { ContentStore } from './data/content-store';
 import type {
+  FeedPostItem,
   FullPost,
   LegacyComment,
   PostNavLink,
@@ -21,6 +22,15 @@ export interface ResolvedPost {
   adjacent: { prev: PostNavLink | null; next: PostNavLink | null };
   comments: LegacyComment[];
 }
+
+export const homeFeedResolver: ResolveFn<FeedPostItem[]> = async () => {
+  const store = inject(ContentStore);
+  try {
+    return await store.loadFeedPage(1);
+  } catch {
+    return [];
+  }
+};
 
 export const postResolver: ResolveFn<ResolvedPost> = async (route) => {
   const store = inject(ContentStore);
@@ -102,7 +112,7 @@ export const yearMatcher: UrlMatcher = (segments: UrlSegment[]) => {
 };
 
 export const routes: Routes = [
-  { path: '', component: HomePage, pathMatch: 'full' },
+  { path: '', component: HomePage, pathMatch: 'full', resolve: { initialPosts: homeFeedResolver } },
   { path: 'archivo', component: ArchivePage },
   { path: 'etiqueta/:tag', component: TagPage, resolve: { posts: tagPostsResolver } },
   { matcher: staticHtmlMatcher, component: StaticPage, resolve: { page: staticPageResolver } },
