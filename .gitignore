@@ -8,11 +8,32 @@ Library/
 dist/
 build/
 out/
+out-tsc/
 .next/
 .nuxt/
+.analog/
+.nitro/
+.angular/
+.vite/
 .cache/
 .parcel-cache/
 .wrangler/
+public/pagefind/
+public/data/
+public/sitemap.xml
+public/rss.xml
+public/llms.txt
+src/app/data/generated-index.json
+
+# Python virtual environment & caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Coverage & Lighthouse
+coverage/
+.lighthouseci/
 
 # Logs
 *.log
@@ -67,3 +88,7 @@ Thumbs.db
 !*.env.template
 !*.env.defaults
 !*.env.sample
+
+# Private Blogger Takeout exports (personal email, IDs, follower list)
+archive/Blogger/Blogs/ZorphDark/settings.csv
+archive/Blogger/Blogs/ZorphDark/followers.csv
