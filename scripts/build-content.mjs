@@ -1,0 +1,517 @@
+#!/usr/bin/env node
+/**
+ * Compiles `src/content/posts/*.md` and `src/content/pages/*.md` into:
+ * - `src/app/data/generated-index.json` (compact metadata, no post bodies)
+ * - `public/data/pagination.json`
+ * - `public/data/page-N.json` (12 posts per chunk)
+ * - `public/data/posts/YYYY-MM-slug.json` (without hardcoded prev/next links)
+ * - `public/data/pages/slug.json`
+ * - `public/data/comments/*.json` (copied from `src/content/comments/`)
+ *
+ * Legacy HTML bodies are preserved as-is; plain Markdown bodies are converted to HTML.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const ROOT = process.cwd();
+const POSTS_SRC = path.join(ROOT, 'src/content/posts');
+const PAGES_SRC = path.join(ROOT, 'src/content/pages');
+const COMMENTS_SRC = path.join(ROOT, 'src/content/comments');
+const INDEX_OUT = path.join(ROOT, 'src/app/data/generated-index.json');
+const DATA_OUT = path.join(ROOT, 'public/data');
+const POSTS_OUT = path.join(DATA_OUT, 'posts');
+const PAGES_OUT = path.join(DATA_OUT, 'pages');
+const COMMENTS_DIR = path.join(DATA_OUT, 'comments');
+
+const CANONICAL_ORIGIN = 'https://www.zorphdark.com';
+const SITE_TITLE = 'ZorphDark';
+const SITE_DESCRIPTION = '...liberando ideas posteriores a esta década';
+const DEFAULT_AUTHOR = 'Alejandro Cuba Ruiz';
+const PAGE_SIZE = 12;
+
+export function slugify(value) {
+  const normalized = String(value).trim().toLowerCase().normalize('NFD');
+  const withoutDiacritics = normalized.replace(/\p{Diacritic}/gu, '');
+  return withoutDiacritics.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'entrada';
+}
+
+function unquoteYaml(raw) {
+  const trimmed = raw.trim();
+  if (trimmed.length >= 2 && trimmed.startsWith("'") && trimmed.endsWith("'")) {
+    return trimmed.slice(1, -1).replaceAll("''", "'");
+  }
+  if (trimmed.length >= 2 && trimmed.startsWith('"') && trimmed.endsWith('"')) {
+    return trimmed
+      .slice(1, -1)
+      .replace(/\\x([0-9A-Fa-f]{2})/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
+      .replaceAll('\\"', '"')
+      .replaceAll('\\n', '\n')
+      .replaceAll('\\\\', '\\');
+  }
+  return trimmed;
+}
+
+function parseScalar(raw) {
+  const trimmed = raw.trim();
+  if (trimmed === 'true') return true;
+  if (trimmed === 'false') return false;
+  if (trimmed === 'null' || trimmed === '') return '';
+  if (/^-?\d+$/.test(trimmed) && !trimmed.startsWith('0') && trimmed.length < 15) {
+    return Number(trimmed);
+  }
+  if (trimmed.startsWith('[') && trimmed.endsWith(']')) {
+    const inner = trimmed.slice(1, -1).trim();
+    if (!inner) return [];
+    return inner.split(',').map((item) => unquoteYaml(item));
+  }
+  return unquoteYaml(trimmed);
+}
+
+export function parseFrontmatter(content) {
+  const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/.exec(content);
+  if (!match) {
+    return { data: Object.create(null), body: content.trim() };
+  }
+
+  const lines = match[1].split(/\r?\n/);
+  const data = Object.create(null);
+  let currentListKey = null;
+
+  for (const line of lines) {
+    if (!line.trim() || line.trim().startsWith('#')) continue;
+
+    const listMatch = /^\s*-\s+(.*)$/.exec(line);
+    if (listMatch && currentListKey) {
+      data[currentListKey].push(unquoteYaml(listMatch[1]));
+      continue;
+    }
+
+    const kvMatch = /^([A-Za-z0-9_]+):\s*(.*)$/.exec(line);
+    if (!kvMatch) continue;
+
+    const key = kvMatch[1];
+    if (key === '__proto__' || key === 'constructor' || key === 'prototype') continue;
+
+    const value = kvMatch[2];
+    if (value.trim() === '') {
+      data[key] = [];
+      currentListKey = key;
+    } else {
+      data[key] = parseScalar(value);
+      currentListKey = null;
+    }
+  }
+
+  return { data, body: match[2].trim() };
+}
+
+function escapeHtml(text) {
+  return text
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+}
+
+function renderInlineMarkdown(text) {
+  let out = escapeHtml(text);
+  // Inline code first so markers inside backticks stay literal
+  out = out.replace(/`([^`]+)`/g, '<code>$1</code>');
+  // Images
+  out = out.replace(
+    /!\[([^\]]*)\]\(([^)\s]+)\)/g,
+    '<img src="$2" alt="$1" loading="lazy" decoding="async" />',
+  );
+  // Links
+  out = out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, url) => {
+    const isExternal = /^https?:\/\//i.test(url) && !url.startsWith(CANONICAL_ORIGIN);
+    return isExternal
+      ? `<a href="${url}" rel="noopener noreferrer" target="_blank">${label}</a>`
+      : `<a href="${url}">${label}</a>`;
+  });
+  // Bold then italic
+  out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  out = out.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  return out;
+}
+
+export function markdownToHtml(body) {
+  const trimmed = body.trim();
+  if (!trimmed) return '';
+  // Preserve migrated HTML bodies verbatim
+  if (/^<[a-zA-Z]/.test(trimmed)) {
+    return trimmed;
+  }
+
+  const lines = trimmed.split(/\r?\n/);
+  const blocks = [];
+  let i = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+    if (!line.trim()) {
+      i += 1;
+      continue;
+    }
+
+    // Fenced code block
+    if (line.trim().startsWith('```')) {
+      const codeLines = [];
+      i += 1;
+      while (i < lines.length && !lines[i].trim().startsWith('```')) {
+        codeLines.push(escapeHtml(lines[i]));
+        i += 1;
+      }
+      i += 1;
+      blocks.push(`<pre><code>${codeLines.join('\n')}</code></pre>`);
+      continue;
+    }
+
+    // Heading
+    const headingMatch = /^(#{2,4})\s+(.*)$/.exec(line);
+    if (headingMatch) {
+      const level = headingMatch[1].length;
+      blocks.push(`<h${level}>${renderInlineMarkdown(headingMatch[2])}</h${level}>`);
+      i += 1;
+      continue;
+    }
+
+    // Blockquote
+    if (line.trim().startsWith('>')) {
+      const quoteLines = [];
+      while (i < lines.length && lines[i].trim().startsWith('>')) {
+        quoteLines.push(lines[i].trim().replace(/^>\s?/, ''));
+        i += 1;
+      }
+      blocks.push(`<blockquote>${renderInlineMarkdown(quoteLines.join(' '))}</blockquote>`);
+      continue;
+    }
+
+    // Unordered list
+    if (/^[-*]\s+/.test(line.trim())) {
+      const items = [];
+      while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
+        items.push(`<li>${renderInlineMarkdown(lines[i].trim().replace(/^[-*]\s+/, ''))}</li>`);
+        i += 1;
+      }
+      blocks.push(`<ul>\n${items.join('\n')}\n</ul>`);
+      continue;
+    }
+
+    // Ordered list
+    if (/^\d+\.\s+/.test(line.trim())) {
+      const items = [];
+      while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+        items.push(`<li>${renderInlineMarkdown(lines[i].trim().replace(/^\d+\.\s+/, ''))}</li>`);
+        i += 1;
+      }
+      blocks.push(`<ol>\n${items.join('\n')}\n</ol>`);
+      continue;
+    }
+
+    // Paragraph (collapse soft newlines with <br/> to preserve literary line breaks)
+    const paraLines = [];
+    while (
+      i < lines.length &&
+      lines[i].trim() !== '' &&
+      !lines[i].trim().startsWith('```') &&
+      !lines[i].trim().startsWith('>') &&
+      !/^#{2,4}\s+/.test(lines[i]) &&
+      !/^[-*]\s+/.test(lines[i].trim()) &&
+      !/^\d+\.\s+/.test(lines[i].trim())
+    ) {
+      paraLines.push(renderInlineMarkdown(lines[i].trim()));
+      i += 1;
+    }
+    blocks.push(`<p>${paraLines.join('<br/>\n')}</p>`);
+  }
+
+  return blocks.join('\n');
+}
+
+function stripHtml(html) {
+  return html
+    .replace(/<[^>]+>/g, ' ')
+    .replaceAll('&nbsp;', ' ')
+    .replaceAll('&amp;', '&')
+    .replaceAll('&lt;', '<')
+    .replaceAll('&gt;', '>')
+    .replaceAll('&quot;', '"')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function countWords(plainText) {
+  if (!plainText) return 0;
+  return plainText.split(/\s+/).filter(Boolean).length;
+}
+
+function buildDescription(plainText) {
+  if (plainText.length <= 160) return plainText;
+  const sliced = plainText.slice(0, 157);
+  const lastSpace = sliced.lastIndexOf(' ');
+  return `${(lastSpace > 80 ? sliced.slice(0, lastSpace) : sliced).trim()}…`;
+}
+
+function buildExcerpt(contentHtml) {
+  const MAX_EXCERPT_BLOCKS = 3;
+  const MAX_EXCERPT_WORDS = 95;
+  const plainWords = countWords(stripHtml(contentHtml));
+  if (plainWords <= MAX_EXCERPT_WORDS) {
+    return { excerptHtml: contentHtml, isTruncated: false };
+  }
+
+  const blockRegex = /<(p|blockquote|div|ul|ol|pre|figure|h[2-6])\b[\s\S]*?<\/\1>/gi;
+  const blocks = contentHtml.match(blockRegex);
+  if (!blocks || blocks.length <= MAX_EXCERPT_BLOCKS) {
+    return { excerptHtml: contentHtml, isTruncated: false };
+  }
+
+  let selected = [];
+  let words = 0;
+  for (const block of blocks) {
+    selected.push(block);
+    words += countWords(stripHtml(block));
+    if (selected.length >= MAX_EXCERPT_BLOCKS || words >= MAX_EXCERPT_WORDS) {
+      break;
+    }
+  }
+  const isTruncated = selected.length < blocks.length;
+  return { excerptHtml: selected.join('\n'), isTruncated };
+}
+
+function findComments(year, month, slug, isDuplicateSlug) {
+  const candidates = [`${year}-${month}-${slug}`, slug];
+  for (const key of candidates) {
+    const file = path.join(COMMENTS_DIR, `${key}.json`);
+    if (fs.existsSync(file)) {
+      const list = JSON.parse(fs.readFileSync(file, 'utf-8'));
+      return { commentKey: key, commentCount: Array.isArray(list) ? list.length : 0 };
+    }
+  }
+  return { commentKey: isDuplicateSlug ? `${year}-${month}-${slug}` : slug, commentCount: 0 };
+}
+
+function cleanDir(dir, predicate = () => true) {
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+    return;
+  }
+  for (const name of fs.readdirSync(dir)) {
+    if (predicate(name)) {
+      fs.rmSync(path.join(dir, name), { force: true });
+    }
+  }
+}
+
+function normalizeEntry(filePath, isPage) {
+  const raw = fs.readFileSync(filePath, 'utf-8');
+  const { data, body } = parseFrontmatter(raw);
+  const contentHtml = data.format === 'markdown' ? markdownToHtml(body) : body.trim();
+  const plainText = stripHtml(contentHtml);
+  const title = String(data.title || path.basename(filePath, '.md'));
+  const dateStr = String(data.date || new Date().toISOString());
+  const parsedDate = new Date(dateStr);
+  const safeDate = Number.isNaN(parsedDate.getTime()) ? new Date() : parsedDate;
+  const isoDate = data.date ? String(data.date) : safeDate.toISOString();
+  const year = data.year ? Number(data.year) : safeDate.getUTCFullYear();
+  const month = data.month
+    ? String(data.month).padStart(2, '0')
+    : String(safeDate.getUTCMonth() + 1).padStart(2, '0');
+  const slug = String(data.slug || slugify(stripHtml(title)));
+  const originalPath = data.originalPath
+    ? String(data.originalPath)
+    : isPage
+      ? `/p/${slug}.html`
+      : `/${year}/${month}/${slug}.html`;
+  const tags = Array.isArray(data.tags) ? data.tags.map(String).filter(Boolean) : [];
+  const tagSlugs = Array.isArray(data.tagSlugs) && data.tagSlugs.length === tags.length
+    ? data.tagSlugs.map(String)
+    : tags.map(slugify);
+  const wordCount = typeof data.wordCount === 'number' ? data.wordCount : countWords(plainText);
+  const description = String(data.description || buildDescription(plainText));
+  const updated = String(data.updated || isoDate);
+  const canonicalUrl = String(data.canonicalUrl || `${CANONICAL_ORIGIN}${originalPath}`);
+  const author = String(data.author || DEFAULT_AUTHOR);
+
+  return {
+    title,
+    slug,
+    originalPath,
+    year,
+    month,
+    date: isoDate,
+    updated,
+    description,
+    tags,
+    tagSlugs,
+    wordCount,
+    canonicalUrl,
+    author,
+    contentHtml,
+  };
+}
+
+function runBuild() {
+  // 1. Read posts and pages
+  const postFiles = fs.existsSync(POSTS_SRC)
+    ? fs.readdirSync(POSTS_SRC).filter((f) => f.endsWith('.md'))
+    : [];
+  const pageFiles = fs.existsSync(PAGES_SRC)
+    ? fs.readdirSync(PAGES_SRC).filter((f) => f.endsWith('.md'))
+    : [];
+
+  const posts = postFiles
+    .map((f) => normalizeEntry(path.join(POSTS_SRC, f), false))
+    .sort(
+      (a, b) =>
+        new Date(b.date).getTime() - new Date(a.date).getTime() ||
+        b.originalPath.localeCompare(a.originalPath),
+    );
+
+  // Fail closed on duplicate URL paths so one post can never silently overwrite another.
+  const seenPaths = new Set();
+  for (const post of posts) {
+    if (seenPaths.has(post.originalPath)) {
+      throw new Error(`Duplicate post originalPath detected: ${post.originalPath}`);
+    }
+    seenPaths.add(post.originalPath);
+  }
+
+  const pages = pageFiles
+    .map((f) => normalizeEntry(path.join(PAGES_SRC, f), true))
+    .sort((a, b) => a.slug.localeCompare(b.slug));
+
+  // 2. Copy read-only legacy comments into public/data/comments/
+  cleanDir(COMMENTS_DIR, (n) => n.endsWith('.json'));
+  if (fs.existsSync(COMMENTS_SRC)) {
+    for (const name of fs.readdirSync(COMMENTS_SRC).filter((f) => f.endsWith('.json'))) {
+      fs.copyFileSync(path.join(COMMENTS_SRC, name), path.join(COMMENTS_DIR, name));
+    }
+  }
+
+  // 3. Write individual post & page JSONs (no hardcoded prevPost/nextPost)
+  cleanDir(POSTS_OUT, (n) => n.endsWith('.json'));
+  cleanDir(PAGES_OUT, (n) => n.endsWith('.json'));
+  cleanDir(DATA_OUT, (n) => /^page-\d+\.json$/.test(n));
+
+  const slugCounts = new Map();
+  for (const post of posts) {
+    slugCounts.set(post.slug, (slugCounts.get(post.slug) || 0) + 1);
+  }
+
+  for (const post of posts) {
+    const isDuplicateSlug = (slugCounts.get(post.slug) || 0) > 1;
+    const { commentKey, commentCount } = findComments(post.year, post.month, post.slug, isDuplicateSlug);
+    const outFile = path.join(POSTS_OUT, `${post.year}-${post.month}-${post.slug}.json`);
+    fs.writeFileSync(
+      outFile,
+      JSON.stringify({ ...post, commentKey, commentCount }),
+      'utf-8',
+    );
+  }
+
+  for (const pg of pages) {
+    const outFile = path.join(PAGES_OUT, `${pg.slug}.json`);
+    fs.writeFileSync(outFile, JSON.stringify(pg), 'utf-8');
+  }
+
+  // 4. Write paginated feed chunks
+  const totalPosts = posts.length;
+  const totalPages = Math.max(1, Math.ceil(totalPosts / PAGE_SIZE));
+
+  for (let page = 1; page <= totalPages; page += 1) {
+    const start = (page - 1) * PAGE_SIZE;
+    const slice = posts.slice(start, start + PAGE_SIZE).map((p) => {
+      const { excerptHtml, isTruncated } = buildExcerpt(p.contentHtml);
+      return {
+        title: p.title,
+        slug: p.slug,
+        originalPath: p.originalPath,
+        date: p.date,
+        description: p.description,
+        excerptHtml,
+        isTruncated,
+        tags: p.tags.map((name, idx) => ({ name, slug: p.tagSlugs[idx] })),
+        wordCount: p.wordCount,
+      };
+    });
+    fs.writeFileSync(path.join(DATA_OUT, `page-${page}.json`), JSON.stringify(slice), 'utf-8');
+  }
+
+  fs.writeFileSync(
+    path.join(DATA_OUT, 'pagination.json'),
+    JSON.stringify({ totalPages, totalPosts, pageSize: PAGE_SIZE }),
+    'utf-8',
+  );
+
+  // 5. Aggregate year and tag summaries
+  const yearCounts = new Map();
+  const tagMap = new Map();
+
+  for (const p of posts) {
+    yearCounts.set(p.year, (yearCounts.get(p.year) || 0) + 1);
+    p.tags.forEach((name, idx) => {
+      const slug = p.tagSlugs[idx];
+      const existing = tagMap.get(slug);
+      if (existing) {
+        existing.count += 1;
+      } else {
+        tagMap.set(slug, { name, slug, count: 1 });
+      }
+    });
+  }
+
+  const years = Array.from(yearCounts.entries())
+    .map(([year, count]) => ({ year, count }))
+    .sort((a, b) => b.year - a.year);
+
+  const tags = Array.from(tagMap.values()).sort(
+    (a, b) => b.count - a.count || a.name.localeCompare(b.name, 'es'),
+  );
+
+  const siteIndex = {
+    canonicalOrigin: CANONICAL_ORIGIN,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    totalPosts,
+    totalPages,
+    pageSize: PAGE_SIZE,
+    years,
+    tags,
+    pages: pages.map((pg) => ({
+      title: pg.title,
+      slug: pg.slug,
+      originalPath: pg.originalPath,
+      date: pg.date,
+      updated: pg.updated,
+      description: pg.description,
+    })),
+    posts: posts.map((p) => ({
+      title: p.title,
+      slug: p.slug,
+      originalPath: p.originalPath,
+      year: p.year,
+      month: p.month,
+      date: p.date,
+      updated: p.updated,
+      description: p.description,
+      tags: p.tags.map((name, idx) => ({ name, slug: p.tagSlugs[idx] })),
+      wordCount: p.wordCount,
+    })),
+  };
+
+  fs.writeFileSync(INDEX_OUT, JSON.stringify(siteIndex), 'utf-8');
+
+  console.log(
+    `Built content: ${totalPosts} posts (${totalPages} pages), ${pages.length} static pages, ${years.length} years, ${tags.length} tags.`,
+  );
+}
+
+const isDirectRun =
+  process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url;
+
+if (isDirectRun) {
+  runBuild();
+}

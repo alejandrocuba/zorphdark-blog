@@ -4,10 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "NODE_OPTIONS=--max-old-space-size=4096 vite build && node scripts/postbuild.mjs",
+    "dev": "node scripts/build-content.mjs && vite",
+    "build": "node scripts/build-content.mjs && NODE_OPTIONS=--max-old-space-size=4096 vite build && node scripts/postbuild.mjs",
+    "build:content": "node scripts/build-content.mjs",
+    "new:post": "node scripts/new-post.mjs",
     "preview": "node scripts/serve-dist.mjs",
-    "test": "vitest run --config vitest.config.ts",
+    "test": "node scripts/build-content.mjs && vitest run --config vitest.config.ts",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "budget": "node scripts/check-bundle-budget.mjs"
@@ -30,6 +32,7 @@
     "@angular/build": "^22.0.0",
     "@angular/compiler-cli": "^22.0.0",
     "@axe-core/playwright": "^4.10.1",
+    "@clack/prompts": "^1.9.1",
     "@playwright/test": "^1.51.1",
     "@tailwindcss/vite": "^4.0.0",
     "@types/node": "^26.0.0",
