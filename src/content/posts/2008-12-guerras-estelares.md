@@ -1,9 +1,6 @@
 ---
 title: Guerras estelares
 slug: guerras-estelares
-originalPath: /2008/12/guerras-estelares.html
-year: 2008
-month: '12'
 date: '2008-12-18T19:46:00.004Z'
 updated: '2008-12-19T00:42:31.387Z'
 description: Tan sólo me tomó una semana ver los seis episodios de Star Wars . Pensé que iba a demorar más, pero la intensidad de esas películas desmoronó toda mi lista de…
@@ -11,14 +8,6 @@ tags:
 - películas
 - ideas
 - ciencia-ficción
-tagSlugs:
-- peliculas
-- ideas
-- ciencia-ficcion
-wordCount: 254
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/12/guerras-estelares.html
 ---
 
 <p>Tan sólo me tomó una semana ver los seis episodios de <a href="https://es.wikipedia.org/wiki/Star_Wars">Star Wars</a>. Pensé que iba a demorar más, pero la intensidad de esas películas desmoronó toda mi lista de prioridades.</p>

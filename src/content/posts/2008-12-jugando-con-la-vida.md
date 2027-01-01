@@ -1,9 +1,6 @@
 ---
 title: Jugando con la vida
 slug: jugando-con-la-vida
-originalPath: /2008/12/jugando-con-la-vida.html
-year: 2008
-month: '12'
 date: '2008-12-19T22:05:00.010Z'
 updated: '2010-04-01T04:51:51.572Z'
 description: Si los patrones de unos y ceros son "similares" a los patrones de las vidas y muertes humanas, si todo un individuo pudiera ser representado en un ordenador…
@@ -12,15 +9,6 @@ tags:
 - ideas
 - frases y citas
 - ciencia-ficción
-tagSlugs:
-- historia
-- ideas
-- frases-y-citas
-- ciencia-ficcion
-wordCount: 718
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/12/jugando-con-la-vida.html
 ---
 
 <blockquote>

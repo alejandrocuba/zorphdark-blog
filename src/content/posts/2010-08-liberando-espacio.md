@@ -1,9 +1,6 @@
 ---
 title: Liberando espacio
 slug: liberando-espacio
-originalPath: /2010/08/liberando-espacio.html
-year: 2010
-month: 08
 date: '2010-08-24T16:32:00.002Z'
 updated: '2019-08-31T02:47:26.446Z'
 description: ¡Bórrenme! -pedía a gritos desde el ciberespacio - ¡...ya no quiero vivir! . Luego de ser aprobada la operación, el consejo de especialistas procede a…
@@ -12,15 +9,6 @@ tags:
 - ciberespacio
 - cuento
 - ciencia-ficción
-tagSlugs:
-- ideas
-- ciberespacio
-- cuento
-- ciencia-ficcion
-wordCount: 96
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2010/08/liberando-espacio.html
 ---
 
 <p><strong>¡Bórrenme!</strong> -pedía a gritos <a href="https://www.zorphdark.com/2009/06/desde-el-ciberespacio.html">desde el ciberespacio</a>- <strong>¡...ya no quiero vivir!</strong>.</p>

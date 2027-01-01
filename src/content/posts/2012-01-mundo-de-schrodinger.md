@@ -1,9 +1,6 @@
 ---
 title: Mundo de Schrödinger
 slug: mundo-de-schrodinger
-originalPath: /2012/01/mundo-de-schrodinger.html
-year: 2012
-month: '01'
 date: '2012-01-04T02:27:00.002Z'
 updated: '2025-03-31T00:52:40.712Z'
 description: Cuando sales del armario, existe un 50% de probabilidad de que el mundo haya colapsado . La realidad , descrita como función de onda, tiene aspectos de "el…
@@ -12,15 +9,6 @@ tags:
 - libertad
 - ideas
 - autoestereoscópicas
-tagSlugs:
-- ciencia-ficcion
-- libertad
-- ideas
-- autoestereoscopicas
-wordCount: 113
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2012/01/mundo-de-schrodinger.html
 ---
 
 <p>Cuando sales del armario, <strong>existe un 50% de probabilidad de que el mundo haya colapsado</strong>.</p>

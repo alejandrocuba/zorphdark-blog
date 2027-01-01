@@ -1,9 +1,6 @@
 ---
 title: <em>The Walking Dead</em>
 slug: walking-dead
-originalPath: /2011/01/walking-dead.html
-year: 2011
-month: '01'
 date: '2011-01-04T01:49:00.011Z'
 updated: '2011-01-04T05:57:21.632Z'
 description: Descerebrar zombies es uno de los placeres que aún no nos han sido otorgados en el MundoReal™ . Por eso detonamos píxeles sobre sus cortezas . Para…
@@ -13,16 +10,6 @@ tags:
 - videojuegos
 - zombies
 - ciencia-ficción
-tagSlugs:
-- peliculas
-- ideas
-- videojuegos
-- zombies
-- ciencia-ficcion
-wordCount: 195
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2011/01/walking-dead.html
 ---
 
 <p>Descerebrar <em>zombies</em> es uno de los placeres que aún no nos han sido otorgados en el <a href="https://www.zorphdark.com/2009/09/mundoreal.html">MundoReal™</a>.</p>

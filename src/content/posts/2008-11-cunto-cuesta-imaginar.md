@@ -1,20 +1,11 @@
 ---
 title: ¿Cuánto cuesta imaginar?
 slug: cunto-cuesta-imaginar
-originalPath: /2008/11/cunto-cuesta-imaginar.html
-year: 2008
-month: '11'
 date: '2008-11-27T21:50:00.003Z'
 updated: '2008-11-27T22:01:56.447Z'
 description: Escribir requiere de magia; algo así como cuando un centenar de partículas generadas por la vara de un elfo maestro logran deslumbrarnos por su cuantía y…
 tags:
 - ideas
-tagSlugs:
-- ideas
-wordCount: 136
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/11/cunto-cuesta-imaginar.html
 ---
 
 <p>Escribir requiere de magia; algo así como cuando un centenar de partículas generadas por la vara de un elfo maestro logran deslumbrarnos por su cuantía y belleza.</p>

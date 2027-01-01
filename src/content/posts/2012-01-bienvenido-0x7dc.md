@@ -1,9 +1,6 @@
 ---
 title: ¡Bienvenido, 0x7DC!
 slug: bienvenido-0x7dc
-originalPath: /2012/01/bienvenido-0x7dc.html
-year: 2012
-month: '01'
 date: '2012-01-02T05:23:00.001Z'
 updated: '2025-03-31T00:53:11.411Z'
 description: Esa visión apocalíptica de la historia es algo que nos caracteriza a nosotros como occidentales, no es una filosofía de los mayas. - Rodrigo Liendo Stuardo…
@@ -15,18 +12,6 @@ tags:
 - fechas
 - ideas
 - ciberespacio
-tagSlugs:
-- frases-y-citas
-- musica
-- futuro
-- postapocalipsis
-- fechas
-- ideas
-- ciberespacio
-wordCount: 141
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2012/01/bienvenido-0x7dc.html
 ---
 
 <blockquote>Esa <a href="https://www.zorphdark.com/2011/12/aun-no-es-el-fin.html">visión apocalíptica</a> de la historia es <strong>algo que nos caracteriza a nosotros</strong> como occidentales, no es una filosofía de los mayas.</blockquote>

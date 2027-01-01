@@ -1,9 +1,6 @@
 ---
 title: Guarapo 3D
 slug: guarapo-3d
-originalPath: /2013/05/guarapo-3d.html
-year: 2013
-month: '05'
 date: '2013-05-08T16:23:00.002Z'
 updated: '2025-04-03T03:09:47.984Z'
 description: No tengo nada en contra de las guaraperas . Pero sorprende cuando el paso del tiempo transforma los restos de un cine en una. Vaso de guarapo a peso . Envase…
@@ -13,16 +10,6 @@ tags:
 - postapocalipsis
 - ideas
 - autoestereoscópicas
-tagSlugs:
-- cuba
-- peliculas
-- postapocalipsis
-- ideas
-- autoestereoscopicas
-wordCount: 344
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2013/05/guarapo-3d.html
 ---
 
 <p><strong>No tengo nada en contra de las guaraperas</strong>. Pero sorprende cuando el paso del tiempo transforma <em>los restos de un cine</em> en una. <strong>Vaso de guarapo a peso</strong>. Envase reciclado, para que el sabor de una fila de personas no genere residuos que puedan dañar la naturaleza.</p>

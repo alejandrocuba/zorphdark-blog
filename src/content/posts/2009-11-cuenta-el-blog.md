@@ -1,22 +1,12 @@
 ---
 title: 'Cuenta el blog:'
 slug: cuenta-el-blog
-originalPath: /2009/11/cuenta-el-blog.html
-year: 2009
-month: '11'
 date: '2009-11-07T18:39:00.006Z'
 updated: '2010-11-07T18:46:50.044Z'
 description: Se puede decir que he superado la mortalidad infantil de la blogosfera . En marzo por poco desaparezco, pero mi autor conoció a mucha gente bella , en las…
 tags:
 - blog
 - ideas
-tagSlugs:
-- blog
-- ideas
-wordCount: 196
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/11/cuenta-el-blog.html
 ---
 
 <p>Se puede decir que <strong>he superado la mortalidad infantil de la blogosfera</strong>. En marzo por poco desaparezco, pero mi autor conoció a <a href="https://www.bloggerscuba.com">mucha gente bella</a>, en las cuales se inspiró para no dejarme atrás.</p>

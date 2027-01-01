@@ -1,9 +1,6 @@
 ---
 title: De 2012 hacia atrás
 slug: de-2012-hacia-atras
-originalPath: /2010/02/de-2012-hacia-atras.html
-year: 2010
-month: '02'
 date: '2010-02-10T15:04:00.005Z'
 updated: '2012-12-18T17:10:44.680Z'
 description: Los que viajan constantemente hacia atrás en el tiempo aseguran que el postapocalipsis lo estamos sufriendo ahora . Después vendrá la lucha contra el…
@@ -12,15 +9,6 @@ tags:
 - historia
 - ideas
 - ciencia-ficción
-tagSlugs:
-- postapocalipsis
-- historia
-- ideas
-- ciencia-ficcion
-wordCount: 100
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2010/02/de-2012-hacia-atras.html
 ---
 
 <p>Los que viajan constantemente <a href="https://www.zorphdark.com/2009/07/retroceso.html">hacia atrás en el tiempo</a> aseguran que <strong>el postapocalipsis lo estamos sufriendo ahora</strong>.</p>

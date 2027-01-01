@@ -1,9 +1,6 @@
 ---
 title: Prosodia
 slug: prosodia
-originalPath: /2011/10/prosodia.html
-year: 2011
-month: '10'
 date: '2011-11-01T00:04:00.001Z'
 updated: '2022-08-12T14:21:17.702Z'
 description: Mantener el cuerpo en el aire con las manos adheridas a cualquier superficie. Levitar sobre el agua. Esbozar auriculares mientras hablas. No importa lo que…
@@ -11,14 +8,6 @@ tags:
 - ideas
 - autoestereoscópicas
 - literatura
-tagSlugs:
-- ideas
-- autoestereoscopicas
-- literatura
-wordCount: 83
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2011/10/prosodia.html
 ---
 
 <p>Mantener el cuerpo en el aire con las manos adheridas a cualquier superficie. Levitar sobre el agua. Esbozar auriculares mientras hablas.</p>

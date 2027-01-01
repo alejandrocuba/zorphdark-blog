@@ -1,6 +1,8 @@
 /// <reference types="vitest" />
 import { defineConfig } from 'vite';
 import analog from '@analogjs/platform';
+import angular from '@analogjs/vite-plugin-angular';
+import { nitro } from 'nitro/vite';
 import tailwindcss from '@tailwindcss/vite';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,11 +11,11 @@ interface GeneratedIndex {
   years: Array<{ year: number; count: number }>;
   tags: Array<{ name: string; slug: string; count: number }>;
   pages: Array<{ originalPath: string }>;
-  posts: Array<{ originalPath: string }>;
 }
 
 function getPrerenderRoutes(): string[] {
-  const indexPath = path.resolve(__dirname, 'src/app/data/generated-index.json');
+  const indexPath = path.resolve(import.meta.dirname, 'src/app/data/generated-index.json');
+  const postsIndexPath = path.resolve(import.meta.dirname, 'public/data/posts-index.json');
   const baseRoutes = ['/', '/archivo', '/404'];
   if (!fs.existsSync(indexPath)) {
     return baseRoutes;
@@ -29,8 +31,11 @@ function getPrerenderRoutes(): string[] {
   for (const pg of index.pages) {
     routes.add(pg.originalPath);
   }
-  for (const p of index.posts) {
-    routes.add(p.originalPath);
+  if (fs.existsSync(postsIndexPath)) {
+    const posts = JSON.parse(fs.readFileSync(postsIndexPath, 'utf-8')) as Array<{ originalPath: string }>;
+    for (const p of posts) {
+      routes.add(p.originalPath);
+    }
   }
   return Array.from(routes);
 }
@@ -50,18 +55,23 @@ export default defineConfig(() => ({
         routes: getPrerenderRoutes(),
         sitemap: undefined,
       },
-      nitro: {
-        preset: 'static',
-        prerender: {
-          failOnError: true,
-        },
+    }),
+    angular(),
+    nitro({
+      preset: 'static',
+      output: {
+        dir: 'dist/analog',
+        publicDir: 'dist/analog/public',
+      },
+      prerender: {
+        failOnError: true,
       },
     }),
   ],
   test: {
     globals: true,
     environment: 'jsdom',
-    setupFiles: [path.resolve(__dirname, 'src/test-setup.ts')],
+    setupFiles: [path.resolve(import.meta.dirname, 'src/test-setup.ts')],
     include: ['src/**/*.spec.ts'],
     reporters: ['default'],
   },

@@ -1,9 +1,6 @@
 ---
 title: Megadictos
 slug: megadictos
-originalPath: /2011/05/megadictos.html
-year: 2011
-month: '05'
 date: '2011-05-01T16:59:00Z'
 updated: '2021-12-18T16:38:45.777Z'
 description: Nos bañamos para no ensuciar los teclados. Comemos para interactuar con la computadora . Cepillamos nuestros dientes para dejar un fino rastro de aliento…
@@ -11,14 +8,6 @@ tags:
 - ideas
 - geek
 - ciberespacio
-tagSlugs:
-- ideas
-- geek
-- ciberespacio
-wordCount: 101
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2011/05/megadictos.html
 ---
 
 <p>Nos bañamos para no ensuciar los teclados. <strong>Comemos para interactuar con la computadora</strong>.</p>

@@ -1,22 +1,12 @@
 ---
 title: Móntate, que te quedas
 slug: montate-que-te-quedas
-originalPath: /2012/01/montate-que-te-quedas.html
-year: 2012
-month: '01'
 date: '2012-01-07T04:58:00.002Z'
 updated: '2025-03-31T00:52:15.349Z'
 description: Los Principios cubanos de la transportación no proceden para el resto de los humanos. El transporte en Cuba es un experimento . Si lanzas una moneda…
 tags:
 - Cuba
 - ideas
-tagSlugs:
-- cuba
-- ideas
-wordCount: 105
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2012/01/montate-que-te-quedas.html
 ---
 
 <p>Los <a href="https://www.zorphdark.com/2010/10/principios-cubanos-de-la-transportacion.html">Principios cubanos de la transportación</a> no proceden para el resto de los humanos.</p>

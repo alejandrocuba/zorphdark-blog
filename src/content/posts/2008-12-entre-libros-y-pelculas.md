@@ -1,9 +1,6 @@
 ---
 title: Entre libros y películas
 slug: entre-libros-y-pelculas
-originalPath: /2008/12/entre-libros-y-pelculas.html
-year: 2008
-month: '12'
 date: '2008-12-10T02:33:00.002Z'
 updated: '2011-01-06T17:31:28.522Z'
 description: Hoy fue un día atípico. Interesante... como esos que quisiera repetir alguna otra vez. Realmente no esperaba que fuese de otra manera, pues Hervé Fischer me…
@@ -12,15 +9,6 @@ tags:
 - Cuba
 - ideas
 - literatura
-tagSlugs:
-- peliculas
-- cuba
-- ideas
-- literatura
-wordCount: 338
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/12/entre-libros-y-pelculas.html
 ---
 
 <p>Hoy fue un día atípico. Interesante... como esos que quisiera repetir alguna otra vez.</p>

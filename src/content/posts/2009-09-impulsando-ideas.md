@@ -1,20 +1,11 @@
 ---
 title: Impulsando ideas
 slug: impulsando-ideas
-originalPath: /2009/09/impulsando-ideas.html
-year: 2009
-month: 09
 date: '2009-09-28T21:51:00.008Z'
 updated: '2009-09-29T01:11:27.340Z'
 description: Uno de los instantes que más he esperado durante este año ocurrió el pasado fin de semana, cuando tuve la oportunidad de votar por una de las tantas ideas…
 tags:
 - ideas
-tagSlugs:
-- ideas
-wordCount: 275
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/09/impulsando-ideas.html
 ---
 
 <p>Uno de los instantes que más he esperado durante este año ocurrió el pasado fin de semana, cuando tuve la oportunidad de votar por una de las tantas <a href="https://www.project10tothe100.com/intl/ES/vote.html">ideas disponibles</a> para hacer de éste un planeta mejor.</p>

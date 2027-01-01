@@ -1,9 +1,6 @@
 ---
 title: Brecha van Helsing
 slug: brecha-van-helsing
-originalPath: /2010/10/brecha-van-helsing.html
-year: 2010
-month: '10'
 date: '2010-10-13T13:47:00.003Z'
 updated: '2019-08-17T00:18:14.949Z'
 description: 'Los humanos hemos logrado otra ventaja sobre los no-muertos: podemos interactuar con interfaces táctiles capacitivas . A los zombies, espectros y vampiros…'
@@ -13,16 +10,6 @@ tags:
 - ciberespacio
 - zombies
 - ciencia-ficción
-tagSlugs:
-- postapocalipsis
-- ideas
-- ciberespacio
-- zombies
-- ciencia-ficcion
-wordCount: 70
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2010/10/brecha-van-helsing.html
 ---
 
 <p>Los humanos hemos logrado otra ventaja sobre los no-muertos: <strong>podemos interactuar con interfaces táctiles capacitivas</strong>.</p>

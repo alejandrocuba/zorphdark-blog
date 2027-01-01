@@ -1,9 +1,6 @@
 ---
 title: Batido de mango
 slug: batido-de-mango
-originalPath: /2019/08/batido-de-mango.html
-year: 2019
-month: 08
 date: '2019-08-07T18:43:00.001Z'
 updated: '2025-03-31T00:25:46.531Z'
 description: No es sólo el cruce de la fruta con leche y azúcar . Lleva dentro mucho polvo que le cae de encima o le atraviesa por los lados. Trazas efímeras que deberías…
@@ -12,15 +9,6 @@ tags:
 - Dios
 - postapocalipsis
 - ideas
-tagSlugs:
-- ciencia-ficcion
-- dios
-- postapocalipsis
-- ideas
-wordCount: 137
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2019/08/batido-de-mango.html
 ---
 
 <p>No es sólo <strong>el cruce de la fruta con leche y azúcar</strong>. Lleva dentro <a href="https://www.zorphdark.com/2012/06/historia-del-universo.html">mucho polvo</a> que le cae de encima o le atraviesa por los lados. Trazas efímeras que <strong>deberías degustar</strong> antes de que vuelvan hacia todas partes.</p>

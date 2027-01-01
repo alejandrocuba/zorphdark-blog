@@ -1,9 +1,6 @@
 ---
 title: Carl Sagan
 slug: carl-sagan
-originalPath: /2008/12/carl-sagan.html
-year: 2008
-month: '12'
 date: '2008-12-26T04:40:00.001Z'
 updated: '2011-03-10T07:24:07.473Z'
 description: Cinco días tras cumplirse el XII aniversario de su fallecimiento, continúa impresionándome su vida y su obra. Y no creo que deje de surtir tal efecto en…
@@ -12,15 +9,6 @@ tags:
 - frases y citas
 - ciencia
 - universo
-tagSlugs:
-- ideas
-- frases-y-citas
-- ciencia
-- universo
-wordCount: 450
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/12/carl-sagan.html
 ---
 
 <p>Cinco días tras cumplirse el XII aniversario de su fallecimiento, continúa impresionándome su vida y su obra. Y no creo que deje de surtir tal efecto en aquellas personas que han podido percibir al menos una pizca de su legado.</p>

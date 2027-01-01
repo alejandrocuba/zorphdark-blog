@@ -1,9 +1,6 @@
 ---
 title: Compactificados
 slug: recopilamos-nuestros-datos-en-el
-originalPath: /2025/03/recopilamos-nuestros-datos-en-el.html
-year: 2025
-month: '03'
 date: '2025-03-19T02:59:00.009Z'
 updated: '2025-03-19T03:11:08.785Z'
 description: Recopilamos nuestros datos en el espacio-tiempo, no porque el espacio-tiempo sea fundamental, sino porque la evolución nos ha obligado a usar una interfaz , y…
@@ -11,14 +8,6 @@ tags:
 - frases y citas
 - ciencia-ficción
 - universo
-tagSlugs:
-- frases-y-citas
-- ciencia-ficcion
-- universo
-wordCount: 80
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2025/03/recopilamos-nuestros-datos-en-el.html
 ---
 
 <blockquote>

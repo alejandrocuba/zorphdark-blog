@@ -1,4 +1,13 @@
-import { Routes, UrlMatcher, UrlSegment } from '@angular/router';
+import { inject } from '@angular/core';
+import { ResolveFn, Routes, UrlMatcher, UrlSegment } from '@angular/router';
+import { ContentStore } from './data/content-store';
+import type {
+  FullPost,
+  LegacyComment,
+  PostNavLink,
+  PostSummary,
+  StaticPageContent,
+} from './data/content.model';
 import { HomePage } from './pages/home-page';
 import { PostPage } from './pages/post-page';
 import { StaticPage } from './pages/static-page';
@@ -6,6 +15,44 @@ import { YearPage } from './pages/year-page';
 import { TagPage } from './pages/tag-page';
 import { ArchivePage } from './pages/archive-page';
 import { NotFoundPage } from './pages/not-found-page';
+
+export interface ResolvedPost {
+  post: FullPost | null;
+  adjacent: { prev: PostNavLink | null; next: PostNavLink | null };
+  comments: LegacyComment[];
+}
+
+export const postResolver: ResolveFn<ResolvedPost> = async (route) => {
+  const store = inject(ContentStore);
+  const year = route.paramMap.get('year') || '';
+  const month = route.paramMap.get('month') || '';
+  const slug = (route.paramMap.get('slug') || '').replace(/\.html$/, '');
+  const post = await store.loadPost(year, month, slug);
+  if (!post) {
+    return { post: null, adjacent: { prev: null, next: null }, comments: [] };
+  }
+  const comments = post.commentCount > 0 ? await store.loadComments(post.commentKey) : [];
+  const adjacent = post.adjacent ?? { prev: null, next: null };
+  return { post, adjacent, comments };
+};
+
+export const staticPageResolver: ResolveFn<StaticPageContent | null> = async (route) => {
+  const store = inject(ContentStore);
+  const slug = (route.paramMap.get('slug') || '').replace(/\.html$/, '');
+  return store.loadPage(slug);
+};
+
+export const yearPostsResolver: ResolveFn<PostSummary[]> = async (route) => {
+  const store = inject(ContentStore);
+  const yearNum = Number(route.paramMap.get('year'));
+  return Number.isFinite(yearNum) ? store.getPostsByYear(yearNum) : [];
+};
+
+export const tagPostsResolver: ResolveFn<PostSummary[]> = async (route) => {
+  const store = inject(ContentStore);
+  const slug = route.paramMap.get('tag') || '';
+  return slug ? store.getPostsByTagSlug(slug) : [];
+};
 
 export const postHtmlMatcher: UrlMatcher = (segments: UrlSegment[]) => {
   if (
@@ -57,10 +104,10 @@ export const yearMatcher: UrlMatcher = (segments: UrlSegment[]) => {
 export const routes: Routes = [
   { path: '', component: HomePage, pathMatch: 'full' },
   { path: 'archivo', component: ArchivePage },
-  { path: 'etiqueta/:tag', component: TagPage },
-  { matcher: staticHtmlMatcher, component: StaticPage },
-  { matcher: postHtmlMatcher, component: PostPage },
-  { matcher: yearMatcher, component: YearPage },
+  { path: 'etiqueta/:tag', component: TagPage, resolve: { posts: tagPostsResolver } },
+  { matcher: staticHtmlMatcher, component: StaticPage, resolve: { page: staticPageResolver } },
+  { matcher: postHtmlMatcher, component: PostPage, resolve: { resolved: postResolver } },
+  { matcher: yearMatcher, component: YearPage, resolve: { posts: yearPostsResolver } },
   { path: '404', component: NotFoundPage },
   { path: '**', component: NotFoundPage },
 ];

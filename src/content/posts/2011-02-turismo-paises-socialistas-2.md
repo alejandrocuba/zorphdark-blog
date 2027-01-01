@@ -1,9 +1,6 @@
 ---
 title: Turismo a países socialistas [2]
 slug: turismo-paises-socialistas-2
-originalPath: /2011/02/turismo-paises-socialistas-2.html
-year: 2011
-month: '02'
 date: '2011-02-18T03:55:00.001Z'
 updated: '2026-12-26T20:35:16.766Z'
 description: La renovada agencia Viajes Cuba le invita a informarse acerca de los destinos turísticos que usted visitará. Nuestros representantes, a su disposición desde…
@@ -12,15 +9,6 @@ tags:
 - Cuba
 - historia
 - ciencia-ficción
-tagSlugs:
-- futuro
-- cuba
-- historia
-- ciencia-ficcion
-wordCount: 465
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2011/02/turismo-paises-socialistas-2.html
 ---
 
 <p>La renovada <strong>agencia <a href="https://www.zorphdark.com/2011/02/turismo-paises-socialistas-1.html"><em>Viajes Cuba</em></a></strong> le invita a informarse acerca de los destinos turísticos que usted visitará.</p>

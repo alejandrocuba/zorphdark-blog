@@ -1,9 +1,6 @@
 ---
 title: Anabiosis
 slug: anabiosis
-originalPath: /2025/12/anabiosis.html
-year: 2025
-month: '12'
 date: '2025-12-12T03:11:00.003Z'
 updated: '2025-12-18T04:23:37.426Z'
 description: Qué interesante. No estoy despierta ni dormida, sino ambas cosas . O ninguna de las dos. (...) Tengo que soñar La Habana para que otros puedan refugiarse allí…
@@ -11,14 +8,6 @@ tags:
 - frases y citas
 - ciencia-ficción
 - Cuba
-tagSlugs:
-- frases-y-citas
-- ciencia-ficcion
-- cuba
-wordCount: 31
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2025/12/anabiosis.html
 ---
 
 <blockquote>

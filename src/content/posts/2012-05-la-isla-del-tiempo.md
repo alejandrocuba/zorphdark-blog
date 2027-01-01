@@ -1,9 +1,6 @@
 ---
 title: La isla del tiempo
 slug: la-isla-del-tiempo
-originalPath: /2012/05/la-isla-del-tiempo.html
-year: 2012
-month: '05'
 date: '2012-05-24T13:14:00.001Z'
 updated: '2025-04-13T23:39:44.811Z'
 description: Salir de sus límites para sincronizar el reloj . Regresar del futuro para desemparejar las fases . La libreta de abastecimiento no constituye un documento de…
@@ -12,15 +9,6 @@ tags:
 - postapocalipsis
 - ideas
 - ciencia-ficción
-tagSlugs:
-- cuba
-- postapocalipsis
-- ideas
-- ciencia-ficcion
-wordCount: 188
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2012/05/la-isla-del-tiempo.html
 ---
 
 <p>Salir de sus límites <strong>para sincronizar el reloj</strong>. Regresar del futuro para <a href="https://www.zorphdark.com/2009/08/desfasaje.html">desemparejar las fases</a>.</p>

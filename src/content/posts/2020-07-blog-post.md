@@ -1,9 +1,6 @@
 ---
 title: Lo que sale del confinamiento
 slug: blog-post
-originalPath: /2020/07/blog-post.html
-year: 2020
-month: '07'
 date: '2020-07-21T22:17:00.004Z'
 updated: '2025-03-31T00:05:10.461Z'
 description: Raíles mucho menos pesados que el viento . Cucharas que se doblan, que se pegan. Ocho y treinta y dos pe eme . Siendo eme una doble uve inversa . Aún no…
@@ -13,16 +10,6 @@ tags:
 - ideas
 - autoestereoscópicas
 - pasatiempos
-tagSlugs:
-- libertad
-- postapocalipsis
-- ideas
-- autoestereoscopicas
-- pasatiempos
-wordCount: 160
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2020/07/blog-post.html
 ---
 
 <p>Raíles <a href="https://www.zorphdark.com/2010/10/sleeping-in-airports.html">mucho menos pesados que el viento</a>. Cucharas que se doblan, que se pegan. <strong>Ocho y treinta y dos pe eme</strong>. Siendo eme <a href="https://www.zorphdark.com/2010/11/ortogramas.html">una doble uve inversa</a>.</p>

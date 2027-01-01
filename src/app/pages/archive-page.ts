@@ -13,7 +13,7 @@ import { SeoMeta } from '../layout/seo-meta';
       <header class="mb-12 border-b border-[var(--zd-border-hairline)] pb-8">
         <h1 class="zd-display-title m-0">Archivo</h1>
         <p class="mt-3 text-base text-[var(--zd-text-secondary)]">
-          {{ totalPosts }} entradas publicadas entre 2008 y 2026, organizadas por año y etiqueta.
+          {{ totalPosts }} entradas publicadas entre {{ minYear }} y {{ maxYear }}, organizadas por año y etiqueta.
         </p>
       </header>
 
@@ -60,6 +60,8 @@ export class ArchivePage implements OnInit {
   readonly years = this.store.getYears();
   readonly tags = this.store.getTags();
   readonly totalPosts = this.store.index.totalPosts;
+  readonly maxYear = this.years.length > 0 ? this.years[0].year : new Date().getUTCFullYear();
+  readonly minYear = this.years.length > 0 ? this.years[this.years.length - 1].year : this.maxYear;
 
   ngOnInit(): void {
     this.seo.update({

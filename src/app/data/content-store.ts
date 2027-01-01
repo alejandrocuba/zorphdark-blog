@@ -1,13 +1,14 @@
-import { Injectable, inject, PLATFORM_ID, TransferState, makeStateKey } from '@angular/core';
-import { isPlatformServer } from '@angular/common';
+import { Injectable, inject, TransferState, makeStateKey } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import generatedIndex from './generated-index.json';
+import { CONTENT_LOADER } from './content-loader';
 import type {
   FeedPostItem,
   FullPost,
   LegacyComment,
   PaginationMeta,
+  PostNavLink,
   PostSummary,
   SiteIndex,
   StaticPageContent,
@@ -16,16 +17,18 @@ import type {
 } from './content.model';
 
 /**
- * Provides compact index metadata synchronously (zero post bodies in main bundle)
- * and loads paginated feed chunks, individual articles, and legacy comments on demand
- * in the browser or directly from disk during SSG prerendering.
- * Uses Angular TransferState so SSR-loaded data hydrates synchronously with CLS = 0.
+ * Provides tiny site metadata synchronously (years, tags, pages, pagination)
+ * and lazily loads post summaries, feed chunks, articles, and legacy comments
+ * via `CONTENT_LOADER` (server disk) or `HttpClient` (browser), with TransferState hydration.
  */
 @Injectable({ providedIn: 'root' })
 export class ContentStore {
   private readonly http = inject(HttpClient);
-  private readonly platformId = inject(PLATFORM_ID);
   private readonly transferState = inject(TransferState);
+  private readonly serverLoader = inject(CONTENT_LOADER, { optional: true });
+  private postsIndexCache: PostSummary[] | null = null;
+  private postsIndexPromise: Promise<PostSummary[]> | null = null;
+
   readonly index: SiteIndex = generatedIndex as SiteIndex;
 
   getYears(): YearSummary[] {
@@ -44,16 +47,6 @@ export class ContentStore {
     };
   }
 
-  getPostsByYear(year: number): PostSummary[] {
-    return this.index.posts.filter((p) => p.year === year && !p.draft);
-  }
-
-  getPostsByTagSlug(tagSlug: string): PostSummary[] {
-    return this.index.posts.filter(
-      (p) => !p.draft && p.tags.some((t) => t.slug === tagSlug),
-    );
-  }
-
   findTag(tagSlug: string): TagSummary | undefined {
     return this.index.tags.find((t) => t.slug === tagSlug);
   }
@@ -70,14 +63,63 @@ export class ContentStore {
     };
   }
 
-  readCachedFeedPage(pageNumber: number): FeedPostItem[] | null {
-    const stateKey = makeStateKey<FeedPostItem[]>(`zd:/data/page-${pageNumber}.json`);
-    if (this.transferState.hasKey(stateKey)) {
-      const cached = this.transferState.get(stateKey, []);
-      this.transferState.remove(stateKey);
-      return cached;
+  async ensurePostsIndex(): Promise<PostSummary[]> {
+    if (this.postsIndexCache) {
+      return this.postsIndexCache;
     }
-    return null;
+    if (this.postsIndexPromise) {
+      return this.postsIndexPromise;
+    }
+    this.postsIndexPromise = this.loadJson<PostSummary[]>(
+      'public/data/posts-index.json',
+      '/data/posts-index.json',
+    )
+      .then((list) => {
+        this.postsIndexCache = list;
+        return list;
+      })
+      .catch((err) => {
+        this.postsIndexPromise = null;
+        throw err;
+      });
+    return this.postsIndexPromise;
+  }
+
+  async getPostsByYear(year: number): Promise<PostSummary[]> {
+    try {
+      return await this.loadJson<PostSummary[]>(
+        `public/data/years/${year}.json`,
+        `/data/years/${year}.json`,
+      );
+    } catch {
+      return [];
+    }
+  }
+
+  async getPostsByTagSlug(tagSlug: string): Promise<PostSummary[]> {
+    try {
+      return await this.loadJson<PostSummary[]>(
+        `public/data/tags/${tagSlug}.json`,
+        `/data/tags/${tagSlug}.json`,
+      );
+    } catch {
+      return [];
+    }
+  }
+
+  async getAdjacentPosts(originalPath: string): Promise<{ prev: PostNavLink | null; next: PostNavLink | null }> {
+    const posts = await this.ensurePostsIndex();
+    const idx = posts.findIndex((p) => p.originalPath === originalPath);
+    if (idx === -1) {
+      return { prev: null, next: null };
+    }
+    // `posts` is sorted newest-first, so idx + 1 is older (previous) and idx - 1 is newer (next).
+    const older = idx + 1 < posts.length ? posts[idx + 1] : null;
+    const newer = idx > 0 ? posts[idx - 1] : null;
+    return {
+      prev: older ? { title: older.title, originalPath: older.originalPath } : null,
+      next: newer ? { title: newer.title, originalPath: newer.originalPath } : null,
+    };
   }
 
   async loadFeedPage(pageNumber: number): Promise<FeedPostItem[]> {
@@ -125,12 +167,8 @@ export class ContentStore {
       return cached;
     }
 
-    if (isPlatformServer(this.platformId)) {
-      const fs = await import('node:fs/promises');
-      const path = await import('node:path');
-      const fullPath = path.resolve(process.cwd(), serverRelativePath);
-      const raw = await fs.readFile(fullPath, 'utf-8');
-      const parsed = JSON.parse(raw) as T;
+    if (this.serverLoader) {
+      const parsed = await this.serverLoader<T>(serverRelativePath, browserUrl);
       this.transferState.set(stateKey, parsed);
       return parsed;
     }

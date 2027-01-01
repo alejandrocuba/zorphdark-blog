@@ -1,9 +1,6 @@
 ---
 title: Ring-a-Ling
 slug: ring-ling
-originalPath: /2011/07/ring-ling.html
-year: 2011
-month: '07'
 date: '2011-07-14T14:28:00.004Z'
 updated: '2025-04-13T23:43:42.583Z'
 description: ♣ Pues mira, que a mediados de los años '20 encontré uno de esos teléfonos públicos rodeados de silencio . Con el viejo logo de ETECSA a punto de bostezar. ♥…
@@ -12,15 +9,6 @@ tags:
 - historia
 - ideas
 - ciencia-ficción
-tagSlugs:
-- cuba
-- historia
-- ideas
-- ciencia-ficcion
-wordCount: 194
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2011/07/ring-ling.html
 ---
 
 <p>♣ Pues mira, que a mediados de los años '20 encontré <strong>uno de esos teléfonos públicos rodeados de silencio</strong>. Con el viejo logo de <a href="https://www.etecsa.cu/">ETECSA</a> a punto de bostezar.</p>

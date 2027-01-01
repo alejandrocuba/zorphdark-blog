@@ -1,22 +1,12 @@
 ---
 title: Fe en el caos
 slug: fe-en-el-caos
-originalPath: /2009/10/fe-en-el-caos.html
-year: 2009
-month: '10'
 date: '2009-10-16T18:12:00.002Z'
 updated: '2009-10-16T18:15:12.966Z'
 description: Las matemáticas son el lenguaje de la naturaleza. Todo lo que nos rodea puede representarse y comprenderse mediante números. Si dibujas un gráfico con esos…
 tags:
 - frases y citas
 - ciencia
-tagSlugs:
-- frases-y-citas
-- ciencia
-wordCount: 42
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/10/fe-en-el-caos.html
 ---
 
 <blockquote>

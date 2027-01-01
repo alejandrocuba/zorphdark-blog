@@ -1,9 +1,6 @@
 ---
 title: La blogosfera cubana
 slug: la-blogosfera-cubana
-originalPath: /2010/03/la-blogosfera-cubana.html
-year: 2010
-month: '03'
 date: '2010-03-19T14:38:00.003Z'
 updated: '2011-01-10T15:41:55.501Z'
 description: Guarda un renacer de ideas , donde vuelan libres las palabras. Aleteando hipervínculos hacia el perfil de cada joven con sospechas de un futuro de nuevas…
@@ -13,16 +10,6 @@ tags:
 - ideas
 - ciberespacio
 - blog
-tagSlugs:
-- libertad
-- cuba
-- ideas
-- ciberespacio
-- blog
-wordCount: 82
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2010/03/la-blogosfera-cubana.html
 ---
 
 <p>Guarda un <strong>renacer de ideas</strong>, donde vuelan libres las palabras. Aleteando hipervínculos hacia el perfil de cada joven con sospechas de <a href="https://www.zorphdark.com/2009/08/desfasaje.html">un futuro de nuevas experiencias</a>.</p>

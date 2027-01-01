@@ -1,9 +1,6 @@
 ---
 title: Diferendo químico
 slug: diferendo-quimico
-originalPath: /2011/05/diferendo-quimico.html
-year: 2011
-month: '05'
 date: '2011-05-11T17:41:00.015Z'
 updated: '2011-07-12T03:04:05.825Z'
 description: Los primeros cubanos procedían de la Florida . La tierra al norte del estrecho que separaba al perezoso de nalgas gigantes de su extinción definitiva . Pescar…
@@ -12,15 +9,6 @@ tags:
 - historia
 - ideas
 - ciencia-ficción
-tagSlugs:
-- cuba
-- historia
-- ideas
-- ciencia-ficcion
-wordCount: 190
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2011/05/diferendo-quimico.html
 ---
 
 <p><strong>Los primeros cubanos <a href="https://www.zorphdark.com/2010/11/evolucion.html">procedían de la Florida</a></strong>. La tierra al norte del estrecho que separaba al perezoso de nalgas gigantes de <a href="https://www.zorphdark.com/2011/04/cadena-alimenticia.html">su extinción definitiva</a>.</p>

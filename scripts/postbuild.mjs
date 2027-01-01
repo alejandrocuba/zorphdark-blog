@@ -11,35 +11,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { generateLlmsTxt, generateRssXml, generateSitemapXml } from './feed-generators.mjs';
 
 const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, 'dist/analog/public');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const INDEX_PATH = path.join(ROOT, 'src/app/data/generated-index.json');
-const CANONICAL_ORIGIN = 'https://www.zorphdark.com';
+const POSTS_INDEX_PATH = path.join(ROOT, 'public/data/posts-index.json');
 
 if (!fs.existsSync(OUT_DIR)) {
   console.error(`ERROR: build output directory not found: ${OUT_DIR}`);
   process.exit(1);
-}
-
-function escapeXml(value) {
-  return String(value)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&apos;');
-}
-
-function toIsoDate(value) {
-  const d = new Date(value);
-  return Number.isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString();
-}
-
-function toRfc822(value) {
-  const d = new Date(value);
-  return Number.isNaN(d.getTime()) ? new Date().toUTCString() : d.toUTCString();
 }
 
 function flattenHtmlDirectories(dir) {
@@ -78,109 +60,25 @@ if (!fs.existsSync(root404)) {
   process.exit(1);
 }
 
-// Generate sitemap.xml, rss.xml, llms.txt from compact index
+// Generate sitemap.xml, rss.xml, llms.txt from split indexes
 const index = JSON.parse(fs.readFileSync(INDEX_PATH, 'utf-8'));
+const posts = fs.existsSync(POSTS_INDEX_PATH)
+  ? JSON.parse(fs.readFileSync(POSTS_INDEX_PATH, 'utf-8'))
+  : [];
 
-const sitemapUrls = [
-  { loc: `${CANONICAL_ORIGIN}/`, priority: '1.0' },
-  { loc: `${CANONICAL_ORIGIN}/archivo/`, priority: '0.8' },
-  ...index.years.map((y) => ({ loc: `${CANONICAL_ORIGIN}/${y.year}/`, priority: '0.7' })),
-  ...index.tags.map((t) => ({ loc: `${CANONICAL_ORIGIN}/etiqueta/${t.slug}/`, priority: '0.6' })),
-  ...index.pages
-    .filter((pg) => !pg.draft && !pg.noindex)
-    .map((pg) => ({
-      loc: `${CANONICAL_ORIGIN}${pg.originalPath}`,
-      lastmod: toIsoDate(pg.updated || pg.date),
-      priority: '0.8',
-    })),
-  ...index.posts
-    .filter((p) => !p.draft && !p.noindex)
-    .map((p) => ({
-      loc: `${CANONICAL_ORIGIN}${p.originalPath}`,
-      lastmod: toIsoDate(p.updated || p.date),
-      priority: '0.7',
-    })),
-];
-
-const sitemapXml =
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  sitemapUrls
-    .map(
-      (u) =>
-        `  <url>\n    <loc>${escapeXml(u.loc)}</loc>` +
-        (u.lastmod ? `\n    <lastmod>${escapeXml(u.lastmod)}</lastmod>` : '') +
-        (u.priority ? `\n    <priority>${u.priority}</priority>` : '') +
-        `\n  </url>`,
-    )
-    .join('\n') +
-  `\n</urlset>\n`;
-
-const rssPosts = index.posts.filter((p) => !p.draft && !p.noindex).slice(0, 50);
-const lastBuildDate = rssPosts[0] ? toRfc822(rssPosts[0].updated || rssPosts[0].date) : new Date().toUTCString();
-const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>${escapeXml(index.title)}</title>
-    <link>${CANONICAL_ORIGIN}/</link>
-    <atom:link href="${CANONICAL_ORIGIN}/rss.xml" rel="self" type="application/rss+xml" />
-    <description>${escapeXml(index.description)}</description>
-    <language>es</language>
-    <lastBuildDate>${escapeXml(lastBuildDate)}</lastBuildDate>
-${rssPosts
-  .map((p) => {
-    const link = `${CANONICAL_ORIGIN}${p.originalPath}`;
-    const cats = p.tags.map((t) => `      <category>${escapeXml(t.name)}</category>`).join('\n');
-    return `    <item>
-      <title>${escapeXml(p.title)}</title>
-      <link>${escapeXml(link)}</link>
-      <guid isPermaLink="true">${escapeXml(link)}</guid>
-      <pubDate>${escapeXml(toRfc822(p.date))}</pubDate>
-      <description>${escapeXml(p.description)}</description>${cats ? `\n${cats}` : ''}
-    </item>`;
-  })
-  .join('\n')}
-  </channel>
-</rss>
-`;
-
-const llmsTxt = `# ${index.title}
-
-> ${index.description}
-
-Autor: Alejandro Cuba Ruiz (ZorphDark)
-Idioma: Español (es)
-Dominio canónico: ${CANONICAL_ORIGIN}
-Entradas publicadas: ${index.totalPosts}
-
-## Páginas principales
-- [Portada](${CANONICAL_ORIGIN}/): Entradas recientes
-- [Archivo completo](${CANONICAL_ORIGIN}/archivo/): Índice cronológico y por etiquetas
-- [Feed RSS 2.0](${CANONICAL_ORIGIN}/rss.xml): Sindicación actualizada
-- [Sitemap XML](${CANONICAL_ORIGIN}/sitemap.xml): Mapa canónico del sitio
-${index.pages
-  .filter((pg) => !pg.draft && !pg.noindex)
-  .map((pg) => `- [${pg.title}](${CANONICAL_ORIGIN}${pg.originalPath}): ${pg.description}`)
-  .join('\n')}
-
-## Índice por año
-${index.years.map((y) => `- [${y.year}](${CANONICAL_ORIGIN}/${y.year}/) (${y.count} entradas)`).join('\n')}
-
-## Etiquetas destacadas
-${index.tags
-  .slice(0, 15)
-  .map((t) => `- [#${t.name}](${CANONICAL_ORIGIN}/etiqueta/${t.slug}/) (${t.count})`)
-  .join('\n')}
-`;
+const sitemap = generateSitemapXml(index, posts);
+const rss = generateRssXml(index, posts, 50);
+const llmsTxt = generateLlmsTxt(index);
 
 for (const [name, content] of [
-  ['sitemap.xml', sitemapXml],
-  ['rss.xml', rssXml],
+  ['sitemap.xml', sitemap.xml],
+  ['rss.xml', rss.xml],
   ['llms.txt', llmsTxt],
 ]) {
   fs.writeFileSync(path.join(PUBLIC_DIR, name), content, 'utf-8');
   fs.writeFileSync(path.join(OUT_DIR, name), content, 'utf-8');
 }
-console.log(`Generated sitemap.xml (${sitemapUrls.length} URLs), rss.xml (${rssPosts.length} items), and llms.txt.`);
+console.log(`Generated sitemap.xml (${sitemap.count} URLs), rss.xml (${rss.count} items), and llms.txt.`);
 
 // Run Pagefind indexing over prerendered HTML
 const pagefindBin = path.join(ROOT, 'node_modules/.bin/pagefind');

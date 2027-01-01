@@ -1,9 +1,6 @@
 ---
 title: Turismo a países socialistas [1]
 slug: turismo-paises-socialistas-1
-originalPath: /2011/02/turismo-paises-socialistas-1.html
-year: 2011
-month: '02'
 date: '2011-02-16T18:03:00.001Z'
 updated: '2026-12-26T20:17:31.124Z'
 description: La renovada agencia Viajes Cuba actúa como intermediaria entre usted, el equipo de médicos e Intourist , Sputnik , Cedok , Jugendtourist y demás agencias…
@@ -12,15 +9,6 @@ tags:
 - Cuba
 - historia
 - ciencia-ficción
-tagSlugs:
-- futuro
-- cuba
-- historia
-- ciencia-ficcion
-wordCount: 443
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2011/02/turismo-paises-socialistas-1.html
 ---
 
 <p>La renovada <strong>agencia <em>Viajes Cuba</em></strong> actúa como intermediaria entre usted, el <a href="https://www.zorphdark.com/2009/06/viaje-vacunado-en-el-tiempo.html">equipo de médicos</a> e <em>Intourist</em>, <em>Sputnik</em>, <em>Cedok</em>, <em>Jugendtourist</em> y demás <abbr title="Agencia a la que se le contrata los servicios que usted va a recibir">agencias receptoras</abbr> que le brindarán el hospedaje, guía y transporte necesarios para <strong>iniciar un recorrido a través del hemisferio socialista</strong>.</p>

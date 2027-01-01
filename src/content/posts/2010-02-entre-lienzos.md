@@ -1,22 +1,12 @@
 ---
 title: Entre lienzos
 slug: entre-lienzos
-originalPath: /2010/02/entre-lienzos.html
-year: 2010
-month: '02'
 date: '2010-02-16T17:58:00Z'
 updated: '2010-02-16T17:59:11.375Z'
 description: Poco antes del ocaso, se tensaban las costuras sobre el bastidor. Entre hilvanes de lino, las gotas de césped disolvían sus matices en una pasta de semillas…
 tags:
 - ideas
 - cuento
-tagSlugs:
-- ideas
-- cuento
-wordCount: 189
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2010/02/entre-lienzos.html
 ---
 
 <p>Poco antes del ocaso, se tensaban las costuras sobre el bastidor. Entre hilvanes de lino, las gotas de césped disolvían sus matices en una pasta de semillas mezcladas con aceite secante.</p>

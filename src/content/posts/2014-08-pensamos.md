@@ -1,9 +1,6 @@
 ---
 title: Pensamos
 slug: pensamos
-originalPath: /2014/08/pensamos.html
-year: 2014
-month: 08
 date: '2014-08-25T03:18:00.001Z'
 updated: '2025-03-31T00:43:18.884Z'
 description: Soy una máquina de darle vueltas a la cabeza . Y no soy capaz de saludar, ni de decirle adiós a los pensamientos de quienes cruzan el parque de la iglesia. Al…
@@ -11,14 +8,6 @@ tags:
 - Cuba
 - ideas
 - autoestereoscópicas
-tagSlugs:
-- cuba
-- ideas
-- autoestereoscopicas
-wordCount: 90
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2014/08/pensamos.html
 ---
 
 <p>Soy una máquina de <a href="https://www.zorphdark.com/2012/01/zarzamoras.html">darle vueltas a la cabeza</a>. Y no soy capaz de saludar, ni de decirle adiós a los pensamientos de quienes cruzan el parque de la iglesia.</p>

@@ -1,9 +1,6 @@
 ---
 title: Aún no es el fin
 slug: aun-no-es-el-fin
-originalPath: /2011/12/aun-no-es-el-fin.html
-year: 2011
-month: '12'
 date: '2011-12-22T19:37:00.001Z'
 updated: '2025-03-31T00:53:26.674Z'
 description: El padrino celebra hoy, día 12.19.18.17.15 , su último cumpleaños . La obsesión apocalíptica al estilo mesoamericano se apodera de él sin que las moscas de la…
@@ -14,17 +11,6 @@ tags:
 - fechas
 - ideas
 - ciberespacio
-tagSlugs:
-- historia
-- futuro
-- postapocalipsis
-- fechas
-- ideas
-- ciberespacio
-wordCount: 251
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2011/12/aun-no-es-el-fin.html
 ---
 
 <p>El <a href="https://www.facebook.com/profile.php?id=588368211">padrino</a> celebra hoy, día <a href="https://www.wolframalpha.com/input/?i=december+22+2011">12.19.18.17.15</a>, <strong>su último cumpleaños</strong>.</p>

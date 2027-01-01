@@ -1,9 +1,6 @@
 ---
 title: <em>Post-apocalypse now</em>
 slug: post-apocalypse-now
-originalPath: /2009/12/post-apocalypse-now.html
-year: 2009
-month: '12'
 date: '2009-12-19T15:00:00.001Z'
 updated: '2013-01-16T17:24:16.332Z'
 description: El cielo desapareció como un papel que se enrolla, y todas las montañas e islas fueron removidas de su lugar. - Apocalipsis 6.14 Lo terrible sería perderse…
@@ -12,15 +9,6 @@ tags:
 - ideas
 - frases y citas
 - ciencia-ficción
-tagSlugs:
-- postapocalipsis
-- ideas
-- frases-y-citas
-- ciencia-ficcion
-wordCount: 108
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/12/post-apocalypse-now.html
 ---
 
 <blockquote>El cielo desapareció como un papel que se enrolla, y todas las montañas e islas fueron removidas de su lugar.</blockquote>

@@ -1,9 +1,6 @@
 ---
 title: Inmortalidad cuántica
 slug: inmortalidad-cuantica
-originalPath: /2009/08/inmortalidad-cuantica.html
-year: 2009
-month: 08
 date: '2009-08-26T16:20:00.005Z'
 updated: '2020-06-16T20:50:36.743Z'
 description: El gato intenta seducir al sensor de rotación subatómico. Si la partícula gira en sentido horario, el calibre de un casquillo de plomo volará mi cabeza . De…
@@ -14,17 +11,6 @@ tags:
 - gatos
 - ideas
 - universo
-tagSlugs:
-- ciencia
-- cuento
-- ciencia-ficcion
-- gatos
-- ideas
-- universo
-wordCount: 81
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/08/inmortalidad-cuantica.html
 ---
 
 <p>El <a href="https://www.zorphdark.com/2008/11/mucho-ms-que-una-hiptesis.html">gato</a> intenta seducir al sensor de rotación subatómico.</p>

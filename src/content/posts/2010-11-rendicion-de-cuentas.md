@@ -1,9 +1,6 @@
 ---
 title: Rendición de cuentas
 slug: rendicion-de-cuentas
-originalPath: /2010/11/rendicion-de-cuentas.html
-year: 2010
-month: '11'
 date: '2010-11-06T21:04:00Z'
 updated: '2010-11-06T21:04:00.208Z'
 description: Los independentistas del pasado hubiesen sentido pena por los reformistas del futuro. Cuando las contradicciones y la falta de representatividad se agudizan…
@@ -12,15 +9,6 @@ tags:
 - Cuba
 - historia
 - ideas
-tagSlugs:
-- libertad
-- cuba
-- historia
-- ideas
-wordCount: 37
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2010/11/rendicion-de-cuentas.html
 ---
 
 <p>Los independentistas del pasado hubiesen sentido pena por los reformistas del futuro.</p>

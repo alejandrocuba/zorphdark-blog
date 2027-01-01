@@ -1,9 +1,6 @@
 ---
 title: Afeitado
 slug: afeitado
-originalPath: /2009/10/afeitado.html
-year: 2009
-month: '10'
 date: '2009-10-07T02:26:00.009Z'
 updated: '2022-08-12T14:18:36.239Z'
 description: Las barbas permanecen intactas durante un par de segundos. Hasta que inician una carrera picométrica desde la sima de sus poros, donde los vellos se apoyan…
@@ -12,15 +9,6 @@ tags:
 - ideas
 - autoestereoscópicas
 - pasatiempos
-tagSlugs:
-- cuento
-- ideas
-- autoestereoscopicas
-- pasatiempos
-wordCount: 92
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/10/afeitado.html
 ---
 
 <p>Las <strong>barbas</strong> permanecen intactas durante un par de segundos.</p>

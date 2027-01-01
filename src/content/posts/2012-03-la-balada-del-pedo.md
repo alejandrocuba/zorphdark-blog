@@ -1,22 +1,12 @@
 ---
 title: La balada del pedo
 slug: la-balada-del-pedo
-originalPath: /2012/03/la-balada-del-pedo.html
-year: 2012
-month: '03'
 date: '2012-03-12T15:36:00.002Z'
 updated: '2012-03-12T15:36:47.329Z'
 description: Mal olor de la peste Azote de la fragancia Mucosidad del estiércol Hircismo de antagonía. El miasma puede lanzarte A cinco metros del esfínter. Barrizal de…
 tags:
 - pasatiempos
 - ideas
-tagSlugs:
-- pasatiempos
-- ideas
-wordCount: 74
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2012/03/la-balada-del-pedo.html
 ---
 
 <p><em>Mal olor de la peste<br/>

@@ -1,9 +1,6 @@
 ---
 title: El orden imaginario
 slug: el-orden-imaginario
-originalPath: /2022/01/el-orden-imaginario.html
-year: 2022
-month: '01'
 date: '2022-01-05T01:32:00.001Z'
 updated: '2022-01-05T01:32:56.509Z'
 description: Todos los humanos viven en los sueños de gente fallecida . Los humanos nacen en un mundo moldeado a partir de los mitos de sus ancestros (...), mitos creados…
@@ -11,14 +8,6 @@ tags:
 - historia
 - frases y citas
 - libertad
-tagSlugs:
-- historia
-- frases-y-citas
-- libertad
-wordCount: 36
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2022/01/el-orden-imaginario.html
 ---
 
 <blockquote>

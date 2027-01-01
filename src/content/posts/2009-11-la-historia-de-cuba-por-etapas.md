@@ -1,9 +1,6 @@
 ---
 title: La historia de Cuba por etapas
 slug: la-historia-de-cuba-por-etapas
-originalPath: /2009/11/la-historia-de-cuba-por-etapas.html
-year: 2009
-month: '11'
 date: '2009-11-28T02:30:00.004Z'
 updated: '2025-03-30T23:55:17.337Z'
 description: '1. Complete: antes de 1492: Comunidad primitiva 1492 - 1898: Colonialismo 1898 - 1902: Intervención norteamericana 1902 - 1959: Neocolonialismo 1959 - 201 x …'
@@ -13,16 +10,6 @@ tags:
 - historia
 - ideas
 - ciencia-ficción
-tagSlugs:
-- futuro
-- cuba
-- historia
-- ideas
-- ciencia-ficcion
-wordCount: 75
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/11/la-historia-de-cuba-por-etapas.html
 ---
 
 1. <em>Complete:</em>

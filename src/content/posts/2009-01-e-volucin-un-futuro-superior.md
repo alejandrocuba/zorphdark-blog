@@ -1,9 +1,6 @@
 ---
 title: 'e-volución: ¿un futuro superior?'
 slug: e-volucin-un-futuro-superior
-originalPath: /2009/01/e-volucin-un-futuro-superior.html
-year: 2009
-month: '01'
 date: '2009-01-03T20:22:00.001Z'
 updated: '2013-01-10T21:39:07.568Z'
 description: En la década de 1980, tras un largo período de investigaciones, se logró exponer en las pantallas de rayos catódicos imágenes realistas que representaban…
@@ -14,17 +11,6 @@ tags:
 - Dios
 - ideas
 - ciberespacio
-tagSlugs:
-- historia
-- ciencia-ficcion
-- futuro
-- dios
-- ideas
-- ciberespacio
-wordCount: 1673
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/01/e-volucin-un-futuro-superior.html
 ---
 
 <p>En la década de 1980, tras un largo período de investigaciones, se logró exponer en las pantallas de rayos catódicos imágenes realistas que representaban nuestro mundo. La creación de potentes tarjetas gráficas, la reproducción de sonido digital de alta calidad y el desarrollo de la velocidad de los procesamientos digitales, permitieron la introducción y el progreso de la multimedia en todas las computadoras personales.</p>

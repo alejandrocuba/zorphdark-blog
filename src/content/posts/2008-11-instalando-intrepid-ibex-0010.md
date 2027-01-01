@@ -1,9 +1,6 @@
 ---
 title: Instalando Intrepid Ibex [2]
 slug: instalando-intrepid-ibex-0010
-originalPath: /2008/11/instalando-intrepid-ibex-0010.html
-year: 2008
-month: '11'
 date: '2008-11-26T03:36:00.004Z'
 updated: '2011-01-10T15:42:46.091Z'
 description: Luego de varios contratiempos, ayer pude acceder a un mirror del repositorio de Ubuntu 8.10. Desde temprano en la mañana conecté mi computadora portátil a una…
@@ -12,15 +9,6 @@ tags:
 - software libre
 - ciberespacio
 - ubuntu
-tagSlugs:
-- cuba
-- software-libre
-- ciberespacio
-- ubuntu
-wordCount: 285
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/11/instalando-intrepid-ibex-0010.html
 ---
 
 <p>Luego de varios contratiempos, ayer pude acceder a un <em>mirror</em> del repositorio de Ubuntu 8.10. Desde temprano en la mañana conecté mi computadora portátil a una red que me separaba a unos 2 <abbr title="Kilobytes/segundo">Kbps</abbr> del objetivo.</p>

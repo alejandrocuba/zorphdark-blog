@@ -1,9 +1,6 @@
 ---
 title: Treinta y cinco <em>feeds</em>
 slug: treinta-y-cinco-feeds
-originalPath: /2009/09/treinta-y-cinco-feeds.html
-year: 2009
-month: 09
 date: '2009-09-11T22:44:00.012Z'
 updated: '2011-01-10T15:42:46.055Z'
 description: Bojear los servidores de la Web en busca de datos y noticias potencialmente útiles no es una opción viable. Al menos para mí, que navego con el ancla atorada…
@@ -11,14 +8,6 @@ tags:
 - ideas
 - ciberespacio
 - blog
-tagSlugs:
-- ideas
-- ciberespacio
-- blog
-wordCount: 306
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/09/treinta-y-cinco-feeds.html
 ---
 
 <p>Bojear los <a href="https://www.zorphdark.com/2009/01/los-hilvanes-de-la-web.html">servidores de la Web</a> en busca de <strong>datos y noticias potencialmente útiles</strong> no es una opción viable. Al menos para mí, que navego con el ancla atorada a cierto nodo del ciberespacio, sin poder exceder velocidades de 4 <abbr title="Kilobytes por segundo">KBps</abbr>.</p>

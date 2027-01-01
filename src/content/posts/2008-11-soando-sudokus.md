@@ -1,9 +1,6 @@
 ---
 title: Soñando Sudokus
 slug: soando-sudokus
-originalPath: /2008/11/soando-sudokus.html
-year: 2008
-month: '11'
 date: '2008-11-26T15:00:00.003Z'
 updated: '2008-11-26T16:46:06.683Z'
 description: Un par de años atrás descubrí el Sudoku gracias a Microsiervos y al entusiasmo de mi amigo Alex3D. Horas después ya había resuelto mi primer tablero de 9 x 9…
@@ -11,14 +8,6 @@ tags:
 - ideas
 - pasatiempos
 - videojuegos
-tagSlugs:
-- ideas
-- pasatiempos
-- videojuegos
-wordCount: 171
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/11/soando-sudokus.html
 ---
 
 <p>Un par de años atrás descubrí el <a href="https://es.wikipedia.org/wiki/Sudoku">Sudoku</a> gracias a <a href="https://www.microsiervos.com">Microsiervos</a> y al entusiasmo de mi amigo Alex3D. Horas después ya había resuelto mi primer tablero de 9 x 9 casillas.</p>

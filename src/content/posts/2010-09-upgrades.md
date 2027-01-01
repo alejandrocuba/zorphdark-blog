@@ -1,9 +1,6 @@
 ---
 title: <em>Upgrades</em>
 slug: upgrades
-originalPath: /2010/09/upgrades.html
-year: 2010
-month: 09
 date: '2010-09-16T12:44:00.004Z'
 updated: '2011-01-10T15:41:55.496Z'
 description: El viejo faro de cal y canto del Castillo de los Santos Tres Reyes Magos del Morro fue reconstruido en 1845 sobre la recién erigida torre de sillería a 44…
@@ -13,16 +10,6 @@ tags:
 - ideas
 - ciberespacio
 - ciencia-ficción
-tagSlugs:
-- cuba
-- historia
-- ideas
-- ciberespacio
-- ciencia-ficcion
-wordCount: 93
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2010/09/upgrades.html
 ---
 
 <p>El viejo faro de cal y canto del <strong>Castillo de los Santos Tres Reyes Magos del Morro</strong> fue reconstruido en 1845 sobre <a href="https://pixturas.blogspot.com/2010/08/sos.html">la recién erigida torre de sillería</a> a 44 metros del nivel del mar.</p>

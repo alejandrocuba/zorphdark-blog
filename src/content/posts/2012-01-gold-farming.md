@@ -1,9 +1,6 @@
 ---
 title: <em>Gold farming</em>
 slug: gold-farming
-originalPath: /2012/01/gold-farming.html
-year: 2012
-month: '01'
 date: '2012-01-16T14:45:00.001Z'
 updated: '2025-03-31T00:47:05.420Z'
 description: Olvidaos de los antiguos chavales callejeros tiznados de hollín que venden baratijas, te limpian los zapatos o usan sus pequeñas manos para robar la cartera…
@@ -11,14 +8,6 @@ tags:
 - frases y citas
 - literatura
 - videojuegos
-tagSlugs:
-- frases-y-citas
-- literatura
-- videojuegos
-wordCount: 72
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2012/01/gold-farming.html
 ---
 
 <blockquote>

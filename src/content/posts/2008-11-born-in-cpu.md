@@ -1,9 +1,6 @@
 ---
 title: <em>Born in the CPU</em>
 slug: born-in-cpu
-originalPath: /2008/11/born-in-cpu.html
-year: 2008
-month: '11'
 date: '2008-11-17T21:04:00.006Z'
 updated: '2013-01-10T21:39:07.781Z'
 description: Fugaces tejidos epiteliales rozando el plástico del keyboard . Buscando en cada tecla un significado... un concepto. Pensamientos conectados a una idea…
@@ -12,15 +9,6 @@ tags:
 - ideas
 - software libre
 - cuento
-tagSlugs:
-- dios
-- ideas
-- software-libre
-- cuento
-wordCount: 215
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/11/born-in-cpu.html
 ---
 
 <p>Fugaces tejidos epiteliales<br/>

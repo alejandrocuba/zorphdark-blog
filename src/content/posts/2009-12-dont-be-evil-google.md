@@ -1,9 +1,6 @@
 ---
 title: <em>Don't be evil</em>, Google
 slug: dont-be-evil-google
-originalPath: /2009/12/dont-be-evil-google.html
-year: 2009
-month: '12'
 date: '2009-12-01T15:53:00Z'
 updated: '2011-01-10T15:41:55.506Z'
 description: Revisando el archivo, encuentro un post donde cuestionaba la disponibilidad parcial de Google Chrome . Y un par de semanas atrás me tropiezo con este error…
@@ -12,15 +9,6 @@ tags:
 - Cuba
 - ideas
 - ciberespacio
-tagSlugs:
-- libertad
-- cuba
-- ideas
-- ciberespacio
-wordCount: 99
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/12/dont-be-evil-google.html
 ---
 
 <p>Revisando el archivo, encuentro un <em>post</em> donde cuestionaba la <a href="https://www.zorphdark.com/2008/12/bloqueo-de-google-cuba.html">disponibilidad parcial de Google Chrome</a>.</p>

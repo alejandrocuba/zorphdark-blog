@@ -1,9 +1,6 @@
 ---
 title: Reinos cognitivos
 slug: reinos-cognitivos
-originalPath: /2022/07/reinos-cognitivos.html
-year: 2022
-month: '07'
 date: '2022-07-26T02:13:00.002Z'
 updated: '2022-09-28T01:50:34.291Z'
 description: ¿Se encuentran la inteligencia humana y la artificial aproximándose a la misma realidad desde diferentes puntos de vista con fortalezas complementarias? ¿O…
@@ -12,15 +9,6 @@ tags:
 - ideas
 - ciberespacio
 - universo
-tagSlugs:
-- ciencia
-- ideas
-- ciberespacio
-- universo
-wordCount: 93
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2022/07/reinos-cognitivos.html
 ---
 
 <blockquote>

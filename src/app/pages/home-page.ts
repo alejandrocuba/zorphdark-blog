@@ -159,13 +159,7 @@ export class HomePage implements OnInit, AfterViewInit, OnDestroy {
     });
 
     if (this.posts().length === 0) {
-      const items = await this.store.loadFeedPage(1);
-      this.loadedPages.clear();
-      this.loadedPages.add(1);
-      this.posts.set(items);
-      this.currentPage.set(1);
-      this.hasMore.set(this.pagination.totalPages > 1);
-      this.loadError.set('');
+      await this.loadInitialPage();
     }
   }
 

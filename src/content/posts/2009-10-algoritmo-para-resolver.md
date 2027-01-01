@@ -1,9 +1,6 @@
 ---
 title: Algoritmo para resolver √π
 slug: algoritmo-para-resolver
-originalPath: /2009/10/algoritmo-para-resolver.html
-year: 2009
-month: '10'
 date: '2009-10-09T14:29:00.001Z'
 updated: '2009-10-09T14:29:41.212Z'
 description: Dirígete hacia una rotonda de poco tráfico. Incrusta un segmento tangencial. Recorre su longitud varias veces como un supersticioso, sin temor a confundir el…
@@ -11,14 +8,6 @@ tags:
 - ideas
 - pasatiempos
 - ciencia
-tagSlugs:
-- ideas
-- pasatiempos
-- ciencia
-wordCount: 91
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/10/algoritmo-para-resolver.html
 ---
 
 <ol>

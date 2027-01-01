@@ -1,9 +1,6 @@
 ---
 title: 6 minutos para la medianoche
 slug: 6-minutos-para-la-medianoche
-originalPath: /2010/07/6-minutos-para-la-medianoche.html
-year: 2010
-month: '07'
 date: '2010-07-11T03:54:00.001Z'
 updated: '2010-07-12T15:46:53.127Z'
 description: Porque ha llegado ya el gran día del castigo , ¿y quién podrá resistir? - Apocalipsis 6.17 Otra vez nos toca a nosotros sentir el simulacro de partículas…
@@ -11,14 +8,6 @@ tags:
 - Cuba
 - postapocalipsis
 - ideas
-tagSlugs:
-- cuba
-- postapocalipsis
-- ideas
-wordCount: 86
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2010/07/6-minutos-para-la-medianoche.html
 ---
 
 <blockquote>Porque ha llegado ya <a href="https://www.zorphdark.com/2010/05/fecha-de-caducidad.html">el gran día del castigo</a>, ¿y quién podrá resistir?</blockquote>

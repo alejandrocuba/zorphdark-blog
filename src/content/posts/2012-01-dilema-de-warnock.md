@@ -1,9 +1,6 @@
 ---
 title: Dilema de Warnock
 slug: dilema-de-warnock
-originalPath: /2012/01/dilema-de-warnock.html
-year: 2012
-month: '01'
 date: '2012-01-13T14:50:00.002Z'
 updated: '2025-03-31T00:50:19.390Z'
 description: 'Podrías no comentar nunca en este blog . Y hacernos perder la oportunidad de conocer tus puntos de vista. Aunque da igual . Pues según Bryan C. Warnock : O el…'
@@ -13,16 +10,6 @@ tags:
 - frases y citas
 - ciberespacio
 - blog
-tagSlugs:
-- libertad
-- ideas
-- frases-y-citas
-- ciberespacio
-- blog
-wordCount: 156
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2012/01/dilema-de-warnock.html
 ---
 
 <p><strong>Podrías no comentar nunca en<a href="https://www.zorphdark.com/2010/11/hace-2-anos.html"> este blog</a></strong>. Y hacernos perder la oportunidad de conocer tus puntos de vista.</p>

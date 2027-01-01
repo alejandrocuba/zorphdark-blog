@@ -1,9 +1,6 @@
 ---
 title: Un ligero retardo
 slug: un-ligero-retardo
-originalPath: /2009/03/un-ligero-retardo.html
-year: 2009
-month: '03'
 date: '2009-03-24T01:57:00Z'
 updated: '2009-03-24T02:17:03.017Z'
 description: Bajo el título "Las enmiendas sobre Cuba aprobadas en EE.UU" , el diario Granma publica un artículo sobre lo acontecido 12 días atrás. Hace tiempo lo…
@@ -13,16 +10,6 @@ tags:
 - Cuba
 - historia
 - ideas
-tagSlugs:
-- libertad
-- obama
-- cuba
-- historia
-- ideas
-wordCount: 297
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/03/un-ligero-retardo.html
 ---
 
 <p>Bajo el título <em>"Las enmiendas sobre Cuba aprobadas en EE.UU"</em>, el diario Granma publica <a href="https://www.granma.cubaweb.cu/2009/03/23/nacional/artic03.html">un artículo</a> sobre lo acontecido 12 días atrás.</p>

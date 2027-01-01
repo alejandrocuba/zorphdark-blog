@@ -1,9 +1,6 @@
 ---
 title: mc<sup>2</sup> revisitado
 slug: mc-2-revisitado
-originalPath: /2010/12/mc-2-revisitado.html
-year: 2010
-month: '12'
 date: '2010-12-19T23:39:00.004Z'
 updated: '2020-06-26T15:00:01.619Z'
 description: La próxima visita de Albert Einstein tendrá lugar justo en el centenario de su llegada a La Habana . Treinta horas entre los barrios de la ciudad vieja, el…
@@ -12,15 +9,6 @@ tags:
 - historia
 - ideas
 - ciencia-ficción
-tagSlugs:
-- cuba
-- historia
-- ideas
-- ciencia-ficcion
-wordCount: 113
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2010/12/mc-2-revisitado.html
 ---
 
 <p><strong>La próxima visita de <a href="https://es.wikipedia.org/wiki/Albert_Einstein">Albert Einstein</a></strong> tendrá lugar justo en el centenario de <a href="https://alocubano.nireblog.com/post/2008/12/19/albert-einstein-treinta-horas-en-la-habana">su llegada a La Habana</a>.</p>

@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { DomSanitizer, type SafeHtml } from '@angular/platform-browser';
-import { ContentStore } from '../data/content-store';
 import type { StaticPageContent } from '../data/content.model';
 import { SeoMeta } from '../layout/seo-meta';
 import { NotFoundPage } from './not-found-page';
@@ -30,17 +30,16 @@ import { NotFoundPage } from './not-found-page';
 })
 export class StaticPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
-  private readonly store = inject(ContentStore);
   private readonly seo = inject(SeoMeta);
   private readonly sanitizer = inject(DomSanitizer);
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly page = signal<StaticPageContent | null>(null);
   readonly notFound = signal(false);
 
-  async ngOnInit(): Promise<void> {
-    this.route.paramMap.subscribe(async (params) => {
-      const slug = (params.get('slug') || '').replace(/\.html$/, '');
-      const entry = await this.store.loadPage(slug);
+  ngOnInit(): void {
+    this.route.data.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((data) => {
+      const entry = (data['page'] as StaticPageContent | null | undefined) ?? null;
       if (!entry) {
         this.page.set(null);
         this.notFound.set(true);
@@ -53,7 +52,7 @@ export class StaticPage implements OnInit {
         description: entry.description,
         path: entry.originalPath,
         type: 'website',
-        noindex: entry.noindex,
+        noindex: false,
       });
     });
   }

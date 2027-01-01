@@ -1,9 +1,6 @@
 ---
 title: Mapa de bits
 slug: mapa-de-bits
-originalPath: /2011/03/mapa-de-bits.html
-year: 2011
-month: '03'
 date: '2011-03-15T23:07:00.002Z'
 updated: '2019-08-31T03:27:13.506Z'
 description: Japón incrementa su ancho, desciende por los bordes y se desplaza a la derecha . Siguiendo una distribución uniforme entre 0 y 4 píxeles desde coordenadas que…
@@ -11,14 +8,6 @@ tags:
 - ideas
 - ciberespacio
 - ciencia-ficción
-tagSlugs:
-- ideas
-- ciberespacio
-- ciencia-ficcion
-wordCount: 102
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2011/03/mapa-de-bits.html
 ---
 
 <p><em>Japón</em> incrementa su ancho, desciende por los bordes y <a href="https://www.bbc.co.uk/mundo/noticias/2011/03/110314_terremoto_japon_movimiento_eje_tierra_lh.shtml">se desplaza a la derecha</a>. Siguiendo una distribución uniforme entre 0 y 4 píxeles desde coordenadas que describen a <em>Sendai</em> como epicentro.</p>

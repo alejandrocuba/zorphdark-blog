@@ -1,9 +1,6 @@
 ---
 title: Aguas de La Habana
 slug: aguas-de-la-habana
-originalPath: /2011/03/aguas-de-la-habana.html
-year: 2011
-month: '03'
 date: '2011-03-02T07:07:00.001Z'
 updated: '2011-03-03T04:50:24.740Z'
 description: En cada tanque elevado que se precie debe habitar al menos un pececito y dos núcleos familiares de guajacones. A las 22:00 arriba el agua por el antiguo…
@@ -11,14 +8,6 @@ tags:
 - postapocalipsis
 - Cuba
 - ideas
-tagSlugs:
-- postapocalipsis
-- cuba
-- ideas
-wordCount: 120
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2011/03/aguas-de-la-habana.html
 ---
 
 <p>En cada tanque elevado que se precie debe habitar al menos un pececito y dos núcleos familiares de guajacones.</p>

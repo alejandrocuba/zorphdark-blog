@@ -1,9 +1,6 @@
 ---
 title: Zarzamoras
 slug: zarzamoras
-originalPath: /2012/01/zarzamoras.html
-year: 2012
-month: '01'
 date: '2012-01-05T17:23:00.001Z'
 updated: '2025-03-31T00:52:29.031Z'
 description: Mi BlackBerry 8310 ha sido la segunda adquisición más importante para el desarrollo de este blog . Constantemente se te ocurren ideas por la calle. Y andas…
@@ -12,15 +9,6 @@ tags:
 - ideas
 - ciberespacio
 - blog
-tagSlugs:
-- futuro
-- ideas
-- ciberespacio
-- blog
-wordCount: 50
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2012/01/zarzamoras.html
 ---
 
 <p>Mi <a href="https://us.blackberry.com/smartphones/blackberrycurve8300/">BlackBerry 8310</a> ha sido <strong>la segunda adquisición más importante para el desarrollo de este blog</strong>.</p>

@@ -1,9 +1,6 @@
 ---
 title: Distribución QWERTY
 slug: distribucin-qwerty
-originalPath: /2008/11/distribucin-qwerty.html
-year: 2008
-month: '11'
 date: '2008-11-27T02:14:00.001Z'
 updated: '2011-01-10T15:48:03.478Z'
 description: No se trata de una distribución GNU/Linux, sino de la posición de las primeras teclas de la fila superior que utilizó Christopher Latham Sholes en su propia…
@@ -11,14 +8,6 @@ tags:
 - historia
 - ideas
 - ciberespacio
-tagSlugs:
-- historia
-- ideas
-- ciberespacio
-wordCount: 484
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/11/distribucin-qwerty.html
 ---
 
 <p>No se trata de una distribución GNU/Linux, sino de la posición de las primeras teclas de la fila superior que utilizó <a href="https://es.wikipedia.org/wiki/Christopher_Sholes">Christopher Latham Sholes</a> en su propia máquina de escribir.</p>

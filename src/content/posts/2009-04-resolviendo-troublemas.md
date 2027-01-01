@@ -1,22 +1,12 @@
 ---
 title: Resolviendo troublemas
 slug: resolviendo-troublemas
-originalPath: /2009/04/resolviendo-troublemas.html
-year: 2009
-month: '04'
 date: '2009-04-06T02:08:00.003Z'
 updated: '2009-04-06T02:47:04.471Z'
 description: En los últimos días de diciembre, el servidor donde alojaba gratuitamente las imágenes del blog cesó de brindarme sus servicios. Mientras intentaba resolver…
 tags:
 - blog
 - ideas
-tagSlugs:
-- blog
-- ideas
-wordCount: 121
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/04/resolviendo-troublemas.html
 ---
 
 <p>En los últimos días de diciembre, el servidor donde alojaba gratuitamente las imágenes del blog cesó de brindarme sus servicios. Mientras intentaba resolver el asunto publiqué <a href="https://www.zorphdark.com/2008/12/troublemas.html">una nota</a> sobre ello. Estaba bastante molesto.</p>

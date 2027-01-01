@@ -1,9 +1,6 @@
 ---
 title: e-volucionando
 slug: e-volucionando
-originalPath: /2009/05/e-volucionando.html
-year: 2009
-month: '05'
 date: '2009-05-24T15:11:00.001Z'
 updated: '2011-01-24T21:35:23.915Z'
 description: Iniciamos el proceso de transhumanización quizás sin darnos cuenta . Zapatos, espejuelos y bastones del pasado se entremezclan con una nueva gama de…
@@ -11,14 +8,6 @@ tags:
 - futuro
 - ideas
 - ciencia-ficción
-tagSlugs:
-- futuro
-- ideas
-- ciencia-ficcion
-wordCount: 70
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/05/e-volucionando.html
 ---
 
 <p>Iniciamos el proceso de transhumanización quizás <a href="https://www.zorphdark.com/2009/01/e-volucin-un-futuro-superior.html">sin darnos cuenta</a>. Zapatos, espejuelos y bastones del pasado se entremezclan con una nueva gama de aditamentos.</p>

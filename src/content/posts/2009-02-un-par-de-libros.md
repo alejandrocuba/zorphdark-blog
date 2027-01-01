@@ -1,9 +1,6 @@
 ---
 title: Un par de libros
 slug: un-par-de-libros
-originalPath: /2009/02/un-par-de-libros.html
-year: 2009
-month: '02'
 date: '2009-02-23T21:26:00.001Z'
 updated: '2022-08-12T13:36:06.988Z'
 description: Un día después de concluir la Feria Internacional del Libro de La Habana , tengo apilado un bulto de libros nuevos a poco más de un centímetro de mi…
@@ -12,15 +9,6 @@ tags:
 - ideas
 - autoestereoscópicas
 - literatura
-tagSlugs:
-- cuba
-- ideas
-- autoestereoscopicas
-- literatura
-wordCount: 336
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/02/un-par-de-libros.html
 ---
 
 <p>Un día después de concluir la <a href="https://es.wikipedia.org/wiki/Feria_Internacional_del_Libro_de_La_Habana">Feria Internacional del Libro de La Habana</a>, tengo apilado un bulto de libros nuevos a poco más de un centímetro de mi computadora portátil.</p>

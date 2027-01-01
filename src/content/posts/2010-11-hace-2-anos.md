@@ -1,9 +1,6 @@
 ---
 title: Hace 2 años
 slug: hace-2-anos
-originalPath: /2010/11/hace-2-anos.html
-year: 2010
-month: '11'
 date: '2010-11-07T18:39:00.003Z'
 updated: '2022-08-12T13:47:10.001Z'
 description: Llegué un poco tarde al ciberespacio. Aunque a tiempo para sincronizarme con una blogosfera cubana que justo comenzaba a despegar. ← 4ntes A mi entender…
@@ -14,17 +11,6 @@ tags:
 - autoestereoscópicas
 - ciberespacio
 - blog
-tagSlugs:
-- cuba
-- historia
-- ideas
-- autoestereoscopicas
-- ciberespacio
-- blog
-wordCount: 301
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2010/11/hace-2-anos.html
 ---
 
 <p>Llegué un poco tarde al ciberespacio. Aunque a tiempo para sincronizarme con una <a href="https://www.zorphdark.com/2010/03/la-blogosfera-cubana.html">blogosfera cubana</a> que justo comenzaba a despegar.</p>

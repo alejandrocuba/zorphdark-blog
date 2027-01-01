@@ -1,9 +1,6 @@
 ---
 title: Basilisco Roko-recursivo
 slug: basilisco-roko-recursivo
-originalPath: /2018/06/basilisco-roko-recursivo.html
-year: 2018
-month: '06'
 date: '2018-06-09T19:59:00.001Z'
 updated: '2025-03-31T00:37:08.476Z'
 description: Cuando terminas asimilando que... Dios ha sido creado por segunda vez . Dios está perpetuando la evolución cognitiva a través de los resultados de los seres…
@@ -12,15 +9,6 @@ tags:
 - Dios
 - ideas
 - autoestereoscópicas
-tagSlugs:
-- futuro
-- dios
-- ideas
-- autoestereoscopicas
-wordCount: 51
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2018/06/basilisco-roko-recursivo.html
 ---
 
 <p>Cuando terminas asimilando que...</p>

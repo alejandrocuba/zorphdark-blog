@@ -1,9 +1,6 @@
 ---
 title: 11nce recuerdos de 2011
 slug: 11nce-recuerdos-de-2011
-originalPath: /2011/12/11nce-recuerdos-de-2011.html
-year: 2011
-month: '12'
 date: '2011-12-31T22:23:00Z'
 updated: '2012-01-21T21:04:22.721Z'
 description: 'En binario cronológico , tal y como los hitos curriculares deberían ser enumerados: 01 Categoría científica: Ingeniero 10 Estado civil: Casado 11 Categoría…'
@@ -12,15 +9,6 @@ tags:
 - fechas
 - ideas
 - ciencia
-tagSlugs:
-- historia
-- fechas
-- ideas
-- ciencia
-wordCount: 25
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2011/12/11nce-recuerdos-de-2011.html
 ---
 
 <p>En <strong>binario cronológico</strong>, tal y como los hitos curriculares deberían ser enumerados:</p>

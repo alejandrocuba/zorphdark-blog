@@ -1,9 +1,6 @@
 ---
 title: Knismolagnia
 slug: knismolagnia
-originalPath: /2013/02/knismolagnia.html
-year: 2013
-month: '02'
 date: '2013-02-12T16:56:00.003Z'
 updated: '2025-04-03T03:10:16.633Z'
 description: 'Charles Robert Darwin tenía razón: los hombres descendemos de los gatos . Nuestro circuito cerebral presta poca atención a las sensaciones autogeneradas. Y se…'
@@ -12,15 +9,6 @@ tags:
 - filias
 - pasatiempos
 - gatos
-tagSlugs:
-- ideas
-- filias
-- pasatiempos
-- gatos
-wordCount: 105
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2013/02/knismolagnia.html
 ---
 
 <p>Charles Robert Darwin tenía razón: <strong>los hombres descendemos de <a href="https://www.zorphdark.com/search/label/gatos">los gatos</a></strong>. Nuestro circuito cerebral presta poca atención a las sensaciones autogeneradas. Y se excita con casi todo lo que percibe del medio ambiente externo.</p>

@@ -1,9 +1,6 @@
 ---
 title: Lista inversa
 slug: lista-inversa
-originalPath: /2009/09/lista-inversa.html
-year: 2009
-month: 09
 date: '2009-09-09T02:21:00.005Z'
 updated: '2022-08-12T14:02:20.805Z'
 description: Para ajustarse a lo que califican como irreal. Y desconcertar la resistencia al cambio Sólo alterar las nociones irreversibles Ni de percibir esto como una…
@@ -11,14 +8,6 @@ tags:
 - libertad
 - ideas
 - autoestereoscópicas
-tagSlugs:
-- libertad
-- ideas
-- autoestereoscopicas
-wordCount: 35
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/09/lista-inversa.html
 ---
 
 <ol>

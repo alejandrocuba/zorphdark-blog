@@ -1,9 +1,6 @@
 ---
 title: <em>A new hope</em>
 slug: new-hope
-originalPath: /2009/01/new-hope.html
-year: 2009
-month: '01'
 date: '2009-01-21T21:58:00.003Z'
 updated: '2019-08-31T04:20:55.143Z'
 description: Alrededor de dos millones de personas presenciaron en directo el acto de toma de posesión del nuevo Presidente de los Estados Unidos de América. Hubiese…
@@ -11,14 +8,6 @@ tags:
 - obama
 - Cuba
 - ideas
-tagSlugs:
-- obama
-- cuba
-- ideas
-wordCount: 530
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/01/new-hope.html
 ---
 
 <p>Alrededor de dos millones de personas presenciaron <em>en directo</em> el acto de toma de posesión del nuevo Presidente de los Estados Unidos de América.</p>

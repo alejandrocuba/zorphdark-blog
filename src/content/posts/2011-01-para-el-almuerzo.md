@@ -1,9 +1,6 @@
 ---
 title: Para el almuerzo
 slug: para-el-almuerzo
-originalPath: /2011/01/para-el-almuerzo.html
-year: 2011
-month: '01'
 date: '2011-01-19T14:59:00.008Z'
 updated: '2022-08-12T13:34:07.832Z'
 description: Cuando se pega la cuchara al display , lo primero que le viene a uno a la cabeza es el sabor de un píxel . Se clava el tenedor lentamente, hasta que la pasta…
@@ -12,15 +9,6 @@ tags:
 - autoestereoscópicas
 - ciberespacio
 - pasatiempos
-tagSlugs:
-- ideas
-- autoestereoscopicas
-- ciberespacio
-- pasatiempos
-wordCount: 89
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2011/01/para-el-almuerzo.html
 ---
 
 <p>Cuando se pega la cuchara al <em>display</em>, lo primero que le viene a uno a la cabeza es <strong><a href="https://www.zorphdark.com/2010/11/paladeo.html">el sabor</a> de un píxel</strong>.</p>

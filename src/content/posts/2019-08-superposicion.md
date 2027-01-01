@@ -1,9 +1,6 @@
 ---
 title: Superposición
 slug: superposicion
-originalPath: /2019/08/superposicion.html
-year: 2019
-month: 08
 date: '2019-08-03T01:04:00.003Z'
 updated: '2025-03-31T00:36:18.119Z'
 description: Tras casi una década sin escucharlo, me sumerjo en el mar de hierro . Quiero, a propósito, seguir sin entender nada más allá de los instrumentos que…
@@ -12,15 +9,6 @@ tags:
 - libertad
 - ideas
 - autoestereoscópicas
-tagSlugs:
-- musica
-- libertad
-- ideas
-- autoestereoscopicas
-wordCount: 55
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2019/08/superposicion.html
 ---
 
 <p>Tras casi una década sin escucharlo, me sumerjo en <strong>el mar de hierro</strong>.</p>

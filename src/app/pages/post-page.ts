@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DomSanitizer, type SafeHtml } from '@angular/platform-browser';
-import { ContentStore } from '../data/content-store';
-import type { FullPost, LegacyComment, TagRef } from '../data/content.model';
+import type { FullPost, LegacyComment, PostNavLink, TagRef } from '../data/content.model';
 import { CANONICAL_ORIGIN } from '../data/slug-utils';
 import { SeoMeta } from '../layout/seo-meta';
 import { ArticleHeader } from '../ui/article-header';
@@ -34,7 +34,7 @@ import { NotFoundPage } from './not-found-page';
           data-pagefind-ignore
         >
           <div>
-            @if (entry.prevPost; as prev) {
+            @if (adjacent().prev; as prev) {
               <p class="m-0 text-base text-[var(--zd-text-secondary)]">Anterior</p>
               <a [routerLink]="prev.originalPath" class="mt-1 inline-flex min-h-11 items-center text-base text-[var(--zd-accent-sage)]">
                 ← {{ prev.title }}
@@ -42,7 +42,7 @@ import { NotFoundPage } from './not-found-page';
             }
           </div>
           <div class="sm:text-right">
-            @if (entry.nextPost; as next) {
+            @if (adjacent().next; as next) {
               <p class="m-0 text-base text-[var(--zd-text-secondary)]">Siguiente</p>
               <a [routerLink]="next.originalPath" class="mt-1 inline-flex min-h-11 items-center text-base text-[var(--zd-accent-sage)]">
                 {{ next.title }} →
@@ -64,24 +64,28 @@ import { NotFoundPage } from './not-found-page';
 })
 export class PostPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
-  private readonly store = inject(ContentStore);
   private readonly seo = inject(SeoMeta);
   private readonly sanitizer = inject(DomSanitizer);
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly post = signal<FullPost | null>(null);
+  readonly adjacent = signal<{ prev: PostNavLink | null; next: PostNavLink | null }>({ prev: null, next: null });
   readonly comments = signal<LegacyComment[]>([]);
   readonly notFound = signal(false);
 
-  async ngOnInit(): Promise<void> {
-    this.route.paramMap.subscribe(async (params) => {
-      const year = params.get('year') || '';
-      const month = params.get('month') || '';
-      const rawSlug = params.get('slug') || '';
-      const slug = rawSlug.replace(/\.html$/, '');
-
-      const entry = await this.store.loadPost(year, month, slug);
+  ngOnInit(): void {
+    this.route.data.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((data) => {
+      const resolved = data['resolved'] as
+        | {
+            post: FullPost | null;
+            adjacent?: { prev: PostNavLink | null; next: PostNavLink | null };
+            comments: LegacyComment[];
+          }
+        | undefined;
+      const entry = resolved?.post ?? null;
       if (!entry) {
         this.post.set(null);
+        this.adjacent.set({ prev: null, next: null });
         this.comments.set([]);
         this.notFound.set(true);
         return;
@@ -89,13 +93,15 @@ export class PostPage implements OnInit {
 
       this.notFound.set(false);
       this.post.set(entry);
+      this.adjacent.set(resolved?.adjacent ?? { prev: null, next: null });
+      this.comments.set(resolved?.comments ?? []);
 
       this.seo.update({
         title: `${entry.title} — ZorphDark`,
         description: entry.description,
         path: entry.originalPath,
         type: 'article',
-        noindex: entry.noindex,
+        noindex: false,
         publishedTime: entry.date,
         modifiedTime: entry.updated || entry.date,
         jsonLd: [
@@ -146,13 +152,6 @@ export class PostPage implements OnInit {
           },
         ],
       });
-
-      if (entry.commentCount > 0) {
-        const loadedComments = await this.store.loadComments(entry.commentKey);
-        this.comments.set(loadedComments);
-      } else {
-        this.comments.set([]);
-      }
     });
   }
 

@@ -1,9 +1,6 @@
 ---
 title: Manual de Telefonía. 56va edición. 2058 D.C.
 slug: manual-de-telefonia-56va-edicion-2058-dc
-originalPath: /2014/09/manual-de-telefonia-56va-edicion-2058-dc.html
-year: 2014
-month: 09
 date: '2014-09-10T14:45:00.004Z'
 updated: '2025-03-31T00:42:51.949Z'
 description: Un teléfono no debe lastimar a un humano , o a través de interacción, permitir que un humano se lastime. Un teléfono debe obedecer las órdenes de un humano a…
@@ -11,14 +8,6 @@ tags:
 - frases y citas
 - pasatiempos
 - ciencia-ficción
-tagSlugs:
-- frases-y-citas
-- pasatiempos
-- ciencia-ficcion
-wordCount: 60
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2014/09/manual-de-telefonia-56va-edicion-2058-dc.html
 ---
 
 <blockquote>

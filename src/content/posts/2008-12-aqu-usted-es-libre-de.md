@@ -1,9 +1,6 @@
 ---
 title: 'Aquí usted es libre de:'
 slug: aqu-usted-es-libre-de
-originalPath: /2008/12/aqu-usted-es-libre-de.html
-year: 2008
-month: '12'
 date: '2008-12-30T15:49:00.011Z'
 updated: '2025-04-02T01:15:13.604Z'
 description: 'Copiar, distribuir y comunicar públicamente cualquiera de los contenidos publicados, bajo las siguientes condiciones: Reconocimiento: debe citar al autor (…'
@@ -11,14 +8,6 @@ tags:
 - libertad
 - ideas
 - blog
-tagSlugs:
-- libertad
-- ideas
-- blog
-wordCount: 87
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/12/aqu-usted-es-libre-de.html
 ---
 
 <p>Copiar, distribuir y comunicar públicamente cualquiera de los contenidos publicados, bajo las siguientes condiciones:</p>

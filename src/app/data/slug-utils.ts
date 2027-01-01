@@ -1,6 +1,6 @@
 export const CANONICAL_ORIGIN = 'https://www.zorphdark.com';
 
-/** Deterministic NFD slugifier matching scripts/migrate_blogger.py `slugify_tag`. */
+/** Deterministic NFD slugifier matching `slugify` in `scripts/build-content.mjs`. */
 export function slugifyTag(name: string): string {
   const normalized = name.trim().toLowerCase().normalize('NFD');
   const withoutDiacritics = normalized.replace(/\p{Diacritic}/gu, '');

@@ -1,9 +1,6 @@
 ---
 title: Sephriet
 slug: sephriet
-originalPath: /2008/12/sephriet.html
-year: 2008
-month: '12'
 date: '2008-12-05T13:25:00.002Z'
 updated: '2011-01-10T15:42:46.088Z'
 description: Sephriet enrollaba orgullosamente su cola, volando por un espacio situado encima de gigantescas montañas azules. Los colores del ambiente gozaban de una…
@@ -11,14 +8,6 @@ tags:
 - ciberespacio
 - cuento
 - ciencia-ficción
-tagSlugs:
-- ciberespacio
-- cuento
-- ciencia-ficcion
-wordCount: 133
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/12/sephriet.html
 ---
 
 <p>Sephriet enrollaba orgullosamente su cola, volando por un espacio situado encima de gigantescas montañas azules.</p>

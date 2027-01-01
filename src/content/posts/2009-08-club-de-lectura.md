@@ -1,9 +1,6 @@
 ---
 title: Club de lectura
 slug: club-de-lectura
-originalPath: /2009/08/club-de-lectura.html
-year: 2009
-month: 08
 date: '2009-08-21T03:33:00.001Z'
 updated: '2011-01-10T15:42:46.058Z'
 description: '- Actualicen el PDF . Revisen los últimos comentarios . Y el hilo de impresiones se enriquecía en tiempo real, caracter a caracter, desde el mensaje inicial…'
@@ -12,15 +9,6 @@ tags:
 - ciberespacio
 - literatura
 - cuento
-tagSlugs:
-- ideas
-- ciberespacio
-- literatura
-- cuento
-wordCount: 112
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/08/club-de-lectura.html
 ---
 
 <p><em>- Actualicen el <abbr title="Portable Document Format">PDF</abbr>. <strong>Revisen los últimos comentarios</strong>.</em></p>

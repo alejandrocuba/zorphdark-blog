@@ -1,22 +1,12 @@
 ---
 title: Stallman y el proyecto OLPC
 slug: stallman-y-el-proyecto-olpc
-originalPath: /2008/11/stallman-y-el-proyecto-olpc.html
-year: 2008
-month: '11'
 date: '2008-11-08T17:03:00.024Z'
 updated: '2008-11-12T21:29:36.968Z'
 description: '"Enseñar a los niños a usar Windows es como enseñarlos a fumar tabaco" . Así lo afirmó Richard Stallman , creador de las licencias GNU y promotor del software…'
 tags:
 - ideas
 - software libre
-tagSlugs:
-- ideas
-- software-libre
-wordCount: 476
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/11/stallman-y-el-proyecto-olpc.html
 ---
 
 <p><em>"Enseñar a los niños a usar Windows es como enseñarlos a fumar tabaco"</em>. Así lo afirmó <a href="https://es.wikipedia.org/wiki/Richard_Stallman">Richard Stallman</a>, creador de las licencias GNU y promotor del software libre, quien ha sido nuevamente tildado por muchos de fanático por pronunciar dichas palabras.</p>

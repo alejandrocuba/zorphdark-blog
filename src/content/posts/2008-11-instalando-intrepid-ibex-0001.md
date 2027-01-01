@@ -1,9 +1,6 @@
 ---
 title: Instalando Intrepid Ibex [1]
 slug: instalando-intrepid-ibex-0001
-originalPath: /2008/11/instalando-intrepid-ibex-0001.html
-year: 2008
-month: '11'
 date: '2008-11-16T19:06:00.006Z'
 updated: '2008-11-25T21:39:34.390Z'
 description: Desde muy pocos puntos de la Ciudad de La Habana se puede tener pleno acceso a Internet. Una minoría, entre estos, dispone de la suficiente velocidad de…
@@ -11,14 +8,6 @@ tags:
 - Cuba
 - software libre
 - ubuntu
-tagSlugs:
-- cuba
-- software-libre
-- ubuntu
-wordCount: 492
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/11/instalando-intrepid-ibex-0001.html
 ---
 
 <p>Desde muy pocos puntos de la Ciudad de La Habana se puede tener pleno acceso a Internet. Una minoría, entre estos, dispone de la suficiente velocidad de conexión para llegar a descargar el contenido de un CD en un tiempo considerable. Por ello, al ciudadano común se le hace bien difícil instalar/actualizar cualquier distribución GNU/Linux.</p>

@@ -1,9 +1,6 @@
 ---
 title: <em>Is there anybody out there?</em>
 slug: is-there-anybody-out-there
-originalPath: /2009/08/is-there-anybody-out-there.html
-year: 2009
-month: 08
 date: '2009-08-13T22:50:00.005Z'
 updated: '2009-08-16T02:49:36.613Z'
 description: El planeta Gliese 581 d , descubierto en abril de 2007, orbita los límites de la zona habitable alrededor de una pequeña estrella . Es el exoplaneta más…
@@ -11,14 +8,6 @@ tags:
 - ideas
 - ciencia
 - ciencia-ficción
-tagSlugs:
-- ideas
-- ciencia
-- ciencia-ficcion
-wordCount: 144
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/08/is-there-anybody-out-there.html
 ---
 
 <p>El planeta <a href="https://es.wikipedia.org/wiki/Gliese_581_d">Gliese 581 d</a>, descubierto en abril de 2007, orbita los límites de la <em>zona habitable</em> alrededor de una <a href="https://es.wikipedia.org/wiki/Gliese_581"><em>pequeña</em> estrella</a>.</p>

@@ -1,9 +1,6 @@
 ---
 title: En busca de la Web 2.0
 slug: en-busca-de-la-web-20
-originalPath: /2009/06/en-busca-de-la-web-20.html
-year: 2009
-month: '06'
 date: '2009-06-09T00:40:00.002Z'
 updated: '2011-01-10T15:42:46.075Z'
 description: El mundo era tan reciente, que muchas cosas carecían de nombre, y para mencionarlas había que señalarlas con el dedo. - Gabriel García Márquez Y desde un…
@@ -14,17 +11,6 @@ tags:
 - libertad
 - ideas
 - ciberespacio
-tagSlugs:
-- cuba
-- frases-y-citas
-- cuento
-- libertad
-- ideas
-- ciberespacio
-wordCount: 203
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/06/en-busca-de-la-web-20.html
 ---
 
 <blockquote>El mundo era tan reciente, que muchas cosas carecían de nombre, y para mencionarlas había que señalarlas con el dedo.</blockquote>

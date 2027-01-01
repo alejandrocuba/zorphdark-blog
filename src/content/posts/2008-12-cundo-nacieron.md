@@ -1,22 +1,12 @@
 ---
 title: ¿Cuándo nacieron?
 slug: cundo-nacieron
-originalPath: /2008/12/cundo-nacieron.html
-year: 2008
-month: '12'
 date: '2008-12-05T13:20:00.001Z'
 updated: '2008-12-05T13:25:05.537Z'
 description: ¿Cuándo nacieron las grandes empresas? La respuesta puede parecer infinita, pero sólo me refiero a aquellas entidades relacionadas con el mundo de la…
 tags:
 - historia
 - ideas
-tagSlugs:
-- historia
-- ideas
-wordCount: 167
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/12/cundo-nacieron.html
 ---
 
 <p><em>¿Cuándo nacieron las grandes empresas?</em> La respuesta puede parecer infinita, pero sólo me refiero a aquellas entidades relacionadas con el mundo de la informática, tanto en la producción de <em>hardware</em> como en el desarrollo de <em>software</em>.</p>

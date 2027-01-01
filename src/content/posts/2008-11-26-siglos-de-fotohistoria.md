@@ -1,22 +1,12 @@
 ---
 title: 2.6 siglos de fotohistoria
 slug: 26-siglos-de-fotohistoria
-originalPath: /2008/11/26-siglos-de-fotohistoria.html
-year: 2008
-month: '11'
 date: '2008-11-19T14:59:00.001Z'
 updated: '2011-01-10T15:42:46.094Z'
 description: Un servicio que acaba de lanzar Google ofrece el acceso a más de 10 millones de fotografías profesionales del archivo fotográfico de Life . Cerca de un 97% de…
 tags:
 - ciberespacio
 - ideas
-tagSlugs:
-- ciberespacio
-- ideas
-wordCount: 171
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/11/26-siglos-de-fotohistoria.html
 ---
 
 <p>Un servicio que acaba de lanzar Google ofrece el acceso a más de 10 millones de fotografías profesionales del <a href="https://images.google.com/hosted/life">archivo fotográfico de Life</a>. Cerca de un 97% de las muestras (que datan desde la década de 1750 hasta la actualidad) son inéditas.</p>

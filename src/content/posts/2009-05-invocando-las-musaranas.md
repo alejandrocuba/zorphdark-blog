@@ -1,9 +1,6 @@
 ---
 title: Invocando a las musarañas
 slug: invocando-las-musaranas
-originalPath: /2009/05/invocando-las-musaranas.html
-year: 2009
-month: '05'
 date: '2009-05-29T12:36:00Z'
 updated: '2022-08-12T13:49:13.714Z'
 description: Antes de rizar al pez de los cabellos más largos, me detuve a soñar con la hermosura de aquella cucaracha. Sus antenas pegajosas habían impedido que saltase…
@@ -11,14 +8,6 @@ tags:
 - cuento
 - ideas
 - autoestereoscópicas
-tagSlugs:
-- cuento
-- ideas
-- autoestereoscopicas
-wordCount: 121
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/05/invocando-las-musaranas.html
 ---
 
 <p>Antes de rizar al pez de los cabellos más largos, me detuve a soñar con la hermosura de aquella cucaracha. Sus antenas pegajosas habían impedido que saltase desde lo alto del túnel hacia las fauces de un lemúrido de uñas planas.</p>

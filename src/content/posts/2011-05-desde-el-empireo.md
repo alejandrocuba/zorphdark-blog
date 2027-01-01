@@ -1,9 +1,6 @@
 ---
 title: Desde el empíreo
 slug: desde-el-empireo
-originalPath: /2011/05/desde-el-empireo.html
-year: 2011
-month: '05'
 date: '2011-05-04T05:24:00.001Z'
 updated: '2013-01-10T21:39:07.571Z'
 description: '¡Que las divinidades sean loadas en excelsitud por los mortales! Recemos en serio . Porque el mecanografiado de ADN es arduo: presionas la tecla equivocada y…'
@@ -13,16 +10,6 @@ tags:
 - pasatiempos
 - universo
 - ciencia-ficción
-tagSlugs:
-- dios
-- ideas
-- pasatiempos
-- universo
-- ciencia-ficcion
-wordCount: 155
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2011/05/desde-el-empireo.html
 ---
 
 <p>¡Que las divinidades <strong>sean loadas en excelsitud</strong> por los mortales!</p>

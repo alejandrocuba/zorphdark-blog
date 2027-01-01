@@ -1,9 +1,6 @@
 ---
 title: Por un nuevo ideario
 slug: por-un-nuevo-ideario_12
-originalPath: /2010/01/por-un-nuevo-ideario_12.html
-year: 2010
-month: '01'
 date: '2010-01-12T15:17:00Z'
 updated: '2022-08-12T14:13:54.280Z'
 description: 'Sin ironías, me nombro voluntario para cualquier lavado de cerebro que inculque las siguientes nociones en el individuo sometido a tratamiento: ‹ Toleras la…'
@@ -11,14 +8,6 @@ tags:
 - Cuba
 - ideas
 - autoestereoscópicas
-tagSlugs:
-- cuba
-- ideas
-- autoestereoscopicas
-wordCount: 76
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2010/01/por-un-nuevo-ideario_12.html
 ---
 
 <p>Sin ironías, me nombro voluntario para cualquier <strong>lavado de cerebro</strong> que inculque las siguientes nociones en el individuo sometido a tratamiento:</p>

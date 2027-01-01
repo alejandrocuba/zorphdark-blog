@@ -1,9 +1,6 @@
 ---
 title: Sucesión de Martíes
 slug: sucesion-de-marties
-originalPath: /2024/11/sucesion-de-marties.html
-year: 2024
-month: '11'
 date: '2024-11-23T16:51:00.007Z'
 updated: '2024-11-23T17:09:06.065Z'
 description: Foto de José Martí posando junto a la familia del pintor venezolano Juan Peoli, compartida por El Matarrelatos . Martí nació cuando la variación de la luz…
@@ -13,16 +10,6 @@ tags:
 - ciencia-ficción
 - futuro
 - ideas
-tagSlugs:
-- historia
-- cuba
-- ciencia-ficcion
-- futuro
-- ideas
-wordCount: 121
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2024/11/sucesion-de-marties.html
 ---
 
 <figure>

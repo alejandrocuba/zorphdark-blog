@@ -1,9 +1,6 @@
 ---
 title: Nuevo mundo
 slug: nuevo-mundo
-originalPath: /2012/01/nuevo-mundo.html
-year: 2012
-month: '01'
 date: '2012-01-12T04:19:00.002Z'
 updated: '2025-03-31T00:51:31.776Z'
 description: El descubrimiento de vida inteligente en el universo sería el mayor descubrimiento científico . Pero sería muy riesgoso intentar comunicarse con una…
@@ -12,15 +9,6 @@ tags:
 - frases y citas
 - universo
 - ciencia-ficción
-tagSlugs:
-- postapocalipsis
-- frases-y-citas
-- universo
-- ciencia-ficcion
-wordCount: 53
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2012/01/nuevo-mundo.html
 ---
 
 <blockquote>
