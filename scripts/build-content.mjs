@@ -25,6 +25,8 @@ const DATA_OUT = path.join(ROOT, 'public/data');
 const POSTS_INDEX_OUT = path.join(DATA_OUT, 'posts-index.json');
 const POSTS_OUT = path.join(DATA_OUT, 'posts');
 const PAGES_OUT = path.join(DATA_OUT, 'pages');
+const YEARS_OUT = path.join(DATA_OUT, 'years');
+const TAGS_OUT = path.join(DATA_OUT, 'tags');
 const COMMENTS_DIR = path.join(DATA_OUT, 'comments');
 
 const CANONICAL_ORIGIN = 'https://www.zorphdark.com';
@@ -501,13 +503,20 @@ function runBuild() {
     slugCounts.set(post.slug, (slugCounts.get(post.slug) || 0) + 1);
   }
 
-  for (const post of posts) {
+  for (let i = 0; i < posts.length; i += 1) {
+    const post = posts[i];
+    const older = i + 1 < posts.length ? posts[i + 1] : null;
+    const newer = i > 0 ? posts[i - 1] : null;
+    const adjacent = {
+      prev: older ? { title: older.title, originalPath: older.originalPath } : null,
+      next: newer ? { title: newer.title, originalPath: newer.originalPath } : null,
+    };
     const isDuplicateSlug = (slugCounts.get(post.slug) || 0) > 1;
     const { commentKey, commentCount } = findComments(post.year, post.month, post.slug, isDuplicateSlug);
     const outFile = path.join(POSTS_OUT, `${post.year}-${post.month}-${post.slug}.json`);
     fs.writeFileSync(
       outFile,
-      JSON.stringify({ ...post, commentKey, commentCount }),
+      JSON.stringify({ ...post, adjacent, commentKey, commentCount }),
       'utf-8',
     );
   }
@@ -605,6 +614,26 @@ function runBuild() {
 
   fs.writeFileSync(INDEX_OUT, JSON.stringify(siteIndex), 'utf-8');
   fs.writeFileSync(POSTS_INDEX_OUT, JSON.stringify(postsIndex), 'utf-8');
+
+  // 6. Write tiny per-year and per-tag slices so SSG TransferState never embeds all 978 posts.
+  cleanDir(YEARS_OUT, (n) => n.endsWith('.json'));
+  cleanDir(TAGS_OUT, (n) => n.endsWith('.json'));
+  const byYear = new Map();
+  const byTag = new Map();
+  for (const summary of postsIndex) {
+    if (!byYear.has(summary.year)) byYear.set(summary.year, []);
+    byYear.get(summary.year).push(summary);
+    for (const tag of summary.tags) {
+      if (!byTag.has(tag.slug)) byTag.set(tag.slug, []);
+      byTag.get(tag.slug).push(summary);
+    }
+  }
+  for (const [year, list] of byYear.entries()) {
+    fs.writeFileSync(path.join(YEARS_OUT, `${year}.json`), JSON.stringify(list), 'utf-8');
+  }
+  for (const [slug, list] of byTag.entries()) {
+    fs.writeFileSync(path.join(TAGS_OUT, `${slug}.json`), JSON.stringify(list), 'utf-8');
+  }
 
   console.log(
     `Built content: ${totalPosts} posts (${totalPages} pages), ${pages.length} static pages, ${years.length} years, ${tags.length} tags.`,

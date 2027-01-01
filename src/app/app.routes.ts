@@ -31,10 +31,8 @@ export const postResolver: ResolveFn<ResolvedPost> = async (route) => {
   if (!post) {
     return { post: null, adjacent: { prev: null, next: null }, comments: [] };
   }
-  const [adjacent, comments] = await Promise.all([
-    store.getAdjacentPosts(post.originalPath),
-    post.commentCount > 0 ? store.loadComments(post.commentKey) : Promise.resolve([]),
-  ]);
+  const comments = post.commentCount > 0 ? await store.loadComments(post.commentKey) : [];
+  const adjacent = post.adjacent ?? { prev: null, next: null };
   return { post, adjacent, comments };
 };
 

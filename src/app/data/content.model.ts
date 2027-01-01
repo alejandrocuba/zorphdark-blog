@@ -68,6 +68,7 @@ export interface FullPost {
   contentHtml: string;
   commentKey: string;
   commentCount: number;
+  adjacent?: { prev: PostNavLink | null; next: PostNavLink | null };
 }
 
 export interface StaticPageContent {

@@ -86,13 +86,25 @@ export class ContentStore {
   }
 
   async getPostsByYear(year: number): Promise<PostSummary[]> {
-    const posts = await this.ensurePostsIndex();
-    return posts.filter((p) => p.year === year);
+    try {
+      return await this.loadJson<PostSummary[]>(
+        `public/data/years/${year}.json`,
+        `/data/years/${year}.json`,
+      );
+    } catch {
+      return [];
+    }
   }
 
   async getPostsByTagSlug(tagSlug: string): Promise<PostSummary[]> {
-    const posts = await this.ensurePostsIndex();
-    return posts.filter((p) => p.tags.some((t) => t.slug === tagSlug));
+    try {
+      return await this.loadJson<PostSummary[]>(
+        `public/data/tags/${tagSlug}.json`,
+        `/data/tags/${tagSlug}.json`,
+      );
+    } catch {
+      return [];
+    }
   }
 
   async getAdjacentPosts(originalPath: string): Promise<{ prev: PostNavLink | null; next: PostNavLink | null }> {
