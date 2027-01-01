@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/alejandrocuba/zorphdark-blog/compare/v1.1.0...v1.2.0) (2027-01-01)
+
+
+### Features
+
+* **ui:** add inline Creative Commons single-line sticky footer and chevron E2E test ([#13](https://github.com/alejandrocuba/zorphdark-blog/issues/13)) ([6704d2d](https://github.com/alejandrocuba/zorphdark-blog/commit/6704d2dd30f8cd4d771cd19d2ff323223228bbfb))
+
 ## [1.1.0](https://github.com/alejandrocuba/zorphdark-blog/compare/v1.0.1...v1.1.0) (2027-01-01)
 
 
