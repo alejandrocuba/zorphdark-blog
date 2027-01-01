@@ -1,3 +1,9 @@
+# Design System Specification
+
+> [!IMPORTANT]
+> This document inherits and extends the global design and accessibility standards defined in the central [Core Design Specification (DESIGN-SYSTEM.core.md)](DESIGN-SYSTEM.core.md).
+> It serves as the **single source of truth** for all visual tokens, custom components, and animation settings specific to this UI. **Strict adherence is mandatory.**
+
 # ZorphDark Design System (`DESIGN-SYSTEM.md`)
 
 Single source of truth for ZorphDark's visual identity, distilled from `archive/redesign/` mockups and locked via **Zelenia Design Studio (`brand-discovery`)**.
