@@ -1,22 +1,12 @@
 ---
 title: Yo trabajo, ¿y tú?
 slug: yo-trabajo-y-t
-originalPath: /2008/11/yo-trabajo-y-t.html
-year: 2008
-month: '11'
 date: '2008-11-19T16:35:00.009Z'
 updated: '2008-11-19T18:56:19.060Z'
 description: Interesante serie de mensajes que está transmitiendo la TVC desde hace varias semanas, en las que un señor comenta acerca de la importancia del trabajo en el…
 tags:
 - Cuba
 - ideas
-tagSlugs:
-- cuba
-- ideas
-wordCount: 437
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/11/yo-trabajo-y-t.html
 ---
 
 <p>Interesante serie de mensajes que está transmitiendo la <abbr title="Televisión Cubana">TVC</abbr> desde hace varias semanas, en las que un señor comenta acerca de la importancia del trabajo en el desarrollo de la sociedad y la economía cubana.</p>

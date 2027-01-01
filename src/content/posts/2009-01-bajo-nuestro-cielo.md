@@ -1,22 +1,12 @@
 ---
 title: Bajo nuestro cielo
 slug: bajo-nuestro-cielo
-originalPath: /2009/01/bajo-nuestro-cielo.html
-year: 2009
-month: '01'
 date: '2009-01-08T14:59:00.008Z'
 updated: '2010-10-27T05:03:54.412Z'
 description: Muchas de las personas que viven en grandes ciudades seguramente no se han dado cuenta de que en las últimas décadas nos ha estado afectando un gran problema…
 tags:
 - ciencia
 - ideas
-tagSlugs:
-- ciencia
-- ideas
-wordCount: 843
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/01/bajo-nuestro-cielo.html
 ---
 
 <p>Muchas de las personas que viven en grandes ciudades seguramente no se han dado cuenta de que en las últimas décadas nos ha estado afectando un gran problema. No se trata de crisis económicas ni de males sociales, sino de un efecto provocado por la dispersión de la luz emitida por fuentes artificiales sobre los gases y partículas que se encuentran suspendidas en la atmósfera.</p>

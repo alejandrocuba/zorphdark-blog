@@ -1,9 +1,6 @@
 ---
 title: Principios cubanos de la transportación
 slug: principios-cubanos-de-la-transportacion
-originalPath: /2010/10/principios-cubanos-de-la-transportacion.html
-year: 2010
-month: '10'
 date: '2010-10-29T19:27:00.002Z'
 updated: '2019-09-01T04:07:59.929Z'
 description: El proceso de adquisición de nuevos medios de transporte no incluye las etapas de adaptación y mantenimiento. Los autobuses urbanos deberán recoger los…
@@ -11,14 +8,6 @@ tags:
 - Cuba
 - ideas
 - pasatiempos
-tagSlugs:
-- cuba
-- ideas
-- pasatiempos
-wordCount: 114
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2010/10/principios-cubanos-de-la-transportacion.html
 ---
 
 <ul>

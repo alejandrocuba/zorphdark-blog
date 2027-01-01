@@ -1,9 +1,6 @@
 ---
 title: 0ch8 recuerdos del 2008
 slug: 0ch8-recuerdos-del-2008
-originalPath: /2008/12/0ch8-recuerdos-del-2008.html
-year: 2008
-month: '12'
 date: '2009-01-01T00:34:00.004Z'
 updated: '2012-01-02T05:26:34.340Z'
 description: La lista podría tener miles de elementos, pero intento exponer sólo una panorámica -personal, desordenada e incompleta- de algunas cuestiones generales que…
@@ -19,22 +16,6 @@ tags:
 - ideas
 - software libre
 - videojuegos
-tagSlugs:
-- cuba
-- historia
-- frases-y-citas
-- ubuntu
-- musica
-- libertad
-- obama
-- fechas
-- ideas
-- software-libre
-- videojuegos
-wordCount: 1509
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/12/0ch8-recuerdos-del-2008.html
 ---
 
 <p>La lista podría tener miles de elementos, pero intento exponer sólo una panorámica -personal, desordenada e incompleta- de algunas cuestiones generales que llegaron a tener cierto impacto en mi cotidianidad durante este año que hoy termina.</p>

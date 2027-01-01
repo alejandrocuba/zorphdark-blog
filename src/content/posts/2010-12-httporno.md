@@ -1,9 +1,6 @@
 ---
 title: HTTPorno
 slug: httporno
-originalPath: /2010/12/httporno.html
-year: 2010
-month: '12'
 date: '2010-12-13T14:15:00.003Z'
 updated: '2011-01-10T15:41:55.484Z'
 description: La transmisión de contenido sexual explícito a través de las redes podría excitar a más de un router si no se emplean los protocolos adecuados. Los códigos…
@@ -11,14 +8,6 @@ tags:
 - ideas
 - ciberespacio
 - pasatiempos
-tagSlugs:
-- ideas
-- ciberespacio
-- pasatiempos
-wordCount: 291
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2010/12/httporno.html
 ---
 
 <p><strong>La transmisión de contenido sexual explícito</strong> a través de las redes podría excitar a más de un <em>router</em> si no se emplean los protocolos adecuados.</p>

@@ -1,9 +1,6 @@
 ---
 title: Maxim Rock
 slug: maxim-rock
-originalPath: /2008/11/maxim-rock.html
-year: 2008
-month: '11'
 date: '2008-11-21T17:58:00.001Z'
 updated: '2008-11-23T05:03:11.381Z'
 description: El salón Maxim Rock abrió sus puertas hace poco más de un mes para convertirse, al instante, en una de las preferencias de los amantes de los géneros de la…
@@ -11,14 +8,6 @@ tags:
 - música
 - Cuba
 - ideas
-tagSlugs:
-- musica
-- cuba
-- ideas
-wordCount: 220
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/11/maxim-rock.html
 ---
 
 <p>El salón Maxim Rock abrió sus puertas hace poco más de un mes para convertirse, al instante, en una de las preferencias de los amantes de los géneros de la música rock en Cuba.</p>

@@ -1,22 +1,12 @@
 ---
 title: Temas de antaño
 slug: temas-de-antao
-originalPath: /2008/11/temas-de-antao.html
-year: 2008
-month: '11'
 date: '2008-11-11T03:33:00.004Z'
 updated: '2008-11-26T16:33:43.853Z'
 description: 'Lista incompleta de cosas de las que me hubiera gustado escribir, de haber tenido un blog hace años: algunos comentarios relacionados con los libros Tiger…'
 tags:
 - blog
 - ideas
-tagSlugs:
-- blog
-- ideas
-wordCount: 239
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/11/temas-de-antao.html
 ---
 
 <p>Lista incompleta de cosas de las que me hubiera gustado escribir, de haber tenido un blog hace años:</p>

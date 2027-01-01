@@ -1,9 +1,6 @@
 ---
 title: Calendas
 slug: calendas
-originalPath: /2009/08/calendas.html
-year: 2009
-month: 08
 date: '2009-08-04T19:25:00.002Z'
 updated: '2010-03-29T16:54:58.920Z'
 description: Durante diez días en la isla de Cuba no ocurrió nada. No hubo conversaciones, disputas, ni guerras. Nadie nació. Nadie murió. Contaban dieciséis siglos en el…
@@ -12,15 +9,6 @@ tags:
 - historia
 - fechas
 - ideas
-tagSlugs:
-- cuba
-- historia
-- fechas
-- ideas
-wordCount: 90
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/08/calendas.html
 ---
 
 <p>Durante diez días en <a href="https://www.zorphdark.com/2009/11/isla-de-cuba.html">la isla de Cuba</a> no ocurrió nada. No hubo conversaciones, disputas, ni guerras. Nadie nació. Nadie murió.</p>

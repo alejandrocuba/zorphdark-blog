@@ -1,20 +1,11 @@
 ---
 title: Disipación del consumo
 slug: disipacion-del-consumo
-originalPath: /2010/12/disipacion-del-consumo.html
-year: 2010
-month: '12'
 date: '2010-12-30T23:21:00.001Z'
 updated: '2010-12-30T23:23:45.197Z'
 description: Sabemos que el futuro no puede ser una extrapolación del pasado. Como bisnietos de la revolución industrial, hemos aprendido que la búsqueda descuidada e…
 tags:
 - frases y citas
-tagSlugs:
-- frases-y-citas
-wordCount: 59
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2010/12/disipacion-del-consumo.html
 ---
 
 <blockquote>

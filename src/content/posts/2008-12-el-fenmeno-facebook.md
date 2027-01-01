@@ -1,22 +1,12 @@
 ---
 title: El fenómeno Facebook
 slug: el-fenmeno-facebook
-originalPath: /2008/12/el-fenmeno-facebook.html
-year: 2008
-month: '12'
 date: '2008-12-06T04:05:00.002Z'
 updated: '2011-01-10T15:42:46.088Z'
 description: En los últimos años, las redes sociales han logrado sobreponerse a ciertos mitos e hipótesis relacionadas con el "aislamiento social provocado por el…
 tags:
 - ciberespacio
 - ideas
-tagSlugs:
-- ciberespacio
-- ideas
-wordCount: 306
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/12/el-fenmeno-facebook.html
 ---
 
 <p>En los últimos años, las <em>redes sociales</em> han logrado sobreponerse a ciertos mitos e hipótesis relacionadas con el "aislamiento social provocado por el creciente uso de los servicios de Internet".</p>

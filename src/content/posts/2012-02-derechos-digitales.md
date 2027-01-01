@@ -1,9 +1,6 @@
 ---
 title: Derechos digitales
 slug: derechos-digitales
-originalPath: /2012/02/derechos-digitales.html
-year: 2012
-month: '02'
 date: '2012-02-24T03:53:00.002Z'
 updated: '2012-02-24T04:04:43.998Z'
 description: La DRM ataca tu libertad en dos niveles . Su propósito es dañar tu libertad al restringir el uso de copias de tu propio trabajo. Significa el uso de forzado…
@@ -11,14 +8,6 @@ tags:
 - libertad
 - frases y citas
 - ciberespacio
-tagSlugs:
-- libertad
-- frases-y-citas
-- ciberespacio
-wordCount: 66
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2012/02/derechos-digitales.html
 ---
 
 <blockquote>

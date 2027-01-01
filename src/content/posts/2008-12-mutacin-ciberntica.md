@@ -1,9 +1,6 @@
 ---
 title: Mutación cibernética
 slug: mutacin-ciberntica
-originalPath: /2008/12/mutacin-ciberntica.html
-year: 2008
-month: '12'
 date: '2008-12-10T14:53:00.002Z'
 updated: '2011-01-10T15:42:46.087Z'
 description: Rectas verdes alineadas aparentemente al azar. Cada cual se comporta de un modo diferente. Unas parpadean cada tres segundos. Otras, sin embargo, lo hacen con…
@@ -13,16 +10,6 @@ tags:
 - ciberespacio
 - cuento
 - ciencia-ficción
-tagSlugs:
-- libertad
-- ideas
-- ciberespacio
-- cuento
-- ciencia-ficcion
-wordCount: 353
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/12/mutacin-ciberntica.html
 ---
 
 <p>Rectas verdes alineadas aparentemente al azar. Cada cual se comporta de un modo diferente. Unas parpadean cada tres segundos. Otras, sin embargo, lo hacen con una frecuencia de miles de veces en una mínima cantidad de tiempo.</p>

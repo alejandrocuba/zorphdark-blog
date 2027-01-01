@@ -1,9 +1,6 @@
 ---
 title: Etimología de los blogs cubanos [1]
 slug: etimologia-de-los-blogs-cubanos-i
-originalPath: /2009/07/etimologia-de-los-blogs-cubanos-i.html
-year: 2009
-month: '07'
 date: '2009-07-23T03:23:00.003Z'
 updated: '2011-02-28T15:30:48.948Z'
 description: Tiempo después, en el año 2008, la blogosfera se detuvo a observar cómo surgían decenas de blogs desde la lejana isla de Cuba, donde casi no huele a…
@@ -12,15 +9,6 @@ tags:
 - ideas
 - ciberespacio
 - blog
-tagSlugs:
-- cuba
-- ideas
-- ciberespacio
-- blog
-wordCount: 448
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/07/etimologia-de-los-blogs-cubanos-i.html
 ---
 
 <p>Tiempo después, en el año 2008, la blogosfera se detuvo a observar cómo surgían decenas de blogs desde la lejana isla de Cuba, donde casi no huele a ciberespacio.</p>

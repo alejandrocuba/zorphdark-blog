@@ -1,9 +1,6 @@
 ---
 title: La gripe olvidada
 slug: la-gripe-olvidada
-originalPath: /2020/06/la-gripe-olvidada.html
-year: 2020
-month: '06'
 date: '2020-06-27T05:02:00.011Z'
 updated: '2025-03-31T00:06:54.813Z'
 description: Sobre la pandemia del doble año 20 tampoco se dejó mucho escrito a papel y lápiz. El apagón de enero de 2038 cegó el ciberespacio. No nos queda documentación…
@@ -13,16 +10,6 @@ tags:
 - postapocalipsis
 - ideas
 - ciberespacio
-tagSlugs:
-- ciencia-ficcion
-- futuro
-- postapocalipsis
-- ideas
-- ciberespacio
-wordCount: 119
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2020/06/la-gripe-olvidada.html
 ---
 
 <p>Sobre <strong>la pandemia del doble año 20</strong> tampoco se dejó mucho escrito a papel y lápiz.</p>

@@ -1,9 +1,6 @@
 ---
 title: Viejo Mundo
 slug: viejo-mundo
-originalPath: /2008/11/viejo-mundo.html
-year: 2008
-month: '11'
 date: '2008-11-20T15:20:00.003Z'
 updated: '2008-11-26T16:37:22.207Z'
 description: 'Lo que más le emocionaba era la abundancia de comida. No podía pensar de un modo diferente: en realidad no había otro lugar como ése en la Tierra. La…'
@@ -11,14 +8,6 @@ tags:
 - ideas
 - ciencia-ficción
 - cuento
-tagSlugs:
-- ideas
-- ciencia-ficcion
-- cuento
-wordCount: 262
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/11/viejo-mundo.html
 ---
 
 <p>Lo que más le emocionaba era la abundancia de comida. No podía pensar de un modo diferente: en realidad no había otro lugar como ése en la Tierra.</p>

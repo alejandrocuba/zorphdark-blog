@@ -1,22 +1,12 @@
 ---
 title: Un montón de notas
 slug: un-monton-de-notas
-originalPath: /2009/07/un-monton-de-notas.html
-year: 2009
-month: '07'
 date: '2009-07-11T22:08:00.005Z'
 updated: '2010-10-05T14:25:49.238Z'
 description: 'Probablemente el 193 no tenga nada en especial. Pero ya suman unos cuantos posts , desglosados en: 145 ideas . 53 frases y citas . 49 libertades -o ausencia…'
 tags:
 - blog
 - ideas
-tagSlugs:
-- blog
-- ideas
-wordCount: 156
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/07/un-monton-de-notas.html
 ---
 
 <p>Probablemente el <a href="https://en.wikipedia.org/wiki/193_(number)">193</a> no tenga nada en especial. Pero ya suman unos cuantos <em>posts</em>, desglosados en:</p>

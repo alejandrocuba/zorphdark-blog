@@ -1,9 +1,6 @@
 ---
 title: Partiendo de Mar Sara
 slug: partiendo-de-mar-sara
-originalPath: /2010/08/partiendo-de-mar-sara.html
-year: 2010
-month: 08
 date: '2010-08-05T23:50:00.002Z'
 updated: '2010-08-06T00:02:36.401Z'
 description: Sobre la superficie manipulada por las técnicas del terraforming , Blizzard Entertainment conduce nuestros pasos hacia la ruta que tomaron para llegar a Jim…
@@ -11,14 +8,6 @@ tags:
 - ideas
 - videojuegos
 - ciencia-ficción
-tagSlugs:
-- ideas
-- videojuegos
-- ciencia-ficcion
-wordCount: 168
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2010/08/partiendo-de-mar-sara.html
 ---
 
 <p>Sobre la superficie manipulada por las técnicas del <em>terraforming</em>, Blizzard Entertainment conduce nuestros pasos hacia la ruta que tomaron para llegar a Jim Raynor.</p>

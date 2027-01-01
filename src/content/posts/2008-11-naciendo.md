@@ -1,9 +1,6 @@
 ---
 title: Naciendo...
 slug: naciendo
-originalPath: /2008/11/naciendo.html
-year: 2008
-month: '11'
 date: '2008-11-07T18:39:00.008Z'
 updated: '2008-11-26T18:30:13.257Z'
 description: De esta misma forma pensaba titular la primera entrada de un blog que hace un par de meses nunca me decidí a publicar. ¿Por qué el antojo de querer tener un…
@@ -11,14 +8,6 @@ tags:
 - obama
 - ideas
 - blog
-tagSlugs:
-- obama
-- ideas
-- blog
-wordCount: 226
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/11/naciendo.html
 ---
 
 <p>De esta misma forma pensaba titular la primera entrada de un blog que hace un par de meses nunca me decidí a publicar. ¿Por qué el antojo de querer tener un blog? Una buena pregunta para los internautas, y algo sin mucho sentido para el resto de los seres humanos.</p>

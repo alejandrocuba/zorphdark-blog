@@ -1,9 +1,6 @@
 ---
 title: Juan de los Muertos
 slug: juan-de-los-muertos
-originalPath: /2011/12/juan-de-los-muertos.html
-year: 2011
-month: '12'
 date: '2011-12-13T04:48:00.001Z'
 updated: '2025-03-31T00:54:25.606Z'
 description: '"El heroísmo es fango, sangre y mierda" , alertaba Yslaire hace más de una década desde el cómic belga. Y es que enfrentar La Habana en modo zombie es otra…'
@@ -12,15 +9,6 @@ tags:
 - postapocalipsis
 - Cuba
 - zombies
-tagSlugs:
-- peliculas
-- postapocalipsis
-- cuba
-- zombies
-wordCount: 363
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2011/12/juan-de-los-muertos.html
 ---
 
 <p><em>"El heroísmo es fango, sangre y mierda"</em>, alertaba Yslaire hace más de una década desde el cómic belga. Y es que <strong>enfrentar La Habana en modo <em>zombie</em></strong> es otra forma terrible de sobrevivir.</p>

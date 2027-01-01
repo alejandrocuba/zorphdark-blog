@@ -1,9 +1,6 @@
 ---
 title: <em>Occupy reggaeton</em>
 slug: occupy-reggaeton
-originalPath: /2011/12/occupy-reggaeton.html
-year: 2011
-month: '12'
 date: '2011-12-01T17:36:00.001Z'
 updated: '2025-03-31T00:54:32.449Z'
 description: Isla perdida . Donde una minoría invierte papel periódico en obstruirse los oídos. Desaparecería la crisis tras adoptar de forma unánime la vibración del…
@@ -12,15 +9,6 @@ tags:
 - libertad
 - Cuba
 - ideas
-tagSlugs:
-- musica
-- libertad
-- cuba
-- ideas
-wordCount: 102
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2011/12/occupy-reggaeton.html
 ---
 
 <p><strong>Isla perdida</strong>. Donde una minoría <a href="https://www.zorphdark.com/2010/02/frotando-tinta.html">invierte papel periódico</a> en obstruirse los oídos.</p>

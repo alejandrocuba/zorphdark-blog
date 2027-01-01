@@ -1,22 +1,12 @@
 ---
 title: Chinese Democracy
 slug: chinese-democracy
-originalPath: /2008/12/chinese-democracy.html
-year: 2008
-month: '12'
 date: '2008-12-10T19:38:00.002Z'
 updated: '2008-12-10T19:45:14.316Z'
 description: Lanzado hace poco más de 15 días, el nuevo disco de Guns N' Roses me ha dejado sin nada más que desear. Luego de escucharlo más de 15 veces, me atrevo a…
 tags:
 - música
 - ideas
-tagSlugs:
-- musica
-- ideas
-wordCount: 190
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/12/chinese-democracy.html
 ---
 
 <p>Lanzado hace poco más de 15 días, el nuevo disco de <a href="https://es.wikipedia.org/wiki/Guns_N'_Roses">Guns N' Roses</a> me ha dejado sin nada más que desear. Luego de escucharlo más de 15 veces, me atrevo a considerar a "<a href="https://es.wikipedia.org/wiki/Chinese_Democracy">Chinese Democracy</a>" como un álbum casi perfecto.</p>

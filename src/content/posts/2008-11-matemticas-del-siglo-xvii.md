@@ -1,9 +1,6 @@
 ---
 title: Matemáticas del siglo XVII
 slug: matemticas-del-siglo-xvii
-originalPath: /2008/11/matemticas-del-siglo-xvii.html
-year: 2008
-month: '11'
 date: '2008-11-23T19:34:00.005Z'
 updated: '2008-11-26T16:42:19.190Z'
 description: Los signos que hoy en día usamos para indicar suma (+), resta (-), multiplicación (·), división(÷), raíz (√), etc., son relativamente modernos. En el siglo…
@@ -11,14 +8,6 @@ tags:
 - historia
 - ideas
 - ciencia
-tagSlugs:
-- historia
-- ideas
-- ciencia
-wordCount: 148
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/11/matemticas-del-siglo-xvii.html
 ---
 
 <p>Los signos que hoy en día usamos para indicar suma (+), resta (-), multiplicación (·), división(÷), raíz (√), etc., son relativamente modernos.</p>

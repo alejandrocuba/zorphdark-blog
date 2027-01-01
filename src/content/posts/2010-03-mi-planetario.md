@@ -1,20 +1,11 @@
 ---
 title: Mi planetario
 slug: mi-planetario
-originalPath: /2010/03/mi-planetario.html
-year: 2010
-month: '03'
 date: '2010-03-12T23:26:00Z'
 updated: '2010-03-12T23:47:41.706Z'
 description: La Venus resplandeciente. Mintaka, Alnilam y Alnitak, que ciñen el cinturón de Orión. Aldebaran, Betelgeuse y Deneb. El destello luminoso de la ISS . Los…
 tags:
 - ideas
-tagSlugs:
-- ideas
-wordCount: 59
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2010/03/mi-planetario.html
 ---
 
 <ul>

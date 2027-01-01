@@ -1,22 +1,12 @@
 ---
 title: Opera Turbo
 slug: opera-turbo
-originalPath: /2009/09/opera-turbo.html
-year: 2009
-month: 09
 date: '2009-09-01T20:55:00.003Z'
 updated: '2011-01-10T15:42:46.056Z'
 description: Comprimir webs solicitadas por el navegador mediante servidores dedicados. Reducir el tráfico HTTP a niveles perceptibles (hasta un 80%). Ejecutar todo el…
 tags:
 - ciberespacio
 - ideas
-tagSlugs:
-- ciberespacio
-- ideas
-wordCount: 52
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/09/opera-turbo.html
 ---
 
 <ul>

@@ -1,9 +1,6 @@
 ---
 title: Lágrimas en la lluvia
 slug: lagrimas-en-la-lluvia
-originalPath: /2011/01/lagrimas-en-la-lluvia.html
-year: 2011
-month: '01'
 date: '2011-01-06T16:28:00.002Z'
 updated: '2011-01-06T17:37:27.713Z'
 description: (...) nada es determinante en un crítico como el proceso de pensamiento , ese templo sumergido que argumenta el criterio. La valoración final nunca resulta…
@@ -11,14 +8,6 @@ tags:
 - películas
 - frases y citas
 - literatura
-tagSlugs:
-- peliculas
-- frases-y-citas
-- literatura
-wordCount: 60
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2011/01/lagrimas-en-la-lluvia.html
 ---
 
 <blockquote>

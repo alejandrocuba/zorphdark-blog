@@ -1,9 +1,6 @@
 ---
 title: ¡Bienvenido, 0x7D9!
 slug: bienvenido-0x7d9
-originalPath: /2009/01/bienvenido-0x7d9.html
-year: 2009
-month: '01'
 date: '2009-01-02T22:31:00.001Z'
 updated: '2012-01-02T05:24:53.532Z'
 description: Este título me es cómodo, y hasta cierto punto hilarante. De otro modo no sé como hubiese podido escribir sobre lo que todo el mundo comenta. Husmeando el…
@@ -17,20 +14,6 @@ tags:
 - obama
 - fechas
 - ideas
-tagSlugs:
-- frases-y-citas
-- ciencia
-- ubuntu
-- musica
-- futuro
-- peliculas
-- obama
-- fechas
-- ideas
-wordCount: 369
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/01/bienvenido-0x7d9.html
 ---
 
 <p>Este título me es cómodo, y hasta cierto punto hilarante. De otro modo no sé como hubiese podido escribir sobre lo que <em>todo el mundo</em> comenta.</p>

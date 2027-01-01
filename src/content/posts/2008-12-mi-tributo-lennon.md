@@ -1,9 +1,6 @@
 ---
 title: Mi tributo a Lennon
 slug: mi-tributo-lennon
-originalPath: /2008/12/mi-tributo-lennon.html
-year: 2008
-month: '12'
 date: '2008-12-08T19:07:00.002Z'
 updated: '2008-12-08T19:10:29.483Z'
 description: El impacto de cuatro balas disparadas por MDC , el innombrable, derribaron hace 28 años a John Lennon . El impacto de esos proyectiles en su espalda…
@@ -11,14 +8,6 @@ tags:
 - música
 - historia
 - ideas
-tagSlugs:
-- musica
-- historia
-- ideas
-wordCount: 128
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/12/mi-tributo-lennon.html
 ---
 
 <p>El impacto de cuatro balas disparadas por <a href="https://es.wikipedia.org/wiki/Mark_David_Chapman">MDC</a>, el innombrable, derribaron hace 28 años a <a href="https://es.wikipedia.org/wiki/John_Lennon">John Lennon</a>.</p>

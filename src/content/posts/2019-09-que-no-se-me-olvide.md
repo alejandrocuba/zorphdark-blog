@@ -1,9 +1,6 @@
 ---
 title: Que no se me olvide
 slug: que-no-se-me-olvide
-originalPath: /2019/09/que-no-se-me-olvide.html
-year: 2019
-month: 09
 date: '2019-09-08T02:49:00.001Z'
 updated: '2025-03-31T00:08:33.186Z'
 description: Antes me detenía a escribir las notas. Pero mientras vas conduciendo también se te ocurren ideas . Especialmente en las autopistas , donde se supone que no…
@@ -12,15 +9,6 @@ tags:
 - autoestereoscópicas
 - blog
 - ciberespacio
-tagSlugs:
-- ideas
-- autoestereoscopicas
-- blog
-- ciberespacio
-wordCount: 118
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2019/09/que-no-se-me-olvide.html
 ---
 
 <p>Antes me detenía a escribir las notas.</p>

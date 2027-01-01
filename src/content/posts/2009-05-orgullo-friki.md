@@ -1,9 +1,6 @@
 ---
 title: Orgullo <em>friki</em>
 slug: orgullo-friki
-originalPath: /2009/05/orgullo-friki.html
-year: 2009
-month: '05'
 date: '2009-05-25T07:14:00.006Z'
 updated: '2022-08-12T14:15:00.567Z'
 description: La gente dice que yo debería aceptar al mundo. ¡Mierda...! Yo no acepto al mundo. - Richard Stallman En un norte lejano, 11688 días atrás, se estrenaba el IV…
@@ -14,17 +11,6 @@ tags:
 - libertad
 - ideas
 - autoestereoscópicas
-tagSlugs:
-- cuba
-- historia
-- frases-y-citas
-- libertad
-- ideas
-- autoestereoscopicas
-wordCount: 434
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/05/orgullo-friki.html
 ---
 
 <blockquote>La gente dice que yo debería aceptar al mundo. ¡Mierda...! Yo no acepto al mundo.</blockquote>

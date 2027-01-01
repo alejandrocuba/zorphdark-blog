@@ -1,22 +1,12 @@
 ---
 title: La vida después de <em>Lost</em>
 slug: la-vida-despues-de-lost
-originalPath: /2010/06/la-vida-despues-de-lost.html
-year: 2010
-month: '06'
 date: '2010-06-14T13:57:00.002Z'
 updated: '2020-06-18T16:18:45.433Z'
 description: No volverá a ser igual . Como cuando se lee un buen libro o se escucha un buen consejo. O cada escena cumbre arriba a su final. Tengo el placer de conocer a…
 tags:
 - películas
 - ideas
-tagSlugs:
-- peliculas
-- ideas
-wordCount: 312
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2010/06/la-vida-despues-de-lost.html
 ---
 
 <p><strong>No volverá a ser igual</strong>. Como cuando se lee un buen libro o se escucha un buen consejo. O cada <a href="https://lostpedia.wikia.com/wiki/The_End#Episode_connections">escena cumbre</a> arriba a su final.</p>

@@ -1,9 +1,6 @@
 ---
 title: Cápsula de tiempo
 slug: capsula-de-tiempo
-originalPath: /2009/09/capsula-de-tiempo.html
-year: 2009
-month: 09
 date: '2009-09-17T17:57:00.004Z'
 updated: '2019-08-31T01:57:56.052Z'
 description: Apenas quedaban cielos grises condensados de estática. A lo lejos, donde descansan los horizontes de entornos en alta definición. Desde el interior de una…
@@ -12,15 +9,6 @@ tags:
 - cuento
 - futuro
 - ideas
-tagSlugs:
-- ciencia-ficcion
-- cuento
-- futuro
-- ideas
-wordCount: 64
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/09/capsula-de-tiempo.html
 ---
 
 <p>Apenas quedaban cielos grises condensados de estática. A lo lejos, donde descansan los horizontes de entornos en alta definición.</p>

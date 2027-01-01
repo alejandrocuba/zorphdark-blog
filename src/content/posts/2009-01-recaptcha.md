@@ -1,9 +1,6 @@
 ---
 title: reCAPTCHA
 slug: recaptcha
-originalPath: /2009/01/recaptcha.html
-year: 2009
-month: '01'
 date: '2009-01-12T19:28:00.001Z'
 updated: '2011-01-10T15:42:46.083Z'
 description: Hace un par de meses, cuando escribía sobre captchas , no tenía ni idea acerca de este interesante proyecto desarrollado en la Universidad Carnegie Mellon. Se…
@@ -11,14 +8,6 @@ tags:
 - ideas
 - ciberespacio
 - literatura
-tagSlugs:
-- ideas
-- ciberespacio
-- literatura
-wordCount: 277
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/01/recaptcha.html
 ---
 
 <p>Hace un par de meses, cuando escribía sobre <a href="https://www.zorphdark.com/2008/11/captchas.html"><em>captchas</em></a>, no tenía ni idea acerca de este interesante proyecto desarrollado en la Universidad Carnegie Mellon.</p>

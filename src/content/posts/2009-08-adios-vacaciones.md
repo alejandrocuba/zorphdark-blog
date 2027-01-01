@@ -1,9 +1,6 @@
 ---
 title: Adiós vacaciones
 slug: adios-vacaciones
-originalPath: /2009/08/adios-vacaciones.html
-year: 2009
-month: 08
 date: '2009-08-24T22:05:00.001Z'
 updated: '2009-08-25T03:18:34.056Z'
 description: Dentro de poco -cuando culmine alguna que otra fase REM - será hora de regresar al trabajo . Unos hacen que no valga la pena , otros habitan entornos de…
@@ -11,14 +8,6 @@ tags:
 - libertad
 - Cuba
 - ideas
-tagSlugs:
-- libertad
-- cuba
-- ideas
-wordCount: 70
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/08/adios-vacaciones.html
 ---
 
 <p>Dentro de poco -cuando culmine alguna que otra fase <a href="https://es.wikipedia.org/wiki/Movimiento_ocular_rápido">REM</a>- será <strong>hora de regresar al trabajo</strong>.</p>

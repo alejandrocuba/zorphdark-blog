@@ -1,9 +1,6 @@
 ---
 title: Cómo hacer el amor
 slug: como-hacer-el-amor
-originalPath: /2010/04/como-hacer-el-amor.html
-year: 2010
-month: '04'
 date: '2010-04-13T14:55:00.004Z'
 updated: '2011-01-24T21:36:45.545Z'
 description: 'Acaricie las zonas sensibles para iniciar el proceso. Trate al modelo de forma natural . Precauciones: Lubrique el área genital antes de usar. Asegúrese de…'
@@ -12,15 +9,6 @@ tags:
 - ideas
 - pasatiempos
 - ciencia-ficción
-tagSlugs:
-- futuro
-- ideas
-- pasatiempos
-- ciencia-ficcion
-wordCount: 168
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2010/04/como-hacer-el-amor.html
 ---
 
 <p>Acaricie las <a href="https://www.zorphdark.com/2009/06/transferencia.html">zonas sensibles</a> para iniciar el proceso. <strong>Trate al modelo de forma natural</strong>.</p>

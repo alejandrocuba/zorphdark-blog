@@ -1,9 +1,6 @@
 ---
 title: Contraste de experiencias
 slug: contraste-de-experiencias
-originalPath: /2009/12/contraste-de-experiencias.html
-year: 2009
-month: '12'
 date: '2009-12-11T20:18:00.004Z'
 updated: '2022-08-12T14:18:45.162Z'
 description: Tanto ajustar conductas inherentes al MundoReal™, para redescubrir que el término geek carece de traducción y significado. Pero a modo de intento, adapto…
@@ -12,15 +9,6 @@ tags:
 - ideas
 - autoestereoscópicas
 - pasatiempos
-tagSlugs:
-- geek
-- ideas
-- autoestereoscopicas
-- pasatiempos
-wordCount: 229
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/12/contraste-de-experiencias.html
 ---
 
 <p>Tanto ajustar <a href="https://www.zorphdark.com/2009/07/sintomas-20.html">conductas</a> inherentes al MundoReal™, para redescubrir que el término <strong><em>geek</em></strong> carece de traducción y significado.</p>

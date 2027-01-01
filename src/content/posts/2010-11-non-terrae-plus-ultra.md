@@ -1,9 +1,6 @@
 ---
 title: <em>Non terrae plus ultra</em>
 slug: non-terrae-plus-ultra
-originalPath: /2010/11/non-terrae-plus-ultra.html
-year: 2010
-month: '11'
 date: '2010-11-02T14:50:00.003Z'
 updated: '2011-03-10T07:24:07.463Z'
 description: 'No existe tierra más allá de la que no desees explorar: Si tus ideas están delimitadas por lo que propone el Modelo Estándar , quedarás atrapado en los…'
@@ -14,17 +11,6 @@ tags:
 - ciberespacio
 - literatura
 - universo
-tagSlugs:
-- ciencia-ficcion
-- libertad
-- ideas
-- ciberespacio
-- literatura
-- universo
-wordCount: 98
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2010/11/non-terrae-plus-ultra.html
 ---
 
 <p><strong>No existe tierra más allá</strong> de la que no desees explorar:</p>

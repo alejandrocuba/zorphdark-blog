@@ -1,9 +1,6 @@
 ---
 title: ¡Bienvenido, 0x7DB!
 slug: bienvenido-0x7db
-originalPath: /2011/01/bienvenido-0x7db.html
-year: 2011
-month: '01'
 date: '2011-01-01T05:00:00.001Z'
 updated: '2011-01-04T05:44:33.212Z'
 description: El primer año de la segunda década del vigésimoprimer siglo del Anno Domini de nuestro calendario promete . Tanto como cada una de las premoniciones y…
@@ -11,14 +8,6 @@ tags:
 - historia
 - fechas
 - ideas
-tagSlugs:
-- historia
-- fechas
-- ideas
-wordCount: 90
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2011/01/bienvenido-0x7db.html
 ---
 
 <p>El primer año de la segunda década del vigésimoprimer siglo del <em>Anno Domini</em> de nuestro calendario <strong>promete</strong>.</p>

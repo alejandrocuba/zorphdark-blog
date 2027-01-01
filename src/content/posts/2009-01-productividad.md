@@ -1,9 +1,6 @@
 ---
 title: Productividad [2]
 slug: productividad
-originalPath: /2009/01/productividad.html
-year: 2009
-month: '01'
 date: '2009-01-28T21:32:00.008Z'
 updated: '2011-01-26T19:00:17.863Z'
 description: En el mundo de la alta tecnología, el ejemplo clásico de colaboración es Linux , el sistema operativo open-source. Ha revolucionado la forma en la que el…
@@ -11,14 +8,6 @@ tags:
 - software libre
 - frases y citas
 - ciberespacio
-tagSlugs:
-- software-libre
-- frases-y-citas
-- ciberespacio
-wordCount: 81
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/01/productividad.html
 ---
 
 <blockquote><p>En el mundo de la alta tecnología, el ejemplo clásico de colaboración es <a href="https://es.wikipedia.org/wiki/GNU/Linux">Linux</a>, el sistema operativo open-source. Ha revolucionado la forma en la que el software se hace, y emergido como un modelo exitoso de colaboración distribuida.</p>

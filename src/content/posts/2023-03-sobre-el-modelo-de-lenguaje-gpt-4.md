@@ -1,18 +1,10 @@
 ---
 title: Sobre el modelo de lenguaje GPT-4
 slug: sobre-el-modelo-de-lenguaje-gpt-4
-originalPath: /2023/03/sobre-el-modelo-de-lenguaje-gpt-4.html
-year: 2023
-month: '03'
 date: '2023-03-24T17:00:00.003Z'
 updated: '2023-03-24T17:00:56.591Z'
 description: Supe que acababa de presenciar el avance más importante en tecnología desde la interfaz gráfica de usuario. (...) Debemos tener en cuenta que solo estamos en…
 tags: []
-tagSlugs: []
-wordCount: 64
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2023/03/sobre-el-modelo-de-lenguaje-gpt-4.html
 ---
 
 <blockquote>

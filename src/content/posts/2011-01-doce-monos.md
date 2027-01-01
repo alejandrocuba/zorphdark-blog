@@ -1,9 +1,6 @@
 ---
 title: Doce monos
 slug: doce-monos
-originalPath: /2011/01/doce-monos.html
-year: 2011
-month: '01'
 date: '2011-01-31T17:22:00.005Z'
 updated: '2022-08-12T14:09:20.993Z'
 description: Si llego a encontrarme conmigo de pequeño , me contaré que puedo hallar respuestas a casi todas las preguntas. Que las matemáticas no son tan difíciles; el…
@@ -13,16 +10,6 @@ tags:
 - películas
 - ideas
 - autoestereoscópicas
-tagSlugs:
-- ciencia-ficcion
-- futuro
-- peliculas
-- ideas
-- autoestereoscopicas
-wordCount: 149
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2011/01/doce-monos.html
 ---
 
 <p>Si llego a <strong>encontrarme conmigo de pequeño</strong>, me contaré que puedo hallar respuestas a casi todas las preguntas. Que las matemáticas no son tan difíciles; el sexo tampoco. Que <a href="https://www.zorphdark.com/2010/01/simios-tipograficos_11.html">una infinitud de monos</a> puede tipografear cualquier <em>best-seller</em>. Que "asere" no es un conjunto de monos. Que <a href="https://www.zorphdark.com/2010/03/tata.html">Tatá</a> no es para siempre. Y que hay <a href="https://www.zorphdark.com/2010/12/desde-cero.html">tantos oportunistas</a> como personas dispuestas a callar rechinando la lengua contra los dientes.</p>

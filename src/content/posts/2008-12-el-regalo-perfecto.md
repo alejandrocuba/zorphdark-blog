@@ -1,9 +1,6 @@
 ---
 title: El regalo perfecto
 slug: el-regalo-perfecto
-originalPath: /2008/12/el-regalo-perfecto.html
-year: 2008
-month: '12'
 date: '2008-12-01T18:26:00.003Z'
 updated: '2022-08-12T13:42:57.812Z'
 description: Ayer recibí con agrado un libro que me dedicó PeP , pues bajo el título Alice's Adventures in Wonderland and Through the Looking-Glass se esconde una…
@@ -13,16 +10,6 @@ tags:
 - ciberespacio
 - literatura
 - videojuegos
-tagSlugs:
-- ideas
-- autoestereoscopicas
-- ciberespacio
-- literatura
-- videojuegos
-wordCount: 316
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/12/el-regalo-perfecto.html
 ---
 
 <p>Ayer recibí con agrado un libro que me dedicó <abbr title="Un buen amigo español que ha llegado este fin de semana a Cuba.">PeP</abbr>, pues bajo el título <em>Alice's Adventures in Wonderland and Through the Looking-Glass</em> se esconde una verdadera joya de la literatura.</p>

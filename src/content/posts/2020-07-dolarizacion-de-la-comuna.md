@@ -1,9 +1,6 @@
 ---
 title: Dolarización de la comuna
 slug: dolarizacion-de-la-comuna
-originalPath: /2020/07/dolarizacion-de-la-comuna.html
-year: 2020
-month: '07'
 date: '2020-07-24T02:17:00.004Z'
 updated: '2025-03-31T00:04:42.964Z'
 description: Los billetes de dólar no tienen valor alguno , excepto en nuestra imaginación colectiva. - Yuval Noah Harari "Sólo se puede comerciar a través de la mediación…
@@ -13,16 +10,6 @@ tags:
 - frases y citas
 - libertad
 - ideas
-tagSlugs:
-- cuba
-- historia
-- frases-y-citas
-- libertad
-- ideas
-wordCount: 214
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2020/07/dolarizacion-de-la-comuna.html
 ---
 
 <blockquote>Los billetes de dólar <strong>no tienen valor alguno</strong>, excepto en nuestra imaginación colectiva.</blockquote>

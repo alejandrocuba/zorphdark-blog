@@ -1,9 +1,6 @@
 ---
 title: El futuro que nos prometieron
 slug: el-futuro-que-nos-prometieron
-originalPath: /2010/12/el-futuro-que-nos-prometieron.html
-year: 2010
-month: '12'
 date: '2010-12-03T14:41:00.004Z'
 updated: '2011-01-26T18:47:41.575Z'
 description: ¿Dónde está mi jodida mochila cohete ? ¿Dónde está mi coche volador ? (...) ¿Dónde están mis vacaciones en la Luna ? ¿Dónde está mi amante robot ? (...) Deja…
@@ -11,14 +8,6 @@ tags:
 - futuro
 - frases y citas
 - ciencia-ficción
-tagSlugs:
-- futuro
-- frases-y-citas
-- ciencia-ficcion
-wordCount: 110
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2010/12/el-futuro-que-nos-prometieron.html
 ---
 
 <blockquote>

@@ -1,22 +1,12 @@
 ---
 title: Centro Habana contra el mosquito
 slug: centro-habana-contra-el-mosquito
-originalPath: /2009/06/centro-habana-contra-el-mosquito.html
-year: 2009
-month: '06'
 date: '2009-06-16T00:36:00.001Z'
 updated: '2020-06-25T17:47:54.565Z'
 description: Obsesionados con los recipientes de agua, me visitan cada semana para contar los tanques del patio y volver a firmar mi copia del Modelo 91-09 del MINSAP …
 tags:
 - Cuba
 - ideas
-tagSlugs:
-- cuba
-- ideas
-wordCount: 106
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/06/centro-habana-contra-el-mosquito.html
 ---
 
 <p>Obsesionados con los recipientes de agua, me visitan cada semana para contar los tanques del patio y volver a firmar mi copia del Modelo 91-09 del <abbr title="Ministerio de Salud Pública">MINSAP</abbr>, dedicado a la lucha antivectorial.</p>

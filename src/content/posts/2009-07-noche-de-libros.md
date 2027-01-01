@@ -1,9 +1,6 @@
 ---
 title: Noche de libros
 slug: noche-de-libros
-originalPath: /2009/07/noche-de-libros.html
-year: 2009
-month: '07'
 date: '2009-07-06T19:13:00.002Z'
 updated: '2009-07-06T19:58:07.743Z'
 description: Y hoy regreso al viernes durante un par de horas para redactar la versión final del post escrito a cinco manos. Este fin de semana debía haberlo publicado…
@@ -11,14 +8,6 @@ tags:
 - Cuba
 - ideas
 - literatura
-tagSlugs:
-- cuba
-- ideas
-- literatura
-wordCount: 60
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/07/noche-de-libros.html
 ---
 
 <p>Y hoy regreso al viernes durante un par de horas para redactar la <a href="https://www.bloggerscuba.com/post/friday-book-night-fever/">versión final</a> del <em>post</em> escrito a cinco manos.

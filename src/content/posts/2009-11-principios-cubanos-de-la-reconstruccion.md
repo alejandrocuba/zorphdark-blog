@@ -1,9 +1,6 @@
 ---
 title: Principios cubanos de la reconstrucción
 slug: principios-cubanos-de-la-reconstruccion
-originalPath: /2009/11/principios-cubanos-de-la-reconstruccion.html
-year: 2009
-month: '11'
 date: '2009-11-19T18:39:00.002Z'
 updated: '2019-11-16T16:10:04.617Z'
 description: Dame un terreno baldío y construiré un complejo de TRD . Si hay peligro de derrumbe , desaloja el inmueble para que se incorporen los que puedan adquirir…
@@ -11,14 +8,6 @@ tags:
 - Cuba
 - ideas
 - pasatiempos
-tagSlugs:
-- cuba
-- ideas
-- pasatiempos
-wordCount: 115
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/11/principios-cubanos-de-la-reconstruccion.html
 ---
 
 <ul>

@@ -1,9 +1,6 @@
 ---
 title: Los hilvanes de la Web
 slug: los-hilvanes-de-la-web
-originalPath: /2009/01/los-hilvanes-de-la-web.html
-year: 2009
-month: '01'
 date: '2009-01-26T16:28:00.008Z'
 updated: '2011-01-10T15:42:46.082Z'
 description: 'El trabajo del inglés Timothy Berners-Lee : "El manejo de la información: una propuesta" , concluido en 1989, marcó una pauta revolucionaria en el mundo de…'
@@ -11,14 +8,6 @@ tags:
 - historia
 - ideas
 - ciberespacio
-tagSlugs:
-- historia
-- ideas
-- ciberespacio
-wordCount: 328
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/01/los-hilvanes-de-la-web.html
 ---
 
 <p>El trabajo del inglés <a href="https://es.wikipedia.org/wiki/Tim_Berners-Lee">Timothy Berners-Lee</a>: <em>"El manejo de la información: una propuesta"</em>, concluido en 1989, marcó una pauta revolucionaria en el mundo de las redes y telecomunicaciones.</p>

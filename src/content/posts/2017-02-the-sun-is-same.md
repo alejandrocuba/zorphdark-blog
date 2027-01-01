@@ -1,9 +1,6 @@
 ---
 title: <em>The Sun is the same</em>
 slug: the-sun-is-same
-originalPath: /2017/02/the-sun-is-same.html
-year: 2017
-month: '02'
 date: '2017-02-02T22:32:00.002Z'
 updated: '2025-03-31T00:38:00.475Z'
 description: El tiempo transcurrió sin que fueses capaz de apreciar del todo el esplendor de los sucesos. Eres lo que recuerdas . Lo que haces. Lo que necesitas que vuelva…
@@ -12,15 +9,6 @@ tags:
 - futuro
 - ideas
 - autoestereoscópicas
-tagSlugs:
-- historia
-- futuro
-- ideas
-- autoestereoscopicas
-wordCount: 49
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2017/02/the-sun-is-same.html
 ---
 
 <p>El tiempo transcurrió sin que fueses capaz de apreciar del todo el esplendor de los sucesos.</p>

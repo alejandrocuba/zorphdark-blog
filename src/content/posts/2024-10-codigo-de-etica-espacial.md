@@ -1,9 +1,6 @@
 ---
 title: Código de ética espacial
 slug: codigo-de-etica-espacial
-originalPath: /2024/10/codigo-de-etica-espacial.html
-year: 2024
-month: '10'
 date: '2024-10-12T18:53:00.004Z'
 updated: '2024-10-12T18:56:35.529Z'
 description: De la misma forma que los humanos enviamos entidades no biológicas hacia los confines de nuestra galaxia, otros seres podrían estar haciendo lo mismo con…
@@ -12,15 +9,6 @@ tags:
 - libertad
 - ideas
 - universo
-tagSlugs:
-- ciencia-ficcion
-- libertad
-- ideas
-- universo
-wordCount: 161
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2024/10/codigo-de-etica-espacial.html
 ---
 
 <p>De la misma forma que los humanos enviamos entidades no biológicas hacia los confines de nuestra galaxia, otros seres podrían estar haciendo lo mismo con nosotros.</p>

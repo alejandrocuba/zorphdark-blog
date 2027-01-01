@@ -1,9 +1,6 @@
 ---
 title: <em>Biohackers</em>
 slug: biohackers
-originalPath: /2010/10/biohackers.html
-year: 2010
-month: '10'
 date: '2010-10-27T13:47:00.006Z'
 updated: '2011-01-24T21:35:23.905Z'
 description: La Apple de los organismos genéticamente modificados debe estar gestándose en uno de esos garages convertidos en laboratorios, no lejos del Biogenica Valley…
@@ -12,15 +9,6 @@ tags:
 - postapocalipsis
 - ideas
 - ciencia-ficción
-tagSlugs:
-- futuro
-- postapocalipsis
-- ideas
-- ciencia-ficcion
-wordCount: 128
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2010/10/biohackers.html
 ---
 
 <p>La <a href="https://francisthemulenews.wordpress.com/2010/10/06/biohackers-los-nuevos-steve-jobs-de-la-biologia-molecular/">Apple de los organismos genéticamente modificados</a> debe estar gestándose en uno de esos garages convertidos en laboratorios, no lejos del <em>Biogenica Valley</em> del futuro.</p>

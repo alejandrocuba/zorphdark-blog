@@ -1,9 +1,6 @@
 ---
 title: Depresión técnica
 slug: depresion-tecnica
-originalPath: /2009/08/depresion-tecnica.html
-year: 2009
-month: 08
 date: '2009-08-08T01:52:00.007Z'
 updated: '2011-01-10T15:42:46.061Z'
 description: 'Desde Twitter y Facebook , la duda "¿qué hará un emo cuando la conexión a Internet está malísima?" se torna en un humor muy negro: @arielisaac : [ahorcarse]…'
@@ -12,15 +9,6 @@ tags:
 - frases y citas
 - ciberespacio
 - pasatiempos
-tagSlugs:
-- ideas
-- frases-y-citas
-- ciberespacio
-- pasatiempos
-wordCount: 269
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/08/depresion-tecnica.html
 ---
 
 Desde <a href="https://twitter.com/elainediaz2003/status/3135446661">Twitter</a> y <a href="https://www.facebook.com/note.php?note_id=110226929859&amp;ref=mf">Facebook</a>, la duda <strong><em>"¿qué hará un <a href="https://www.zorphdark.com/2009/08/entre-emos-de-verdad.html">emo</a> cuando la conexión a Internet está malísima?"</em></strong> se torna en un humor muy negro:

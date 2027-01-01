@@ -1,22 +1,12 @@
 ---
 title: Cómo titular un <em>post</em>
 slug: como-titular-un-post
-originalPath: /2010/04/como-titular-un-post.html
-year: 2010
-month: '04'
 date: '2010-04-27T17:28:00.001Z'
 updated: '2010-05-02T17:37:26.447Z'
 description: 'Ni la menor idea . Pero ya se nos ocurrirá algo si: Hojeamos el diccionario en busca de algún concepto, para luego desarrollar su significado. Al revisar los…'
 tags:
 - blog
 - ideas
-tagSlugs:
-- blog
-- ideas
-wordCount: 123
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2010/04/como-titular-un-post.html
 ---
 
 <p><strong>Ni la menor idea</strong>. Pero ya se nos ocurrirá <a href="https://www.zorphdark.com/2009/06/0x0000.html">algo</a> si:</p>

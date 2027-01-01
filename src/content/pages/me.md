@@ -10,8 +10,6 @@ description: Si la entropía de la información asociada a estos enlaces excede 
 tags: []
 tagSlugs: []
 wordCount: 38
-draft: false
-noindex: false
 canonicalUrl: https://www.zorphdark.com/p/me.html
 ---
 

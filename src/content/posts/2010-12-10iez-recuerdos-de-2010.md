@@ -1,9 +1,6 @@
 ---
 title: 10iez recuerdos de 2010
 slug: 10iez-recuerdos-de-2010
-originalPath: /2010/12/10iez-recuerdos-de-2010.html
-year: 2010
-month: '12'
 date: '2010-12-31T15:10:00.004Z'
 updated: '2011-06-20T03:47:42.562Z'
 description: 'Crípticamente estresado con los exámenes del último semestre, simplifico el año final de esta década en mi listado cronológico 1010 : enero: offline febrero…'
@@ -11,14 +8,6 @@ tags:
 - historia
 - fechas
 - ideas
-tagSlugs:
-- historia
-- fechas
-- ideas
-wordCount: 52
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2010/12/10iez-recuerdos-de-2010.html
 ---
 
 <p>Crípticamente estresado con los exámenes del último semestre, simplifico el año final de esta década en mi listado cronológico <a href="https://calc.50x.eu/">1010</a>:</p>

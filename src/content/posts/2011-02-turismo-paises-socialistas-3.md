@@ -1,9 +1,6 @@
 ---
 title: Turismo a países socialistas [3]
 slug: turismo-paises-socialistas-3
-originalPath: /2011/02/turismo-paises-socialistas-3.html
-year: 2011
-month: '02'
 date: '2011-02-25T14:15:00.001Z'
 updated: '2026-12-26T20:19:17.272Z'
 description: Los artículos de uso personal introducidos en la URSS no pueden ser regalados, intercambiados ni vendidos en territorios socialistas. La renovada agencia…
@@ -12,15 +9,6 @@ tags:
 - Cuba
 - historia
 - ciencia-ficción
-tagSlugs:
-- futuro
-- cuba
-- historia
-- ciencia-ficcion
-wordCount: 987
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2011/02/turismo-paises-socialistas-3.html
 ---
 
 <p>Los artículos de uso personal introducidos en la <a href="https://www.zorphdark.com/2011/02/turismo-paises-socialistas-2.html#urss">URSS</a> <strong>no pueden ser regalados, intercambiados ni vendidos</strong> en territorios socialistas.</p>

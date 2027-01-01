@@ -1,9 +1,6 @@
 ---
 title: Estrategia del quinqué
 slug: estrategia-del-quinque
-originalPath: /2011/03/estrategia-del-quinque.html
-year: 2011
-month: '03'
 date: '2011-03-26T19:17:00.001Z'
 updated: '2011-03-29T19:43:03.064Z'
 description: Donde los cortes de luz son frecuentes , la energía eléctrica se convierte en una ventaja competitiva . Los vendedores de pizza de nylon y "especial" de pan…
@@ -11,14 +8,6 @@ tags:
 - Cuba
 - ideas
 - pasatiempos
-tagSlugs:
-- cuba
-- ideas
-- pasatiempos
-wordCount: 107
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2011/03/estrategia-del-quinque.html
 ---
 
 <p>Donde los cortes de luz <a href="https://www.zorphdark.com/2009/06/seis-cortes-mas.html">son frecuentes</a>, la energía eléctrica se convierte en <strong>una ventaja competitiva</strong>.</p>

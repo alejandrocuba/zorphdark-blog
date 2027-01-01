@@ -1,9 +1,6 @@
 ---
 title: 9eve recuerdos del 2009
 slug: 9eve-recuerdos-del-2009
-originalPath: /2009/12/9eve-recuerdos-del-2009.html
-year: 2009
-month: '12'
 date: '2009-12-31T14:09:00.002Z'
 updated: '2012-01-02T05:25:37.395Z'
 description: Cuando unas espectativas se atascan, por ahí surgen otras que le dan sentido al tiempo y dimensión a nuestro propio espacio. Mientras escribía el post de…
@@ -18,21 +15,6 @@ tags:
 - pasatiempos
 - blog
 - videojuegos
-tagSlugs:
-- cuba
-- historia
-- ubuntu
-- peliculas
-- fechas
-- ideas
-- ciberespacio
-- pasatiempos
-- blog
-- videojuegos
-wordCount: 201
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/12/9eve-recuerdos-del-2009.html
 ---
 
 <p>Cuando unas espectativas se atascan, por ahí surgen otras que le dan <em>sentido</em> al tiempo y <em>dimensión</em> a nuestro propio espacio.</p>

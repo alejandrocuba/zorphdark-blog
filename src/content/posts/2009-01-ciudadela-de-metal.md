@@ -1,9 +1,6 @@
 ---
 title: Ciudadela de metal
 slug: ciudadela-de-metal
-originalPath: /2009/01/ciudadela-de-metal.html
-year: 2009
-month: '01'
 date: '2009-01-09T12:11:00.002Z'
 updated: '2009-10-07T18:46:35.159Z'
 description: Las señalizaciones en la pequeña ciudad se encuentran muy bien ubicadas. Quizás sea para evitar accidentes o impedir el desvío de atención de quienes se…
@@ -11,14 +8,6 @@ tags:
 - libertad
 - ideas
 - cuento
-tagSlugs:
-- libertad
-- ideas
-- cuento
-wordCount: 264
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/01/ciudadela-de-metal.html
 ---
 
 <p>Las señalizaciones en la pequeña ciudad se encuentran muy bien ubicadas. Quizás sea para evitar accidentes o impedir el desvío de atención de quienes se abruman por el derroche de detalles.</p>

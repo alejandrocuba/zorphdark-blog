@@ -1,22 +1,12 @@
 ---
 title: Enjabonando a la muerte
 slug: enjabonando-la-muerte
-originalPath: /2012/03/enjabonando-la-muerte.html
-year: 2012
-month: '03'
 date: '2012-03-19T20:38:00.003Z'
 updated: '2025-04-13T23:40:11.614Z'
 description: (...) Pero esos que dicen por ahí que no le tienen miedo, le tienen pánico (...) Eso es lo que le tienen a la muerte, pánico . Y esos que no parecen tenerle…
 tags:
 - frases y citas
 - zombies
-tagSlugs:
-- frases-y-citas
-- zombies
-wordCount: 149
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2012/03/enjabonando-la-muerte.html
 ---
 
 <blockquote>

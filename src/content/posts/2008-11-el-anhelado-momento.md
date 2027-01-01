@@ -1,9 +1,6 @@
 ---
 title: El anhelado momento
 slug: el-anhelado-momento
-originalPath: /2008/11/el-anhelado-momento.html
-year: 2008
-month: '11'
 date: '2008-11-20T21:15:00.002Z'
 updated: '2008-11-26T16:38:21.300Z'
 description: Aceras desbordadas de personas llenaban de vida un perturbado ambiente. Los basureros de cada esquina hacían contraste con la ilusión prometedora de…
@@ -11,14 +8,6 @@ tags:
 - ideas
 - ciencia-ficción
 - cuento
-tagSlugs:
-- ideas
-- ciencia-ficcion
-- cuento
-wordCount: 344
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/11/el-anhelado-momento.html
 ---
 
 <p>Aceras desbordadas de personas llenaban de vida un perturbado ambiente. Los basureros de cada esquina hacían contraste con la ilusión prometedora de audiovisuales que maniobraban desde lo más alto de las edificaciones. Desespero, consumismo y vicios irrefrenables transgredían aún más la armonía en decadencia de las multitudes.</p>

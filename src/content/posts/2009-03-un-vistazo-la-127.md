@@ -1,9 +1,6 @@
 ---
 title: Un vistazo a la 127
 slug: un-vistazo-la-127
-originalPath: /2009/03/un-vistazo-la-127.html
-year: 2009
-month: '03'
 date: '2009-03-06T17:46:00.002Z'
 updated: '2011-01-10T15:42:46.079Z'
 description: Las culturas perderán terreno si no conquistan Internet. Hay que favorecer el acceso a la libre información. - Hervé Fischer En los últimos días de julio de…
@@ -14,17 +11,6 @@ tags:
 - ideas
 - ciberespacio
 - blog
-tagSlugs:
-- cuba
-- frases-y-citas
-- libertad
-- ideas
-- ciberespacio
-- blog
-wordCount: 895
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/03/un-vistazo-la-127.html
 ---
 
 <div>

@@ -1,9 +1,6 @@
 ---
 title: Bloqueo de Google a Cuba
 slug: bloqueo-de-google-cuba
-originalPath: /2008/12/bloqueo-de-google-cuba.html
-year: 2008
-month: '12'
 date: '2008-12-14T20:02:00.008Z'
 updated: '2011-01-10T15:42:46.085Z'
 description: 'El primer día que Google lanzó la beta de su navegador Chrome , me llevé una sorpresa... pero de esas que son indeseables: Gracias por su interés, pero el…'
@@ -13,16 +10,6 @@ tags:
 - ideas
 - ciberespacio
 - blog
-tagSlugs:
-- libertad
-- cuba
-- ideas
-- ciberespacio
-- blog
-wordCount: 215
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/12/bloqueo-de-google-cuba.html
 ---
 
 <p>El primer día que Google lanzó la beta de su navegador <a href="https://es.wikipedia.org/wiki/Google_Chrome">Chrome</a>, me llevé una sorpresa... pero de esas que son indeseables:</p>

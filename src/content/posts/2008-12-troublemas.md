@@ -1,9 +1,6 @@
 ---
 title: <em>Troublemas</em>
 slug: troublemas
-originalPath: /2008/12/troublemas.html
-year: 2008
-month: '12'
 date: '2008-12-22T18:04:00.001Z'
 updated: '2011-01-10T15:42:46.084Z'
 description: Luego de un fin de semana intenso, descubro que los vínculos de casi todas las imágenes del blog estaban triturados. Sólo sobrevivieron aquellas que estaban…
@@ -12,15 +9,6 @@ tags:
 - ideas
 - ciberespacio
 - blog
-tagSlugs:
-- cuba
-- ideas
-- ciberespacio
-- blog
-wordCount: 243
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/12/troublemas.html
 ---
 
 <p>Luego de un fin de semana intenso, descubro que los vínculos de casi todas las imágenes del blog estaban triturados.</p>

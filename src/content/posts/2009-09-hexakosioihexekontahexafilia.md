@@ -1,9 +1,6 @@
 ---
 title: Hexakosioihexekontahexafilia
 slug: hexakosioihexekontahexafilia
-originalPath: /2009/09/hexakosioihexekontahexafilia.html
-year: 2009
-month: 09
 date: '2009-09-03T02:04:00.003Z'
 updated: '2009-11-14T20:07:54.693Z'
 description: Aquí se verá la sabiduría; el que entienda, calcule el número del monstruo, que es un número de hombre. Ese número es el seiscientos sesenta y seis. -…
@@ -12,15 +9,6 @@ tags:
 - filias
 - frases y citas
 - cuento
-tagSlugs:
-- ideas
-- filias
-- frases-y-citas
-- cuento
-wordCount: 63
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/09/hexakosioihexekontahexafilia.html
 ---
 
 <blockquote>Aquí se verá la sabiduría; el que entienda, calcule el número del monstruo, que es un número de hombre. Ese número es el seiscientos sesenta y seis.</blockquote>

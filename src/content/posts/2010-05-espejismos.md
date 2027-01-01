@@ -1,22 +1,12 @@
 ---
 title: Espejismos
 slug: espejismos
-originalPath: /2010/05/espejismos.html
-year: 2010
-month: '05'
 date: '2010-05-14T18:28:00.002Z'
 updated: '2010-05-14T18:48:46.207Z'
 description: Cuando tienes insomnio nunca estás realmente dormido. Y nunca estás realmente despierto. Cuando tienes insomnio, nada es real. Todo es una copia de una copia…
 tags:
 - frases y citas
 - películas
-tagSlugs:
-- frases-y-citas
-- peliculas
-wordCount: 32
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2010/05/espejismos.html
 ---
 
 <blockquote>

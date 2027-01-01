@@ -1,22 +1,12 @@
 ---
 title: Un pájaro de M tiros
 slug: un-pajaro-de-m-tiros
-originalPath: /2011/03/un-pajaro-de-m-tiros.html
-year: 2011
-month: '03'
 date: '2011-03-07T17:33:00Z'
 updated: '2011-03-07T17:33:23.788Z'
 description: A medida que el ave#1 se acerca, se computan predicciones basadas exclusivamente en la extrapolación del aleteo del ave#2 . La trayectoria de ambos pájaros es…
 tags:
 - pasatiempos
 - ideas
-tagSlugs:
-- pasatiempos
-- ideas
-wordCount: 111
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2011/03/un-pajaro-de-m-tiros.html
 ---
 
 <p>A medida que el <em>ave#1</em> se acerca, se computan predicciones basadas exclusivamente en la extrapolación del aleteo del <em>ave#2</em>.</p>

@@ -1,9 +1,6 @@
 ---
 title: 13<sup>er</sup> trabajo de Hércules
 slug: 13-ro-trabajo-de-hrcules
-originalPath: /2008/12/13-ro-trabajo-de-hrcules.html
-year: 2008
-month: '12'
 date: '2008-12-27T19:27:00.005Z'
 updated: '2008-12-28T07:48:53.528Z'
 description: Entre agitados pasos y un torrente de lluvia, el anciano se lanzaba a una carrera desenfrenada por las angostas calles de Tebas. Sus pasos se perdían en el…
@@ -11,14 +8,6 @@ tags:
 - historia
 - ideas
 - cuento
-tagSlugs:
-- historia
-- ideas
-- cuento
-wordCount: 377
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/12/13-ro-trabajo-de-hrcules.html
 ---
 
 <blockquote>Entre agitados pasos y un torrente de lluvia, el anciano se lanzaba a una carrera desenfrenada por las angostas calles de Tebas. Sus pasos se perdían en el lodo, evitando que la curiosidad descubriese el motivo de sus preocupaciones. Las miradas de la plebe reflejaban inquietud al chocar con la suya, exenta de siluetas y colores; más, para agravar sus pesares, condenada a la perenne veracidad.

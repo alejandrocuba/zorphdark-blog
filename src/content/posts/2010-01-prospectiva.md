@@ -1,9 +1,6 @@
 ---
 title: Prospectiva
 slug: prospectiva
-originalPath: /2010/01/prospectiva.html
-year: 2010
-month: '01'
 date: '2010-01-27T15:30:00.002Z'
 updated: '2010-01-27T15:30:56.542Z'
 description: 'from: zorphdark@deimos to: troods@sepphira.tralas.edu cntt-type: text language: old-es date: 3916213200 Estimaddo TroODs, cuesta tanto compremder el español…'
@@ -11,14 +8,6 @@ tags:
 - historia
 - ideas
 - ciencia-ficción
-tagSlugs:
-- historia
-- ideas
-- ciencia-ficcion
-wordCount: 92
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2010/01/prospectiva.html
 ---
 
 <p><small>

@@ -1,22 +1,12 @@
 ---
 title: alert('ahhh');
 slug: alertahhh
-originalPath: /2010/11/alertahhh.html
-year: 2010
-month: '11'
 date: '2010-11-10T13:15:00.003Z'
 updated: '2010-11-10T13:47:19.347Z'
 description: Si las cosas siguen así , al hombre se le atrofiarán todas sus extremidades excepto los dedos de pulsar los botones. - Frank Lloyd Wright Irritación ocular…
 tags:
 - frases y citas
 - ideas
-tagSlugs:
-- frases-y-citas
-- ideas
-wordCount: 55
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2010/11/alertahhh.html
 ---
 
 <blockquote>Si las cosas <a href="https://www.zorphdark.com/2010/10/necesitamos-mas-gadgets.html">siguen así</a>, al hombre <strong>se le atrofiarán todas sus extremidades</strong> excepto los dedos de pulsar los botones.</blockquote>

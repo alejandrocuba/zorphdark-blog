@@ -1,9 +1,6 @@
 ---
 title: <em>Vibrio cholerae</em>
 slug: vibrio-cholerae
-originalPath: /2013/01/vibrio-cholerae.html
-year: 2013
-month: '01'
 date: '2013-01-23T18:34:00.001Z'
 updated: '2025-04-13T23:34:50.153Z'
 description: '- ¿Ese ruido mata el cólera ? - No - Gracias, pero yo sólo fumigo contra las epidemias de turno. Todos hemos muerto de cólera . Grítame. Laringe oxidada, como…'
@@ -11,14 +8,6 @@ tags:
 - Cuba
 - postapocalipsis
 - ideas
-tagSlugs:
-- cuba
-- postapocalipsis
-- ideas
-wordCount: 58
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2013/01/vibrio-cholerae.html
 ---
 
 <blockquote>

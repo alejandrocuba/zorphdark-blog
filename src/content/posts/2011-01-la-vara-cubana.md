@@ -1,9 +1,6 @@
 ---
 title: La vara cubana
 slug: la-vara-cubana
-originalPath: /2011/01/la-vara-cubana.html
-year: 2011
-month: '01'
 date: '2011-01-08T19:47:00.001Z'
 updated: '2011-01-08T19:47:59.924Z'
 description: Se cuenta que en tiempos de la colonia un gobernador de Cuba mandó a pedir una vara a España para usarla como patrón de mediciones de longitud . (...) Hasta…
@@ -12,15 +9,6 @@ tags:
 - historia
 - frases y citas
 - ciencia
-tagSlugs:
-- cuba
-- historia
-- frases-y-citas
-- ciencia
-wordCount: 70
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2011/01/la-vara-cubana.html
 ---
 
 <blockquote>

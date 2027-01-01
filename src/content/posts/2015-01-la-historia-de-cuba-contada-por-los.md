@@ -1,9 +1,6 @@
 ---
 title: La historia de Cuba contada por los gatos
 slug: la-historia-de-cuba-contada-por-los
-originalPath: /2015/01/la-historia-de-cuba-contada-por-los.html
-year: 2015
-month: '01'
 date: '2015-01-21T19:26:00.003Z'
 updated: '2025-03-31T00:40:08.208Z'
 description: Cuando los gatos tengan memoria histórica -y se dignen a contarnos lo que piensan- podremos, al fin, descubrir el lugar que ocupamos en la historia. Ni el…
@@ -12,15 +9,6 @@ tags:
 - Cuba
 - ideas
 - gatos
-tagSlugs:
-- historia
-- cuba
-- ideas
-- gatos
-wordCount: 324
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2015/01/la-historia-de-cuba-contada-por-los.html
 ---
 
 <p>Cuando <a href="https://www.zorphdark.com/search/label/gatos">los gatos</a> tengan memoria histórica -y se dignen a contarnos lo que piensan- podremos, al fin, <strong>descubrir el lugar que ocupamos</strong> en la historia.</p>

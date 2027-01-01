@@ -1,9 +1,6 @@
 ---
 title: ¿A cambio de qué?
 slug: cambio-de-qu
-originalPath: /2008/12/cambio-de-qu.html
-year: 2008
-month: '12'
 date: '2008-12-06T04:45:00.002Z'
 updated: '2009-01-02T23:02:09.120Z'
 description: El imperio debe saber que nuestra Patria puede ser convertida en polvo, pero los derechos soberanos del pueblo cubano no son negociables. - Fidel Castro Las…
@@ -12,15 +9,6 @@ tags:
 - obama
 - Cuba
 - frases y citas
-tagSlugs:
-- libertad
-- obama
-- cuba
-- frases-y-citas
-wordCount: 250
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2008/12/cambio-de-qu.html
 ---
 
 <blockquote>El imperio debe saber que nuestra Patria puede ser convertida en polvo, pero los derechos soberanos del pueblo cubano no son negociables.</blockquote>

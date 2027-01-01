@@ -1,22 +1,12 @@
 ---
 title: Cómo molestar a las máquinas
 slug: como-molestar-las-maquinas
-originalPath: /2009/05/como-molestar-las-maquinas.html
-year: 2009
-month: '05'
 date: '2009-05-20T13:32:00Z'
 updated: '2011-01-10T15:48:03.477Z'
 description: Difícilmente, nuestros antepasados habrían aceptado que varios de sus hijos y nietos pasaran casi la mitad del tiempo frente a aparatos inmóviles que emiten…
 tags:
 - ciberespacio
 - ideas
-tagSlugs:
-- ciberespacio
-- ideas
-wordCount: 145
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/05/como-molestar-las-maquinas.html
 ---
 
 <p>Difícilmente, nuestros antepasados habrían aceptado que varios de sus hijos y nietos pasaran casi la mitad del tiempo frente a aparatos inmóviles que emiten luz, exponiéndose a problemas visuales y osteomusculares.</p>

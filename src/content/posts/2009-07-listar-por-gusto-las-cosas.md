@@ -1,9 +1,6 @@
 ---
 title: Listar por gusto las cosas
 slug: listar-por-gusto-las-cosas
-originalPath: /2009/07/listar-por-gusto-las-cosas.html
-year: 2009
-month: '07'
 date: '2009-07-10T21:10:00.003Z'
 updated: '2009-07-11T01:55:19.090Z'
 description: Me gusta la comida criolla. Microsoft Windows se está muriendo . Internet Explorer lo logró hace años. Los mosquitos son insoportables. Quiero salir del siglo…
@@ -11,14 +8,6 @@ tags:
 - libertad
 - ideas
 - pasatiempos
-tagSlugs:
-- libertad
-- ideas
-- pasatiempos
-wordCount: 50
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2009/07/listar-por-gusto-las-cosas.html
 ---
 
 <ul>

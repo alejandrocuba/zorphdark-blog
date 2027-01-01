@@ -10,8 +10,6 @@ description: El contenido de La isla del tiempo oscila entre la crónica, la nar
 tags: []
 tagSlugs: []
 wordCount: 76
-draft: false
-noindex: false
 canonicalUrl: https://www.zorphdark.com/p/publicaciones.html
 ---
 

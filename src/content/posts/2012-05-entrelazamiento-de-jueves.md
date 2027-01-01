@@ -1,9 +1,6 @@
 ---
 title: Entrelazamiento de jueves
 slug: entrelazamiento-de-jueves
-originalPath: /2012/05/entrelazamiento-de-jueves.html
-year: 2012
-month: '05'
 date: '2012-05-31T17:51:00.002Z'
 updated: '2022-08-12T13:37:05.323Z'
 description: 'Hay que vivir el momento feliz . Entre dos instantes. Sin tener en cuenta el tiempo intermedio. Porque podemos estar a ambos lados: pagando la entrada y…'
@@ -13,16 +10,6 @@ tags:
 - música
 - ideas
 - autoestereoscópicas
-tagSlugs:
-- cuba
-- ciencia-ficcion
-- musica
-- ideas
-- autoestereoscopicas
-wordCount: 80
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2012/05/entrelazamiento-de-jueves.html
 ---
 
 <p><strong>Hay que vivir el momento feliz</strong>. Entre dos instantes. Sin tener en cuenta el tiempo intermedio.</p>

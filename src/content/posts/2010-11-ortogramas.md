@@ -1,9 +1,6 @@
 ---
 title: Ortogramas
 slug: ortogramas
-originalPath: /2010/11/ortogramas.html
-year: 2010
-month: '11'
 date: '2010-11-16T14:18:00.001Z'
 updated: '2010-11-16T14:49:36.291Z'
 description: 'Las reglas ortográficas de nueva generación permitirán el uso de pseudocódigos para definir patrones que viabilicen el proceso de redacción: si ?q es un país…'
@@ -11,14 +8,6 @@ tags:
 - ideas
 - pasatiempos
 - literatura
-tagSlugs:
-- ideas
-- pasatiempos
-- literatura
-wordCount: 135
-draft: false
-noindex: false
-canonicalUrl: https://www.zorphdark.com/2010/11/ortogramas.html
 ---
 
 <p>Las <strong>reglas ortográficas de nueva generación</strong> permitirán el uso de <a href="https://www.zorphdark.com/2009/09/lingua-franca.html">pseudocódigos</a> para definir patrones que viabilicen el proceso de redacción:</p>
