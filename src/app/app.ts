@@ -12,7 +12,7 @@ import { SiteFooter } from './layout/footer';
     <a href="#main-content" class="zd-skip-link">Saltar al contenido</a>
     <div class="flex min-h-screen flex-col bg-[var(--zd-bg-canvas)] text-[var(--zd-text-primary)]">
       <zd-header />
-      <main id="main-content" class="flex-1" data-pagefind-body>
+      <main id="main-content" class="flex-1 pb-12" data-pagefind-body>
         <router-outlet />
       </main>
       <zd-footer />

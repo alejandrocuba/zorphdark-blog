@@ -101,4 +101,20 @@ test.describe('ZorphDark user journeys & technical SEO', () => {
     await expect(page.locator('dialog ul li a').first()).toBeVisible({ timeout: 10000 });
     expect(cspErrors).toEqual([]);
   });
+
+  test('hero chevron scrolls to recent posts and reveals the single-line CC footer', async ({ page }) => {
+    await page.goto('/');
+    const footer = page.locator('footer');
+    await expect(footer).toHaveAttribute('inert', '');
+
+    await page.getByRole('link', { name: 'Desplazarse a más entradas' }).click();
+    await expect.poll(async () => page.evaluate(() => window.scrollY)).toBeGreaterThan(100);
+    await expect(footer).not.toHaveAttribute('inert', '');
+    await expect(footer.getByRole('link', { name: /Creative Commons/i })).toHaveAttribute(
+      'href',
+      '/2008/12/aqu-usted-es-libre-de.html',
+    );
+    await expect(footer.getByRole('link', { name: 'Código fuente' })).toBeVisible();
+    await expect(footer.getByRole('link', { name: 'RSS' })).toBeVisible();
+  });
 });
