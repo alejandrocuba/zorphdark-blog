@@ -21,10 +21,10 @@
   - Real physical `404.html` at the root of `dist/analog/public/`.
   - GA4 ID: `G-327630778` only. Zero `UA-6630811-1`, zero jQuery.
 
+- **Dependency Versioning Policy**: Never hardcode framework or tooling versions from memory. Always query the live npm registry (`pnpm view <pkg> version peerDependencies`) or scaffold with `pnpm create analog@latest` before writing `package.json`.
+
 ### Key Commands
 - `pnpm build` — Build AnalogJS SSG, flatten `.html` routes, emit `404.html`, generate `sitemap.xml` / `rss.xml` / `llms.txt`, and run Pagefind.
 - `pnpm test` — Run Vitest unit tests.
 - `pnpm run budget` — Enforce JS/CSS/image bundle budgets.
 - `pnpm exec playwright test` — Run E2E + `@axe-core/playwright` checks against `scripts/serve-dist.mjs`.
-- `.venv/bin/pytest scripts/tests/test_migrate_blogger.py` — Run Python migration pipeline tests.
-- `.venv/bin/python scripts/migrate_blogger.py --input data/blog-export.xml --download-images` — Re-run deterministic Blogger export migration.

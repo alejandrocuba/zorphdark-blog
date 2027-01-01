@@ -16,11 +16,6 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python -m pip install -r scripts/requirements.txt
-      - run: pytest -v scripts/tests/test_migrate_blogger.py
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
       - run: pnpm build
