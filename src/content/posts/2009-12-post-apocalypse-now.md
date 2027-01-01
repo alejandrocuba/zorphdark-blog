@@ -1,5 +1,5 @@
 ---
-title: <em>Post-apocalypse now</em>
+title: '*Post-apocalypse now*'
 slug: post-apocalypse-now
 date: '2009-12-19T15:00:00.001Z'
 updated: '2013-01-16T17:24:16.332Z'

@@ -1,5 +1,5 @@
 ---
-title: <em>The Great Gig in the Sky</em>
+title: '*The Great Gig in the Sky*'
 slug: great-gig-in-sky
 date: '2009-09-15T16:31:00.006Z'
 updated: '2009-09-15T21:55:32.962Z'

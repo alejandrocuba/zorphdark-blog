@@ -1,5 +1,5 @@
 ---
-title: <em>Bissextus</em>
+title: '*Bissextus*'
 slug: bissextus
 date: '2012-02-29T17:48:00.001Z'
 updated: '2012-02-29T18:00:32.143Z'

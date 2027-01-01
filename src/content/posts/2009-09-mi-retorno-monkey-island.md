@@ -1,5 +1,5 @@
 ---
-title: Mi retorno a <em>Monkey Island</em>
+title: 'Mi retorno a *Monkey Island*'
 slug: mi-retorno-monkey-island
 date: '2009-09-06T18:04:00.002Z'
 updated: '2009-12-01T19:21:30.265Z'

@@ -1,5 +1,5 @@
 ---
-title: <em>Augusto mense recte</em>
+title: '*Augusto mense recte*'
 slug: augusto-mense-recte
 date: '2020-08-02T14:16:00.008Z'
 updated: '2020-08-02T14:23:40.765Z'

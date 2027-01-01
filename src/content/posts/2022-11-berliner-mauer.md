@@ -1,5 +1,5 @@
 ---
-title: <em>Berliner Mauer</em>
+title: '*Berliner Mauer*'
 slug: berliner-mauer
 date: '2022-11-10T01:06:00Z'
 updated: '2022-11-10T01:06:10.657Z'

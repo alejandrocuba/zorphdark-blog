@@ -1,5 +1,5 @@
 ---
-title: <em>Deus ex machina</em>
+title: '*Deus ex machina*'
 slug: deus-ex-machina
 date: '2009-11-13T17:59:00.003Z'
 updated: '2013-01-10T21:39:07.570Z'

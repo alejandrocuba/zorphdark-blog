@@ -1,5 +1,5 @@
 ---
-title: <em>Time out</em>
+title: '*Time out*'
 slug: time-out
 date: '2009-06-18T18:21:00.002Z'
 updated: '2011-01-10T15:42:46.074Z'

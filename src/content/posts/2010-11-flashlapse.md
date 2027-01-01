@@ -1,5 +1,5 @@
 ---
-title: <em>Flashlapse</em>
+title: '*Flashlapse*'
 slug: flashlapse
 date: '2010-11-21T00:09:00.004Z'
 updated: '2025-03-31T00:03:22.117Z'

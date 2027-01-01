@@ -1,5 +1,5 @@
 ---
-title: Ser <em>geek</em>
+title: 'Ser *geek*'
 slug: ser-geek
 date: '2009-08-14T15:10:00.002Z'
 updated: '2011-01-10T15:50:18.635Z'

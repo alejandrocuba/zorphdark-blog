@@ -1,5 +1,5 @@
 ---
-title: <em>Call of Duty</em>
+title: '*Call of Duty*'
 slug: call-of-duty
 date: '2012-06-07T04:17:00.001Z'
 updated: '2025-04-13T23:39:07.156Z'

@@ -1,5 +1,5 @@
 ---
-title: <em>n</em>-sima impresión
+title: '*n*-sima impresión'
 slug: n-sima-impresion_14
 date: '2010-01-14T20:37:00.003Z'
 updated: '2010-01-14T20:37:00.237Z'

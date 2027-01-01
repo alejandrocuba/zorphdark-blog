@@ -1,5 +1,5 @@
 ---
-title: <em>Argumento ad ignorantiam</em>
+title: '*Argumento ad ignorantiam*'
 slug: argumento-ad-ignorantiam
 date: '2010-08-15T02:15:00.002Z'
 updated: '2022-08-12T14:20:08.164Z'

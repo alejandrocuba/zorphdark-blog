@@ -1,5 +1,5 @@
 ---
-title: <em>Máxima egestas avaritia</em>
+title: '*Máxima egestas avaritia*'
 slug: maxima-egestas-avaritia
 date: '2011-07-04T11:21:00.004Z'
 updated: '2011-07-04T23:30:27.505Z'

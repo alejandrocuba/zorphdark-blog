@@ -1,5 +1,5 @@
 ---
-title: <em>The truth is in there</em>
+title: '*The truth is in there*'
 slug: truth-is-in-there
 date: '2010-06-23T14:18:00Z'
 updated: '2013-01-10T21:39:07.567Z'

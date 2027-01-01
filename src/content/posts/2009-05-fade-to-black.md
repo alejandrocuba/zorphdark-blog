@@ -1,5 +1,5 @@
 ---
-title: <em>Fade to Black</em>
+title: '*Fade to Black*'
 slug: fade-to-black
 date: '2009-05-24T01:01:00Z'
 updated: '2009-05-24T01:03:58.637Z'

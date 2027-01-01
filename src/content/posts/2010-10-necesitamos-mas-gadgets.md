@@ -1,5 +1,5 @@
 ---
-title: ¡Necesitamos más <em>gadgets</em>!
+title: '¡Necesitamos más *gadgets*!'
 slug: necesitamos-mas-gadgets
 date: '2010-10-28T15:33:00.005Z'
 updated: '2010-10-29T00:59:34.349Z'

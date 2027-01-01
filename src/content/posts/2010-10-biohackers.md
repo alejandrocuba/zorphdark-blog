@@ -1,5 +1,5 @@
 ---
-title: <em>Biohackers</em>
+title: '*Biohackers*'
 slug: biohackers
 date: '2010-10-27T13:47:00.006Z'
 updated: '2011-01-24T21:35:23.905Z'

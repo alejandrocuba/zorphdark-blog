@@ -1,5 +1,5 @@
 ---
-title: <em>Steampunk</em>
+title: '*Steampunk*'
 slug: steampunk
 date: '2009-07-10T03:52:00.002Z'
 updated: '2009-07-10T04:00:05.491Z'

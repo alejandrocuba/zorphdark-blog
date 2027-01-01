@@ -1,5 +1,5 @@
 ---
-title: <em>L'esprit de l'escalier</em>
+title: "*L'esprit de l'escalier*"
 slug: lesprit-de-lescalier
 date: '2010-10-26T13:20:00.002Z'
 updated: '2011-03-10T07:24:07.464Z'

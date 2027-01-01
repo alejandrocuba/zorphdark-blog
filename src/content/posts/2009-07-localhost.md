@@ -1,5 +1,5 @@
 ---
-title: <em>localhost</em>
+title: '*localhost*'
 slug: localhost
 date: '2009-07-03T03:22:00.001Z'
 updated: '2011-01-10T15:42:46.067Z'

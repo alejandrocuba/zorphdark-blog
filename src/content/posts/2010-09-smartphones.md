@@ -1,5 +1,5 @@
 ---
-title: <em>Smartphones</em>
+title: '*Smartphones*'
 slug: smartphones
 date: '2010-09-28T13:10:00.002Z'
 updated: '2011-01-10T15:41:55.495Z'

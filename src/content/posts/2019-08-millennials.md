@@ -1,5 +1,5 @@
 ---
-title: <em>Millennials</em>
+title: '*Millennials*'
 slug: millennials
 date: '2019-08-17T00:19:00.002Z'
 updated: '2025-03-31T00:08:57.948Z'

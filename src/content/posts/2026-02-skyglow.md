@@ -1,5 +1,5 @@
 ---
-title: <em>Skyglow</em>
+title: '*Skyglow*'
 slug: skyglow
 date: '2026-02-25T17:12:00Z'
 updated: '2026-02-25T17:12:02.507Z'

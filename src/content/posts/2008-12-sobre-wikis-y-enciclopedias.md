@@ -1,5 +1,5 @@
 ---
-title: Sobre <em>wikis</em> y enciclopedias
+title: 'Sobre *wikis* y enciclopedias'
 slug: sobre-wikis-y-enciclopedias
 date: '2008-12-10T19:43:00.005Z'
 updated: '2011-01-10T15:42:46.086Z'

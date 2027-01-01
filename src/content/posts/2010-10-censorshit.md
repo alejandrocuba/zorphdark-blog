@@ -1,5 +1,5 @@
 ---
-title: <em>Censorshit</em>
+title: '*Censorshit*'
 slug: censorshit
 date: '2010-10-12T14:52:00.005Z'
 updated: '2011-01-10T15:41:55.493Z'

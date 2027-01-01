@@ -1,5 +1,5 @@
 ---
-title: <em>Gettin' older</em>
+title: "*Gettin' older*"
 slug: gettin-older
 date: '2012-03-13T16:41:00.001Z'
 updated: '2025-04-13T23:40:55.331Z'

@@ -1,5 +1,5 @@
 ---
-title: <em>Journaling</em>
+title: '*Journaling*'
 slug: journaling
 date: '2022-08-12T13:16:00.005Z'
 updated: '2022-09-08T01:34:45.540Z'

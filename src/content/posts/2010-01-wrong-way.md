@@ -1,5 +1,5 @@
 ---
-title: <em>Wrong way</em>
+title: '*Wrong way*'
 slug: wrong-way
 date: '2010-01-24T17:00:00.001Z'
 updated: '2012-01-23T22:47:47.689Z'

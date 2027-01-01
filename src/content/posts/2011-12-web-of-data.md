@@ -1,5 +1,5 @@
 ---
-title: <em>Web of data</em>
+title: '*Web of data*'
 slug: web-of-data
 date: '2011-12-20T15:53:00.001Z'
 updated: '2025-03-31T00:53:43.280Z'

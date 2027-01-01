@@ -1,5 +1,5 @@
 ---
-title: <em>Sparadrappo</em>
+title: '*Sparadrappo*'
 slug: sparadrappo
 date: '2011-04-08T14:56:00.002Z'
 updated: '2011-04-08T15:08:42.942Z'

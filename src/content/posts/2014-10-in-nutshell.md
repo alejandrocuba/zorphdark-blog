@@ -1,5 +1,5 @@
 ---
-title: <em>In a nutshell</em>
+title: '*In a nutshell*'
 slug: in-nutshell
 date: '2014-10-18T21:22:00.004Z'
 updated: '2025-03-31T00:41:03.690Z'

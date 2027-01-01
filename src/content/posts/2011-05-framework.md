@@ -1,5 +1,5 @@
 ---
-title: <em>Framework</em>
+title: '*Framework*'
 slug: framework
 date: '2011-05-02T16:35:00.003Z'
 updated: '2021-09-01T22:07:21.383Z'

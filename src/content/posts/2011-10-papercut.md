@@ -1,5 +1,5 @@
 ---
-title: <em>Papercut</em>
+title: '*Papercut*'
 slug: papercut
 date: '2011-10-24T03:41:00.003Z'
 updated: '2025-03-31T00:55:34.085Z'

@@ -1,5 +1,5 @@
 ---
-title: <em>We're all mad here</em>
+title: "*We're all mad here*"
 slug: were-all-mad-here
 date: '2009-09-01T13:12:00.006Z'
 updated: '2011-01-22T20:26:22.982Z'

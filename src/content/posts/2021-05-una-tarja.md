@@ -1,5 +1,5 @@
 ---
-title: <em>Memento mori</em>
+title: '*Memento mori*'
 slug: una-tarja
 date: '2021-05-30T21:18:00.007Z'
 updated: '2021-05-30T21:23:02.694Z'

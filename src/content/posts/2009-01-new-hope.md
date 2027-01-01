@@ -1,5 +1,5 @@
 ---
-title: <em>A new hope</em>
+title: '*A new hope*'
 slug: new-hope
 date: '2009-01-21T21:58:00.003Z'
 updated: '2019-08-31T04:20:55.143Z'

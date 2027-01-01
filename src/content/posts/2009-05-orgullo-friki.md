@@ -1,5 +1,5 @@
 ---
-title: Orgullo <em>friki</em>
+title: 'Orgullo *friki*'
 slug: orgullo-friki
 date: '2009-05-25T07:14:00.006Z'
 updated: '2022-08-12T14:15:00.567Z'

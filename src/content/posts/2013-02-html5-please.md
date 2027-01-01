@@ -1,5 +1,5 @@
 ---
-title: <em>HTML5, please</em>
+title: '*HTML5, please*'
 slug: html5-please
 date: '2013-02-15T13:38:00Z'
 updated: '2013-02-15T13:38:14.897Z'
