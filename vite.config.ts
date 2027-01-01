@@ -1,0 +1,68 @@
+/// <reference types="vitest" />
+import { defineConfig } from 'vite';
+import analog from '@analogjs/platform';
+import tailwindcss from '@tailwindcss/vite';
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface GeneratedIndex {
+  years: Array<{ year: number; count: number }>;
+  tags: Array<{ name: string; slug: string; count: number }>;
+  pages: Array<{ originalPath: string }>;
+  posts: Array<{ originalPath: string }>;
+}
+
+function getPrerenderRoutes(): string[] {
+  const indexPath = path.resolve(__dirname, 'src/app/data/generated-index.json');
+  const baseRoutes = ['/', '/archivo', '/404'];
+  if (!fs.existsSync(indexPath)) {
+    return baseRoutes;
+  }
+  const index = JSON.parse(fs.readFileSync(indexPath, 'utf-8')) as GeneratedIndex;
+  const routes = new Set<string>(baseRoutes);
+  for (const y of index.years) {
+    routes.add(`/${y.year}`);
+  }
+  for (const t of index.tags) {
+    routes.add(`/etiqueta/${t.slug}`);
+  }
+  for (const pg of index.pages) {
+    routes.add(pg.originalPath);
+  }
+  for (const p of index.posts) {
+    routes.add(p.originalPath);
+  }
+  return Array.from(routes);
+}
+
+export default defineConfig(() => ({
+  build: {
+    target: ['es2022'],
+  },
+  resolve: {
+    mainFields: ['module'],
+  },
+  plugins: [
+    tailwindcss(),
+    analog({
+      static: true,
+      prerender: {
+        routes: getPrerenderRoutes(),
+        sitemap: undefined,
+      },
+      nitro: {
+        preset: 'static',
+        prerender: {
+          failOnError: true,
+        },
+      },
+    }),
+  ],
+  test: {
+    globals: true,
+    environment: 'jsdom',
+    setupFiles: [path.resolve(__dirname, 'src/test-setup.ts')],
+    include: ['src/**/*.spec.ts'],
+    reporters: ['default'],
+  },
+}));
