@@ -104,8 +104,9 @@ export class SearchDialog {
   private readonly inputRef = viewChild<ElementRef<HTMLInputElement>>('inputEl');
 
   private pagefind: PagefindModule | null = null;
-  private pagefindPromise: Promise<void> | null = null;
-  private pagefindUnavailable = false;
+  private pagefindPromise: Promise<PagefindModule | null> | null = null;
+  private fallbackIndex: Array<{ title: string; description: string; originalPath: string; haystack: string }> | null = null;
+  private searchToken = 0;
   private debounceId: ReturnType<typeof setTimeout> | null = null;
 
   constructor() {
@@ -174,9 +175,9 @@ export class SearchDialog {
     return value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
   }
 
-  private async ensurePagefind(): Promise<void> {
-    if (this.pagefind || this.pagefindUnavailable) {
-      return;
+  private async ensurePagefind(): Promise<PagefindModule | null> {
+    if (this.pagefind) {
+      return this.pagefind;
     }
     if (this.pagefindPromise) {
       return this.pagefindPromise;
@@ -187,49 +188,70 @@ export class SearchDialog {
         const mod = (await import(/* @vite-ignore */ pagefindUrl)) as PagefindModule;
         await mod.init?.();
         this.pagefind = mod;
+        return mod;
       } catch {
-        // In dev mode `/pagefind/pagefind.js` is not built yet; fall back to `/data/posts-index.json`.
-        this.pagefindUnavailable = true;
+        // Do not latch permanently so transient network errors can recover on retry.
         this.pagefindPromise = null;
+        return null;
       }
     })();
     return this.pagefindPromise;
   }
 
+  private async ensureFallbackIndex(): Promise<
+    Array<{ title: string; description: string; originalPath: string; haystack: string }>
+  > {
+    if (this.fallbackIndex) {
+      return this.fallbackIndex;
+    }
+    const posts = await this.store.ensurePostsIndex();
+    this.fallbackIndex = posts.map((p) => ({
+      title: p.title,
+      description: p.description,
+      originalPath: p.originalPath,
+      haystack: this.normalizeForMatch(
+        `${p.title} ${p.description} ${p.tags.map((t) => t.name).join(' ')}`,
+      ),
+    }));
+    return this.fallbackIndex;
+  }
+
   private async runSearch(raw: string): Promise<void> {
+    const token = ++this.searchToken;
     const term = raw.trim();
     if (!term) {
       this.results.set([]);
       this.statusMessage.set('');
       return;
     }
-    await this.ensurePagefind();
+    const engine = await this.ensurePagefind();
     let items: PagefindResultItem[];
-    if (this.pagefind) {
-      const response = await this.pagefind.search(term);
+    if (engine) {
+      const response = await engine.search(term);
       items = await Promise.all(response.results.slice(0, 12).map((r) => r.data()));
     } else {
       try {
-        const posts = await this.store.ensurePostsIndex();
+        const index = await this.ensureFallbackIndex();
         const needle = this.normalizeForMatch(term);
-        items = posts
-          .filter(
-            (p) =>
-              this.normalizeForMatch(p.title).includes(needle) ||
-              this.normalizeForMatch(p.description).includes(needle) ||
-              p.tags.some((t) => this.normalizeForMatch(t.name).includes(needle)),
-          )
+        items = index
+          .filter((entry) => entry.haystack.includes(needle))
           .slice(0, 12)
-          .map((p) => ({
-            url: p.originalPath,
-            excerpt: p.description,
-            meta: { title: p.title },
+          .map((entry) => ({
+            url: entry.originalPath,
+            excerpt: entry.description,
+            meta: { title: entry.title },
           }));
       } catch {
+        if (token !== this.searchToken) {
+          return;
+        }
         this.results.set([]);
         this.statusMessage.set('No se pudo cargar el índice de búsqueda.');
         return;
       }
+    }
+    if (token !== this.searchToken) {
+      return;
     }
     this.results.set(items);
     this.statusMessage.set(

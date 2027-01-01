@@ -9,6 +9,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 
 const ROOT = process.cwd();
 const DIST = path.resolve(ROOT, 'dist/analog/public');
@@ -73,14 +74,23 @@ function headersForPath(pathname, defaultContentType) {
   return result;
 }
 
-function sendFile(res, filePath, reqPath, status = 200) {
+const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.mjs', '.json', '.xml', '.txt', '.svg', '.webmanifest']);
+
+function sendFile(res, req, filePath, reqPath, status = 200) {
   const ext = path.extname(filePath).toLowerCase();
   const contentType =
     path.basename(filePath) === 'rss.xml'
       ? 'application/rss+xml; charset=utf-8'
       : MIME[ext] || 'application/octet-stream';
-  const data = fs.readFileSync(filePath);
-  res.writeHead(status, headersForPath(reqPath, contentType));
+  const headers = headersForPath(reqPath, contentType);
+  let data = fs.readFileSync(filePath);
+  const acceptEncoding = String(req.headers['accept-encoding'] || '');
+  if (COMPRESSIBLE.has(ext) && acceptEncoding.includes('gzip') && data.length > 512) {
+    data = zlib.gzipSync(data);
+    headers['Content-Encoding'] = 'gzip';
+    headers['Vary'] = 'Accept-Encoding';
+  }
+  res.writeHead(status, headers);
   res.end(data);
 }
 
@@ -98,21 +108,21 @@ const server = http.createServer((req, res) => {
 
   // Exact file match (including /YYYY/MM/slug.html and /p/slug.html)
   if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
-    sendFile(res, candidate, pathname, 200);
+    sendFile(res, req, candidate, pathname, 200);
     return;
   }
 
   // Directory index match (/archivo, /archivo/, /2024/, /etiqueta/tag/)
   const indexCandidate = path.join(candidate, 'index.html');
   if (fs.existsSync(indexCandidate) && fs.statSync(indexCandidate).isFile()) {
-    sendFile(res, indexCandidate, pathname, 200);
+    sendFile(res, req, indexCandidate, pathname, 200);
     return;
   }
 
   // Real physical 404.html with HTTP 404
   const notFoundFile = path.join(DIST, '404.html');
   if (fs.existsSync(notFoundFile)) {
-    sendFile(res, notFoundFile, pathname, 404);
+    sendFile(res, req, notFoundFile, pathname, 404);
     return;
   }
 

@@ -208,11 +208,11 @@ function renderInlineMarkdown(text) {
   return out;
 }
 
-export function markdownToHtml(body) {
+export function markdownToHtml(body, allowHtmlPassthrough = true) {
   const trimmed = body.trim();
   if (!trimmed) return '';
-  // Preserve migrated HTML bodies verbatim
-  if (/^<[a-zA-Z]/.test(trimmed)) {
+  // Preserve migrated HTML bodies verbatim when not explicitly authored as Markdown
+  if (allowHtmlPassthrough && /^<[a-zA-Z]/.test(trimmed)) {
     return trimmed;
   }
 
@@ -415,7 +415,7 @@ export function formatTitle(rawTitle) {
 function normalizeEntry(filePath, isPage) {
   const raw = fs.readFileSync(filePath, 'utf-8');
   const { data, body } = parseFrontmatter(raw);
-  const rawHtml = data.format === 'markdown' ? markdownToHtml(body) : body.trim();
+  const rawHtml = data.format === 'markdown' ? markdownToHtml(body, false) : body.trim();
   const contentHtml = sanitizeHtml(rawHtml);
   const plainText = stripHtml(contentHtml);
   const { title, titleHtml } = formatTitle(data.title || path.basename(filePath, '.md'));

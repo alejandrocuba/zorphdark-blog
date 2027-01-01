@@ -13,9 +13,9 @@ Inherits [AGENTS.core.md](AGENTS.core.md). Human overview and commands: [README.
 ## Conventions
 
 - **Stack**: `pnpm`, AnalogJS, Nitro (`nitro/vite`), Angular standalone (`OnPush`, Signals, `@if`/`@for`), Tailwind CSS, TypeScript strict, Vite, Vitest, Playwright + `@axe-core/playwright`, Pagefind.
-- **Content pipeline**: `scripts/build-content.mjs` compiles `src/content/**/*.md` into `src/app/data/generated-index.json` and `public/data/` deterministically; `scripts/new-post.mjs` scaffolds blank Markdown drafts. Prev/next navigation is computed in `ContentStore.getAdjacentPosts()` from the date-sorted index.
+- **Content pipeline**: `scripts/build-content.mjs` compiles `src/content/**/*.md` into `src/app/data/generated-index.json` and `public/data/` deterministically; `scripts/new-post.mjs` scaffolds blank Markdown drafts. Prev/next navigation (`post.adjacent`) is computed at build time in `scripts/build-content.mjs` from the date-sorted post list.
 - **Structure**: `src/app/{data,layout,ui,pages}/`, `src/styles/tokens.css`, `scripts/{build-content,new-post,postbuild,serve-dist,check-bundle-budget}.mjs`, `public/{_headers,_redirects,robots.txt}`.
 - **Naming**: English code/filenames/comments. No `.component.ts`, `.service.ts`, or `.directive.ts` suffixes (keep `.model.ts`).
-- **Styling**: Zero hex literals outside `src/styles/tokens.css`.
+- **Styling**: Zero hex literals outside `src/styles/tokens.css` (explicit exception: `<meta name="theme-color">` and the critical anti-FOUC `<style>` block in `index.html`, which execute before external CSS loads).
 - **Routing & SEO**: Exact `/YYYY/MM/slug.html` and `/p/slug.html` (HTTP 200, no trailing slash); physical `dist/analog/public/404.html`; GA4 `G-327630778` only.
 - **Dependencies**: Never hardcode versions from memory — query `pnpm view <pkg> version peerDependencies` or scaffold with `pnpm create analog@latest`.
