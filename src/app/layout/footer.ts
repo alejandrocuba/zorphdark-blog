@@ -7,7 +7,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter } from 'rxjs';
@@ -85,10 +85,11 @@ import { filter } from 'rxjs';
 })
 export class SiteFooter {
   private readonly router = inject(Router);
+  private readonly doc = inject(DOCUMENT);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly destroyRef = inject(DestroyRef);
 
-  private readonly isHome = signal(this.isHomeUrl(this.router.url));
+  private readonly isHome = signal(this.isHomeUrl(this.initialPath()));
   private readonly scrolled = signal(false);
 
   readonly isVisible = computed(() => !this.isHome() || this.scrolled());
@@ -110,6 +111,14 @@ export class SiteFooter {
       window.addEventListener('scroll', onScroll, { passive: true });
       this.destroyRef.onDestroy(() => window.removeEventListener('scroll', onScroll));
     }
+  }
+
+  private initialPath(): string {
+    const routerUrl = this.router.url;
+    if (routerUrl && routerUrl !== '/') {
+      return routerUrl;
+    }
+    return this.doc.location?.pathname || routerUrl || '/';
   }
 
   private isHomeUrl(url: string): boolean {
