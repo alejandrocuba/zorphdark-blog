@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { combineLatest } from 'rxjs';
 import { ContentStore } from '../data/content-store';
 import type { PostSummary } from '../data/content.model';
 import { CANONICAL_ORIGIN, formatSpanishDate } from '../data/slug-utils';
@@ -63,37 +65,40 @@ export class TagPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly store = inject(ContentStore);
   private readonly seo = inject(SeoMeta);
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly tagSlug = signal('');
   readonly tagName = signal('');
   readonly posts = signal<PostSummary[]>([]);
 
   ngOnInit(): void {
-    this.route.paramMap.subscribe((params) => {
-      const slug = params.get('tag') || '';
-      const info = this.store.findTag(slug);
-      const list = this.store.getPostsByTagSlug(slug);
-      this.tagSlug.set(slug);
-      this.tagName.set(info?.name || slug);
-      this.posts.set(list);
+    combineLatest([this.route.paramMap, this.route.data])
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(([params, data]) => {
+        const slug = params.get('tag') || '';
+        const info = this.store.findTag(slug);
+        const list = (data['posts'] as PostSummary[] | undefined) ?? [];
+        this.tagSlug.set(slug);
+        this.tagName.set(info?.name || slug);
+        this.posts.set(list);
 
-      this.seo.update({
-        title: `#${this.tagName()} — ZorphDark`,
-        description: `Entradas de ZorphDark etiquetadas con #${this.tagName()} (${list.length} artículos).`,
-        path: `/etiqueta/${slug}/`,
-        type: 'website',
-        noindex: false,
-        jsonLd: {
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${CANONICAL_ORIGIN}/` },
-            { '@type': 'ListItem', position: 2, name: 'Archivo', item: `${CANONICAL_ORIGIN}/archivo/` },
-            { '@type': 'ListItem', position: 3, name: `#${this.tagName()}`, item: `${CANONICAL_ORIGIN}/etiqueta/${slug}/` },
-          ],
-        },
+        this.seo.update({
+          title: `#${this.tagName()} — ZorphDark`,
+          description: `Entradas de ZorphDark etiquetadas con #${this.tagName()} (${list.length} artículos).`,
+          path: `/etiqueta/${slug}/`,
+          type: 'website',
+          noindex: false,
+          jsonLd: {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${CANONICAL_ORIGIN}/` },
+              { '@type': 'ListItem', position: 2, name: 'Archivo', item: `${CANONICAL_ORIGIN}/archivo/` },
+              { '@type': 'ListItem', position: 3, name: `#${this.tagName()}`, item: `${CANONICAL_ORIGIN}/etiqueta/${slug}/` },
+            ],
+          },
+        });
       });
-    });
   }
 
   formatDate(iso: string): string {

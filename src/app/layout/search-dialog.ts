@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
   PLATFORM_ID,
   inject,
@@ -96,11 +97,22 @@ interface PagefindModule {
 export class SearchDialog {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
   private readonly dialogRef = viewChild<ElementRef<HTMLDialogElement>>('dialogEl');
   private readonly inputRef = viewChild<ElementRef<HTMLInputElement>>('inputEl');
 
   private pagefind: PagefindModule | null = null;
+  private pagefindPromise: Promise<void> | null = null;
   private debounceId: ReturnType<typeof setTimeout> | null = null;
+
+  constructor() {
+    this.destroyRef.onDestroy(() => {
+      if (this.debounceId) {
+        clearTimeout(this.debounceId);
+        this.debounceId = null;
+      }
+    });
+  }
 
   readonly query = signal('');
   readonly results = signal<PagefindResultItem[]>([]);
@@ -155,14 +167,21 @@ export class SearchDialog {
     if (this.pagefind) {
       return;
     }
-    try {
-      const pagefindUrl = '/pagefind/pagefind.js';
-      const mod = (await import(/* @vite-ignore */ pagefindUrl)) as PagefindModule;
-      await mod.init?.();
-      this.pagefind = mod;
-    } catch {
-      this.statusMessage.set('El índice de búsqueda se genera tras compilar el sitio.');
+    if (this.pagefindPromise) {
+      return this.pagefindPromise;
     }
+    this.pagefindPromise = (async () => {
+      try {
+        const pagefindUrl = '/pagefind/pagefind.js';
+        const mod = (await import(/* @vite-ignore */ pagefindUrl)) as PagefindModule;
+        await mod.init?.();
+        this.pagefind = mod;
+      } catch {
+        this.pagefindPromise = null;
+        this.statusMessage.set('El índice de búsqueda se genera tras compilar el sitio.');
+      }
+    })();
+    return this.pagefindPromise;
   }
 
   private async runSearch(raw: string): Promise<void> {

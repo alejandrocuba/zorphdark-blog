@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DomSanitizer, type SafeHtml } from '@angular/platform-browser';
 import type { FullPost, LegacyComment, PostNavLink, TagRef } from '../data/content.model';
-import { ContentStore } from '../data/content-store';
 import { CANONICAL_ORIGIN } from '../data/slug-utils';
 import { SeoMeta } from '../layout/seo-meta';
 import { ArticleHeader } from '../ui/article-header';
@@ -64,9 +64,9 @@ import { NotFoundPage } from './not-found-page';
 })
 export class PostPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
-  private readonly store = inject(ContentStore);
   private readonly seo = inject(SeoMeta);
   private readonly sanitizer = inject(DomSanitizer);
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly post = signal<FullPost | null>(null);
   readonly adjacent = signal<{ prev: PostNavLink | null; next: PostNavLink | null }>({ prev: null, next: null });
@@ -74,8 +74,14 @@ export class PostPage implements OnInit {
   readonly notFound = signal(false);
 
   ngOnInit(): void {
-    this.route.data.subscribe((data) => {
-      const resolved = data['resolved'] as { post: FullPost | null; comments: LegacyComment[] } | undefined;
+    this.route.data.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((data) => {
+      const resolved = data['resolved'] as
+        | {
+            post: FullPost | null;
+            adjacent?: { prev: PostNavLink | null; next: PostNavLink | null };
+            comments: LegacyComment[];
+          }
+        | undefined;
       const entry = resolved?.post ?? null;
       if (!entry) {
         this.post.set(null);
@@ -87,7 +93,7 @@ export class PostPage implements OnInit {
 
       this.notFound.set(false);
       this.post.set(entry);
-      this.adjacent.set(this.store.getAdjacentPosts(entry.originalPath));
+      this.adjacent.set(resolved?.adjacent ?? { prev: null, next: null });
       this.comments.set(resolved?.comments ?? []);
 
       this.seo.update({

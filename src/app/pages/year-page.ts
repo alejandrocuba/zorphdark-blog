@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { combineLatest } from 'rxjs';
 import { ContentStore } from '../data/content-store';
 import type { PostSummary } from '../data/content.model';
 import { CANONICAL_ORIGIN, formatSpanishDate } from '../data/slug-utils';
@@ -14,9 +16,9 @@ import { SeoMeta } from '../layout/seo-meta';
     <section class="zd-reading-lane py-12 sm:py-16">
       <header class="mb-10 border-b border-[var(--zd-border-hairline)] pb-8">
         <p class="m-0 text-base text-[var(--zd-text-secondary)]">Archivo cronológico</p>
-        <h1 class="zd-display-title mt-2 mb-3">{{ year() }}</h1>
+        <h1 class="zd-display-title mt-2 mb-3">{{ year() ?? '' }}</h1>
         <p class="m-0 text-base text-[var(--zd-text-secondary)]">
-          {{ posts().length }} entrada{{ posts().length === 1 ? '' : 's' }} publicada{{ posts().length === 1 ? '' : 's' }} en {{ year() }}.
+          {{ posts().length }} entrada{{ posts().length === 1 ? '' : 's' }} publicada{{ posts().length === 1 ? '' : 's' }} en {{ year() ?? '' }}.
         </p>
       </header>
 
@@ -64,39 +66,42 @@ export class YearPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly store = inject(ContentStore);
   private readonly seo = inject(SeoMeta);
+  private readonly destroyRef = inject(DestroyRef);
 
-  readonly year = signal<number>(new Date().getFullYear());
+  readonly year = signal<number | null>(null);
   readonly posts = signal<PostSummary[]>([]);
   readonly prevYear = signal<number | null>(null);
   readonly nextYear = signal<number | null>(null);
 
   ngOnInit(): void {
-    this.route.paramMap.subscribe((params) => {
-      const yearNum = Number(params.get('year'));
-      const validYear = Number.isFinite(yearNum) ? yearNum : 0;
-      this.year.set(validYear);
-      const yearPosts = this.store.getPostsByYear(validYear);
-      this.posts.set(yearPosts);
-      const adj = this.store.getAdjacentYears(validYear);
-      this.prevYear.set(adj.prev);
-      this.nextYear.set(adj.next);
+    combineLatest([this.route.paramMap, this.route.data])
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(([params, data]) => {
+        const yearNum = Number(params.get('year'));
+        const validYear = Number.isFinite(yearNum) ? yearNum : 0;
+        const yearPosts = (data['posts'] as PostSummary[] | undefined) ?? [];
+        this.year.set(validYear);
+        this.posts.set(yearPosts);
+        const adj = this.store.getAdjacentYears(validYear);
+        this.prevYear.set(adj.prev);
+        this.nextYear.set(adj.next);
 
-      this.seo.update({
-        title: `Archivo ${validYear} — ZorphDark`,
-        description: `Entradas publicadas en ZorphDark durante el año ${validYear} (${yearPosts.length} artículos).`,
-        path: `/${validYear}/`,
-        type: 'website',
-        noindex: false,
-        jsonLd: {
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${CANONICAL_ORIGIN}/` },
-            { '@type': 'ListItem', position: 2, name: String(validYear), item: `${CANONICAL_ORIGIN}/${validYear}/` },
-          ],
-        },
+        this.seo.update({
+          title: `Archivo ${validYear} — ZorphDark`,
+          description: `Entradas publicadas en ZorphDark durante el año ${validYear} (${yearPosts.length} artículos).`,
+          path: `/${validYear}/`,
+          type: 'website',
+          noindex: false,
+          jsonLd: {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${CANONICAL_ORIGIN}/` },
+              { '@type': 'ListItem', position: 2, name: String(validYear), item: `${CANONICAL_ORIGIN}/${validYear}/` },
+            ],
+          },
+        });
       });
-    });
   }
 
   formatDate(iso: string): string {

@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { DomSanitizer, type SafeHtml } from '@angular/platform-browser';
 import type { StaticPageContent } from '../data/content.model';
@@ -31,12 +32,13 @@ export class StaticPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly seo = inject(SeoMeta);
   private readonly sanitizer = inject(DomSanitizer);
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly page = signal<StaticPageContent | null>(null);
   readonly notFound = signal(false);
 
   ngOnInit(): void {
-    this.route.data.subscribe((data) => {
+    this.route.data.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((data) => {
       const entry = (data['page'] as StaticPageContent | null | undefined) ?? null;
       if (!entry) {
         this.page.set(null);

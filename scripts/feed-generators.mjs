@@ -1,8 +1,11 @@
-import { CANONICAL_ORIGIN } from './slug-utils';
-import type { SiteIndex } from './content.model';
+/**
+ * Single source of truth for generating `sitemap.xml`, `rss.xml`, and `llms.txt`.
+ * Imported by both `scripts/postbuild.mjs` and unit tests (`feed-generators.spec.ts`).
+ */
+export const CANONICAL_ORIGIN = 'https://www.zorphdark.com';
 
-function escapeXml(value: string): string {
-  return value
+export function escapeXml(value) {
+  return String(value)
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
@@ -10,76 +13,71 @@ function escapeXml(value: string): string {
     .replaceAll("'", '&apos;');
 }
 
-function toIsoDate(value: string): string {
+function toIsoDate(value) {
   const d = new Date(value);
   return Number.isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString();
 }
 
-function toRfc822(value: string): string {
+function toRfc822(value) {
   const d = new Date(value);
   return Number.isNaN(d.getTime()) ? new Date().toUTCString() : d.toUTCString();
 }
 
-export function generateSitemapXml(index: SiteIndex): string {
-  const urls: Array<{ loc: string; lastmod?: string; priority?: string }> = [
+export function generateSitemapXml(index, posts = index.posts || []) {
+  const urls = [
     { loc: `${CANONICAL_ORIGIN}/`, priority: '1.0' },
     { loc: `${CANONICAL_ORIGIN}/archivo/`, priority: '0.8' },
-  ];
-
-  for (const y of index.years) {
-    urls.push({ loc: `${CANONICAL_ORIGIN}/${y.year}/`, priority: '0.7' });
-  }
-  for (const t of index.tags) {
-    urls.push({ loc: `${CANONICAL_ORIGIN}/etiqueta/${t.slug}/`, priority: '0.6' });
-  }
-  for (const pg of index.pages) {
-    urls.push({
+    ...index.years.map((y) => ({ loc: `${CANONICAL_ORIGIN}/${y.year}/`, priority: '0.7' })),
+    ...index.tags.map((t) => ({ loc: `${CANONICAL_ORIGIN}/etiqueta/${t.slug}/`, priority: '0.6' })),
+    ...index.pages.map((pg) => ({
       loc: `${CANONICAL_ORIGIN}${pg.originalPath}`,
       lastmod: toIsoDate(pg.updated || pg.date),
       priority: '0.8',
-    });
-  }
-  for (const p of index.posts) {
-    urls.push({
+    })),
+    ...posts.map((p) => ({
       loc: `${CANONICAL_ORIGIN}${p.originalPath}`,
       lastmod: toIsoDate(p.updated || p.date),
       priority: '0.7',
-    });
-  }
+    })),
+  ];
 
   const body = urls
-    .map((u) => {
-      const lastmod = u.lastmod ? `\n    <lastmod>${escapeXml(u.lastmod)}</lastmod>` : '';
-      const priority = u.priority ? `\n    <priority>${u.priority}</priority>` : '';
-      return `  <url>\n    <loc>${escapeXml(u.loc)}</loc>${lastmod}${priority}\n  </url>`;
-    })
+    .map(
+      (u) =>
+        `  <url>\n    <loc>${escapeXml(u.loc)}</loc>` +
+        (u.lastmod ? `\n    <lastmod>${escapeXml(u.lastmod)}</lastmod>` : '') +
+        (u.priority ? `\n    <priority>${u.priority}</priority>` : '') +
+        `\n  </url>`,
+    )
     .join('\n');
 
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
+  return {
+    xml: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`,
+    count: urls.length,
+  };
 }
 
-export function generateRssXml(index: SiteIndex, maxItems = 50): string {
-  const eligible = index.posts.slice(0, maxItems);
-  const lastBuild = eligible[0] ? toRfc822(eligible[0].updated || eligible[0].date) : new Date().toUTCString();
+export function generateRssXml(index, posts = index.posts || [], maxItems = 50) {
+  const rssPosts = posts.slice(0, maxItems);
+  const lastBuildDate = rssPosts[0]
+    ? toRfc822(rssPosts[0].updated || rssPosts[0].date)
+    : new Date().toUTCString();
 
-  const items = eligible
+  const items = rssPosts
     .map((p) => {
       const link = `${CANONICAL_ORIGIN}${p.originalPath}`;
-      const cats = p.tags
-        .map((t) => `      <category>${escapeXml(t.name)}</category>`)
-        .join('\n');
-      const catBlock = cats ? `\n${cats}` : '';
+      const cats = p.tags.map((t) => `      <category>${escapeXml(t.name)}</category>`).join('\n');
       return `    <item>
       <title>${escapeXml(p.title)}</title>
       <link>${escapeXml(link)}</link>
       <guid isPermaLink="true">${escapeXml(link)}</guid>
       <pubDate>${escapeXml(toRfc822(p.date))}</pubDate>
-      <description>${escapeXml(p.description)}</description>${catBlock}
+      <description>${escapeXml(p.description)}</description>${cats ? `\n${cats}` : ''}
     </item>`;
     })
     .join('\n');
 
-  return `<?xml version="1.0" encoding="UTF-8"?>
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>${escapeXml(index.title)}</title>
@@ -87,21 +85,24 @@ export function generateRssXml(index: SiteIndex, maxItems = 50): string {
     <atom:link href="${CANONICAL_ORIGIN}/rss.xml" rel="self" type="application/rss+xml" />
     <description>${escapeXml(index.description)}</description>
     <language>es</language>
-    <lastBuildDate>${escapeXml(lastBuild)}</lastBuildDate>
+    <lastBuildDate>${escapeXml(lastBuildDate)}</lastBuildDate>
 ${items}
   </channel>
 </rss>
 `;
+  return { xml, count: rssPosts.length };
 }
 
-export function generateLlmsTxt(index: SiteIndex): string {
-  const years = index.years.map((y) => `- [${y.year}](${CANONICAL_ORIGIN}/${y.year}/) (${y.count} entradas)`).join('\n');
-  const topTags = index.tags
-    .slice(0, 15)
-    .map((t) => `- [#${t.name}](${CANONICAL_ORIGIN}/etiqueta/${t.slug}/) (${t.count})`)
-    .join('\n');
+export function generateLlmsTxt(index) {
   const pages = index.pages
     .map((pg) => `- [${pg.title}](${CANONICAL_ORIGIN}${pg.originalPath}): ${pg.description}`)
+    .join('\n');
+  const years = index.years
+    .map((y) => `- [${y.year}](${CANONICAL_ORIGIN}/${y.year}/) (${y.count} ${y.count === 1 ? 'entrada' : 'entradas'})`)
+    .join('\n');
+  const tags = index.tags
+    .slice(0, 15)
+    .map((t) => `- [#${t.name}](${CANONICAL_ORIGIN}/etiqueta/${t.slug}/) (${t.count})`)
     .join('\n');
 
   return `# ${index.title}
@@ -124,6 +125,6 @@ ${pages}
 ${years}
 
 ## Etiquetas destacadas
-${topTags}
+${tags}
 `;
 }

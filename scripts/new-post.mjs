@@ -10,12 +10,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { cancel, intro, isCancel, multiselect, outro, text } from '@clack/prompts';
-import { parseFrontmatter } from './build-content.mjs';
+import { parseFrontmatter, slugify as baseSlugify } from './build-content.mjs';
 
 export function slugify(value) {
-  const normalized = String(value).trim().toLowerCase().normalize('NFD');
-  const withoutDiacritics = normalized.replace(/\p{Diacritic}/gu, '');
-  return withoutDiacritics.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'nueva-entrada';
+  return baseSlugify(value, 'nueva-entrada');
 }
 
 export function collectExistingTags(postsDir = path.join(process.cwd(), 'src/content/posts')) {
