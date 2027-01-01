@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/alejandrocuba/zorphdark-blog/compare/v1.0.0...v1.0.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **dev:** split BootstrapContext type import and exclude unused front-matter dep ([#8](https://github.com/alejandrocuba/zorphdark-blog/issues/8)) ([ed643c2](https://github.com/alejandrocuba/zorphdark-blog/commit/ed643c23d20234ed15112f49b4db817e81941f2e))
+
 ## 1.0.0 (2027-01-01)
 
 
