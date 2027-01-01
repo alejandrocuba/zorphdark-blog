@@ -14,6 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import sanitizeHtmlLib from 'sanitize-html';
 
 const ROOT = process.cwd();
 const POSTS_SRC = path.join(ROOT, 'src/content/posts');
@@ -120,6 +121,34 @@ function escapeHtml(text) {
 }
 
 const SAFE_IFRAME_HOSTS = ['www.youtube.com', 'www.youtube-nocookie.com', 'player.vimeo.com'];
+const SANITIZE_OPTIONS = {
+  allowedTags: [
+    'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+    'blockquote', 'p', 'a', 'ul', 'ol', 'nl', 'li',
+    'b', 'i', 'strong', 'em', 'strike', 'del', 's', 'u', 'sup', 'sub', 'small', 'mark', 'abbr', 'cite', 'q', 'dfn', 'kbd', 'samp',
+    'code', 'pre', 'hr', 'br', 'div', 'span',
+    'figure', 'figcaption', 'img', 'picture', 'source',
+    'table', 'thead', 'caption', 'tbody', 'tr', 'th', 'td', 'tfoot',
+    'iframe',
+  ],
+  allowedAttributes: {
+    '*': ['class', 'id', 'lang', 'dir', 'title', 'aria-label', 'aria-hidden', 'data-*'],
+    a: ['href', 'name', 'target', 'rel'],
+    img: ['src', 'srcset', 'alt', 'width', 'height', 'loading', 'decoding', 'sizes'],
+    source: ['src', 'srcset', 'type', 'media', 'sizes'],
+    iframe: ['src', 'width', 'height', 'frameborder', 'allow', 'allowfullscreen', 'loading', 'title'],
+    th: ['colspan', 'rowspan', 'scope'],
+    td: ['colspan', 'rowspan'],
+    ol: ['start', 'type', 'reversed'],
+  },
+  allowedSchemes: ['http', 'https', 'mailto'],
+  allowedSchemesByTag: {
+    img: ['http', 'https', 'data'],
+  },
+  allowedSchemesAppliedToAttributes: ['href', 'src', 'cite'],
+  allowProtocolRelative: false,
+  allowedIframeHostnames: SAFE_IFRAME_HOSTS,
+};
 
 export function isSafeUrl(rawUrl, allowDataImage = false) {
   const cleaned = String(rawUrl).trim().replace(/[\u0000-\u0020\u007f]+/g, '');
@@ -139,57 +168,21 @@ export function isSafeUrl(rawUrl, allowDataImage = false) {
   return false;
 }
 
-function isAllowedIframeSrc(rawUrl) {
+function isSameOriginUrl(rawUrl) {
   try {
-    const parsed = new URL(rawUrl);
-    return parsed.protocol === 'https:' && SAFE_IFRAME_HOSTS.includes(parsed.hostname.toLowerCase());
+    return new URL(rawUrl).origin === CANONICAL_ORIGIN;
   } catch {
     return false;
   }
 }
 
 /**
- * Deterministic build-time HTML sanitizer for legacy posts and comments.
- * Strips dangerous elements (`<script>`, `<style>`, `<object>`, `<embed>`, `<form>`, etc.),
- * inline event handlers (`on*`), `srcdoc`, and unsafe URL schemes (`javascript:`, `vbscript:`, etc.).
+ * Deterministic build-time HTML sanitizer backed by `sanitize-html`.
+ * Strips dangerous elements, inline event handlers, untrusted iframes, and unsafe URL schemes.
  */
 export function sanitizeHtml(html) {
   if (!html) return '';
-  let out = String(html);
-
-  // Drop dangerous container elements and their contents.
-  out = out.replace(/<(script|style|object|embed|applet|svg|math|form|template|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
-  out = out.replace(/<(script|style|object|embed|applet|form|base|meta|link|input|button|select|textarea)\b[^>]*\/?>/gi, '');
-
-  // Strip untrusted iframes while preserving allowlisted YouTube/Vimeo embeds.
-  out = out.replace(/<iframe\b([^>]*)>[\s\S]*?<\/iframe>/gi, (match, attrs) => {
-    const srcMatch = /\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i.exec(attrs);
-    const src = srcMatch ? (srcMatch[1] ?? srcMatch[2] ?? srcMatch[3] ?? '') : '';
-    if (!isAllowedIframeSrc(src)) return '';
-    const cleanedAttrs = attrs
-      .replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
-      .replace(/\s+srcdoc\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
-    return `<iframe${cleanedAttrs}></iframe>`;
-  });
-
-  // Strip inline event handlers, srcdoc, and unsafe href/src/xlink:href/poster/formaction attributes.
-  out = out.replace(/<([a-z][a-z0-9-]*)\b([^>]*)>/gi, (full, tag, attrs) => {
-    if (!attrs) return full;
-    let cleaned = attrs
-      .replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
-      .replace(/\s+srcdoc\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
-      .replace(
-        /\s+(href|src|xlink:href|poster|formaction)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi,
-        (attrFull, name, dq, sq, bare) => {
-          const val = dq ?? sq ?? bare ?? '';
-          const allowData = name.toLowerCase() === 'src' && tag.toLowerCase() === 'img';
-          return isSafeUrl(val, allowData) ? attrFull : '';
-        },
-      );
-    return `<${tag}${cleaned}>`;
-  });
-
-  return out;
+  return sanitizeHtmlLib(String(html), SANITIZE_OPTIONS);
 }
 
 function renderInlineMarkdown(text) {
@@ -204,7 +197,7 @@ function renderInlineMarkdown(text) {
   // Links (only allow safe URL schemes)
   out = out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, url) => {
     if (!isSafeUrl(url, false)) return label;
-    const isExternal = /^https?:\/\//i.test(url) && !url.startsWith(CANONICAL_ORIGIN);
+    const isExternal = /^https?:\/\//i.test(url) && !isSameOriginUrl(url);
     return isExternal
       ? `<a href="${url}" rel="noopener noreferrer" target="_blank">${label}</a>`
       : `<a href="${url}">${label}</a>`;
@@ -309,14 +302,22 @@ export function markdownToHtml(body) {
   return blocks.join('\n');
 }
 
+const HTML_ENTITIES = {
+  '&nbsp;': ' ',
+  '&amp;': '&',
+  '&lt;': '<',
+  '&gt;': '>',
+  '&quot;': '"',
+};
+
 function stripHtml(html) {
-  return html
-    .replace(/<[^>]+>/g, ' ')
-    .replaceAll('&nbsp;', ' ')
-    .replaceAll('&amp;', '&')
-    .replaceAll('&lt;', '<')
-    .replaceAll('&gt;', '>')
-    .replaceAll('&quot;', '"')
+  const textOnly = sanitizeHtmlLib(String(html || ''), {
+    allowedTags: [],
+    allowedAttributes: {},
+    textFilter: (text) => `${text} `,
+  });
+  return textOnly
+    .replace(/&(nbsp|amp|lt|gt|quot);/g, (entity) => HTML_ENTITIES[entity] ?? entity)
     .replace(/\s+/g, ' ')
     .trim();
 }

@@ -160,7 +160,11 @@ export class SearchDialog {
   }
 
   stripTags(html: string): string {
-    return html.replace(/<[^>]+>/g, '');
+    if (typeof DOMParser !== 'undefined') {
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      return doc.body.textContent ?? '';
+    }
+    return html;
   }
 
   private async ensurePagefind(): Promise<void> {
