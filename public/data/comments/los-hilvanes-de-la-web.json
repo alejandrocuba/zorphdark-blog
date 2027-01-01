@@ -1,0 +1,23 @@
+[
+  {
+    "id": "615551159909731422",
+    "author": "Alejandro Cuba Ruiz",
+    "date": "2009-01-26T20:37:00Z",
+    "contentHtml": "Entre la serie de \"notas\" en forma de artículos que estuve publicando en la e-zine cubana BlackHat, estuvo una dedicada a la metodología de desarrollo web.<br/><br/>Tras el título <em>\"Notas para un mejor desarrollo web\"</em>, se escondía en la sección de artículos de la BlackHat #20. Aunque hoy me es bastante difícil de dejar de criticar el texto, estoy seguro que en su momento recogía interesantes puntos de vista al respecto.<br/><br/>De ahí extraje, edité y remodelé (para que conste el trabajo de edición) un fragmento de la introducción, en la que quise hacer un poco de historia -como de costumbre. Y aunque parezca bastante genérico y superficial, aquí lo publico por si a alguien le puede servir para algo.<br/><br/>Próximamente seguiré extrayendo detalles de algunas de esas \"notas\" que me dediqué a publicar hace un par de años.",
+    "inReplyTo": null
+  },
+  {
+    "id": "3551541144371260869",
+    "author": "ZorphDark",
+    "date": "2009-01-28T23:08:00Z",
+    "contentHtml": "Lo siguiente dentro esta cuestion fue la web 2.0, con otro Tim mas. Tim Orelly.<br/><br/>Ese fue el siguiente paso cualitativo.",
+    "inReplyTo": null
+  },
+  {
+    "id": "8327465095150287422",
+    "author": "ZorphDark",
+    "date": "2009-01-28T23:10:00Z",
+    "contentHtml": "Aunque no se puede despreciar el paso que representaron los lenguajes de script tanto ejecutados en el servidor como PHP, ASP y los ejecutados en el cliente como VBScript y JavaScript. Ellos fueron los que sirvieron para armar el tinglado de la web 1.5.",
+    "inReplyTo": null
+  }
+]
