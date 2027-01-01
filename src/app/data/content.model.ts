@@ -92,7 +92,6 @@ export interface LegacyComment {
   author: string;
   date: string;
   contentHtml: string;
-  inReplyTo: string | null;
 }
 
 export interface PaginationMeta {
@@ -111,5 +110,4 @@ export interface SiteIndex {
   years: YearSummary[];
   tags: TagSummary[];
   pages: PageSummary[];
-  posts: PostSummary[];
 }

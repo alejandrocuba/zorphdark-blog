@@ -11,11 +11,11 @@ interface GeneratedIndex {
   years: Array<{ year: number; count: number }>;
   tags: Array<{ name: string; slug: string; count: number }>;
   pages: Array<{ originalPath: string }>;
-  posts: Array<{ originalPath: string }>;
 }
 
 function getPrerenderRoutes(): string[] {
   const indexPath = path.resolve(import.meta.dirname, 'src/app/data/generated-index.json');
+  const postsIndexPath = path.resolve(import.meta.dirname, 'public/data/posts-index.json');
   const baseRoutes = ['/', '/archivo', '/404'];
   if (!fs.existsSync(indexPath)) {
     return baseRoutes;
@@ -31,8 +31,11 @@ function getPrerenderRoutes(): string[] {
   for (const pg of index.pages) {
     routes.add(pg.originalPath);
   }
-  for (const p of index.posts) {
-    routes.add(p.originalPath);
+  if (fs.existsSync(postsIndexPath)) {
+    const posts = JSON.parse(fs.readFileSync(postsIndexPath, 'utf-8')) as Array<{ originalPath: string }>;
+    for (const p of posts) {
+      routes.add(p.originalPath);
+    }
   }
   return Array.from(routes);
 }
