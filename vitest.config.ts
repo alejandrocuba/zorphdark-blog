@@ -16,6 +16,7 @@ export default defineConfig({
   },
   test: {
     globals: true,
+    pool: 'forks',
     environment: 'jsdom',
     setupFiles: [path.resolve(import.meta.dirname, 'src/test-setup.ts')],
     include: ['src/**/*.spec.ts'],

@@ -44,8 +44,9 @@ import { ArticleCard } from '../ui/article-card';
         <div class="relative z-10 flex justify-center pt-4">
           <a
             href="#entradas-recientes"
+            (click)="scrollToRecent($event)"
             aria-label="Desplazarse a más entradas"
-            class="inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--zd-text-secondary)] transition-colors hover:text-[var(--zd-accent-sage)]"
+            class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-[var(--zd-text-secondary)] transition-colors hover:text-[var(--zd-accent-sage)]"
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
@@ -116,6 +117,21 @@ export class HomePage implements OnInit, AfterViewInit, OnDestroy {
   readonly hasMore = signal(this.pagination.totalPages > 1);
   readonly isLoading = signal(false);
   readonly loadError = signal('');
+
+  scrollToRecent(event: MouseEvent): void {
+    event.preventDefault();
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+    const target = document.getElementById('entradas-recientes');
+    if (!target) {
+      return;
+    }
+    const prefersReduced =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+  }
 
   heroPost(): FeedPostItem | null {
     const list = this.posts();

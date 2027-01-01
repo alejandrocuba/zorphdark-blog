@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
+import { ContentStore } from '../data/content-store';
 
 interface PagefindResultItem {
   url: string;
@@ -97,12 +98,14 @@ interface PagefindModule {
 export class SearchDialog {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly router = inject(Router);
+  private readonly store = inject(ContentStore);
   private readonly destroyRef = inject(DestroyRef);
   private readonly dialogRef = viewChild<ElementRef<HTMLDialogElement>>('dialogEl');
   private readonly inputRef = viewChild<ElementRef<HTMLInputElement>>('inputEl');
 
   private pagefind: PagefindModule | null = null;
   private pagefindPromise: Promise<void> | null = null;
+  private pagefindUnavailable = false;
   private debounceId: ReturnType<typeof setTimeout> | null = null;
 
   constructor() {
@@ -167,8 +170,12 @@ export class SearchDialog {
     return html;
   }
 
+  private normalizeForMatch(value: string): string {
+    return value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
+  }
+
   private async ensurePagefind(): Promise<void> {
-    if (this.pagefind) {
+    if (this.pagefind || this.pagefindUnavailable) {
       return;
     }
     if (this.pagefindPromise) {
@@ -181,8 +188,9 @@ export class SearchDialog {
         await mod.init?.();
         this.pagefind = mod;
       } catch {
+        // In dev mode `/pagefind/pagefind.js` is not built yet; fall back to `/data/posts-index.json`.
+        this.pagefindUnavailable = true;
         this.pagefindPromise = null;
-        this.statusMessage.set('El índice de búsqueda se genera tras compilar el sitio.');
       }
     })();
     return this.pagefindPromise;
@@ -196,11 +204,33 @@ export class SearchDialog {
       return;
     }
     await this.ensurePagefind();
-    if (!this.pagefind) {
-      return;
+    let items: PagefindResultItem[];
+    if (this.pagefind) {
+      const response = await this.pagefind.search(term);
+      items = await Promise.all(response.results.slice(0, 12).map((r) => r.data()));
+    } else {
+      try {
+        const posts = await this.store.ensurePostsIndex();
+        const needle = this.normalizeForMatch(term);
+        items = posts
+          .filter(
+            (p) =>
+              this.normalizeForMatch(p.title).includes(needle) ||
+              this.normalizeForMatch(p.description).includes(needle) ||
+              p.tags.some((t) => this.normalizeForMatch(t.name).includes(needle)),
+          )
+          .slice(0, 12)
+          .map((p) => ({
+            url: p.originalPath,
+            excerpt: p.description,
+            meta: { title: p.title },
+          }));
+      } catch {
+        this.results.set([]);
+        this.statusMessage.set('No se pudo cargar el índice de búsqueda.');
+        return;
+      }
     }
-    const response = await this.pagefind.search(term);
-    const items = await Promise.all(response.results.slice(0, 12).map((r) => r.data()));
     this.results.set(items);
     this.statusMessage.set(
       items.length === 0 ? `Sin resultados para «${term}».` : `${items.length} resultado${items.length === 1 ? '' : 's'}`,
