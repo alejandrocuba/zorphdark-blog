@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/alejandrocuba/zorphdark-blog/compare/v1.0.1...v1.1.0) (2027-01-01)
+
+
+### Features
+
+* **content:** support dual plain title and sanitized inline titleHtml ([#11](https://github.com/alejandrocuba/zorphdark-blog/issues/11)) ([cd320c8](https://github.com/alejandrocuba/zorphdark-blog/commit/cd320c8953f57d299585ccd1a9f789abe7567e6f))
+
 ## [1.0.1](https://github.com/alejandrocuba/zorphdark-blog/compare/v1.0.0...v1.0.1) (2027-01-01)
 
 
