@@ -13,7 +13,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "typecheck": "node scripts/build-content.mjs && tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.spec.json",
-    "budget": "node scripts/check-bundle-budget.mjs"
+    "budget": "node scripts/check-bundle-budget.mjs",
+    "prepare": "husky"
   },
   "dependencies": {
     "@angular/common": "^22.0.0",
@@ -34,9 +35,12 @@
     "@angular/compiler-cli": "^22.0.0",
     "@axe-core/playwright": "^4.10.1",
     "@clack/prompts": "^1.9.1",
+    "@commitlint/cli": "^21.2.2",
+    "@commitlint/config-conventional": "^21.2.2",
     "@playwright/test": "^1.51.1",
     "@tailwindcss/vite": "^4.0.0",
     "@types/node": "^26.0.0",
+    "husky": "^9.1.7",
     "jsdom": "^31.0.0",
     "nitro": "^3.0.1",
     "ofetch": "^1.5.1",
