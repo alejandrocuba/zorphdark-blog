@@ -19,18 +19,15 @@ import { CANONICAL_ORIGIN, postTitleTransitionName } from '../data/slug-utils';
           <a
             [routerLink]="post().originalPath"
             class="text-inherit no-underline transition-colors hover:text-[var(--zd-accent-sage)] hover:no-underline"
-          >
-            {{ post().title }}
-          </a>
+            [innerHTML]="post().titleHtml || post().title"
+          ></a>
         </h1>
       } @else {
         <h2
           class="zd-card-title m-0"
           [style.view-transition-name]="transitionName()"
         >
-          <a [routerLink]="post().originalPath">
-            {{ post().title }}
-          </a>
+          <a [routerLink]="post().originalPath" [innerHTML]="post().titleHtml || post().title"></a>
         </h2>
       }
 

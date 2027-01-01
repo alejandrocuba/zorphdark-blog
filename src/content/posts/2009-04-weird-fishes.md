@@ -1,5 +1,5 @@
 ---
-title: <em>Weird Fishes</em>
+title: '*Weird Fishes*'
 slug: weird-fishes
 date: '2009-04-06T00:54:00.005Z'
 updated: '2010-03-09T15:14:59.994Z'

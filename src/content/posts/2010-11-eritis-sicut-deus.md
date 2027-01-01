@@ -1,5 +1,5 @@
 ---
-title: <em>Eritis sicut deus</em>
+title: '*Eritis sicut deus*'
 slug: eritis-sicut-deus
 date: '2010-11-27T00:40:00.003Z'
 updated: '2013-01-10T21:39:07.593Z'

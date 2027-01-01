@@ -1,5 +1,5 @@
 ---
-title: <em>Phobeomai</em>
+title: '*Phobeomai*'
 slug: phobeomai
 date: '2012-03-16T17:33:00.001Z'
 updated: '2012-03-16T17:33:32.302Z'

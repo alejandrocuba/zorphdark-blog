@@ -1,5 +1,5 @@
 ---
-title: <em>Vitam aeternam</em>
+title: '*Vitam aeternam*'
 slug: vitam-aeternam
 date: '2021-06-10T16:42:00.003Z'
 updated: '2021-06-10T16:43:12.562Z'

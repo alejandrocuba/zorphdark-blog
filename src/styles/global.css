@@ -100,6 +100,13 @@
   text-decoration: none;
 }
 
+.zd-display-title em,
+.zd-card-title em,
+.zd-display-title i,
+.zd-card-title i {
+  font-style: italic;
+}
+
 /* Literary article prose matching archive/redesign/ mockups */
 .zd-prose {
   font-family: var(--zd-font-sans);

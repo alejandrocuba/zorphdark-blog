@@ -1,5 +1,5 @@
 ---
-title: <em>Time travel</em>
+title: '*Time travel*'
 slug: time-travel
 date: '2015-10-27T16:12:00.003Z'
 updated: '2017-10-08T05:44:44.207Z'

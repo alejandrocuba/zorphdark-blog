@@ -1,5 +1,5 @@
 ---
-title: <em>Game over</em>
+title: '*Game over*'
 slug: game-over
 date: '2010-04-01T04:42:00.004Z'
 updated: '2010-04-01T04:50:26.408Z'

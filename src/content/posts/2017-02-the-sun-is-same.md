@@ -1,5 +1,5 @@
 ---
-title: <em>The Sun is the same</em>
+title: '*The Sun is the same*'
 slug: the-sun-is-same
 date: '2017-02-02T22:32:00.002Z'
 updated: '2025-03-31T00:38:00.475Z'

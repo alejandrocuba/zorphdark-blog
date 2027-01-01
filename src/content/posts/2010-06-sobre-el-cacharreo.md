@@ -1,5 +1,5 @@
 ---
-title: Sobre <em>el cacharreo</em>
+title: 'Sobre *el cacharreo*'
 slug: sobre-el-cacharreo
 date: '2010-06-07T19:39:00.005Z'
 updated: '2011-06-19T00:03:09.820Z'

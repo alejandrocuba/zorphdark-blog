@@ -1,5 +1,5 @@
 ---
-title: <em>The song remains the same</em>
+title: '*The song remains the same*'
 slug: song-remains-same
 date: '2010-03-16T22:25:00.005Z'
 updated: '2010-03-16T23:29:39.215Z'

@@ -1,5 +1,5 @@
 ---
-title: <em>Cōnspīrāre</em>
+title: '*Cōnspīrāre*'
 slug: conspirare
 date: '2020-12-23T14:52:00.005Z'
 updated: '2020-12-23T14:53:25.792Z'

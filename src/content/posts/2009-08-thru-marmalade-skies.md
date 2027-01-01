@@ -1,5 +1,5 @@
 ---
-title: <em>Thru marmalade skies</em>
+title: '*Thru marmalade skies*'
 slug: thru-marmalade-skies
 date: '2009-08-22T07:05:00.002Z'
 updated: '2009-08-22T07:15:04.711Z'

@@ -1,5 +1,5 @@
 ---
-title: <em>No script</em>
+title: '*No script*'
 slug: no-script
 date: '2010-12-05T14:33:00Z'
 updated: '2011-01-10T15:41:55.486Z'

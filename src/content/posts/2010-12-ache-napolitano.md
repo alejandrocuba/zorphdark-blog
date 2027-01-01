@@ -1,5 +1,5 @@
 ---
-title: <em>Aché</em> napolitano
+title: '*Aché* napolitano'
 slug: ache-napolitano
 date: '2010-12-15T00:10:00.007Z'
 updated: '2011-01-15T05:51:40.182Z'

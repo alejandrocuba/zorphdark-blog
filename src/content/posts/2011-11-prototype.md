@@ -1,5 +1,5 @@
 ---
-title: <em>Prototype</em>
+title: '*Prototype*'
 slug: prototype
 date: '2011-11-03T14:29:00Z'
 updated: '2011-11-03T14:29:29.270Z'

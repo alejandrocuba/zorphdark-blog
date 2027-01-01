@@ -23,9 +23,8 @@ import { formatSpanishDate, postTitleTransitionName, readingMinutes } from '../d
       <h1
         class="zd-display-title m-0"
         [style.view-transition-name]="transitionName()"
-      >
-        {{ title() }}
-      </h1>
+        [innerHTML]="titleHtml() || title()"
+      ></h1>
 
       <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-base text-[var(--zd-text-secondary)]">
         <time [attr.datetime]="date()">{{ formattedDate() }}</time>
@@ -54,6 +53,7 @@ import { formatSpanishDate, postTitleTransitionName, readingMinutes } from '../d
 })
 export class ArticleHeader {
   readonly title = input.required<string>();
+  readonly titleHtml = input<string | undefined>(undefined);
   readonly slug = input.required<string>();
   readonly year = input.required<number>();
   readonly date = input.required<string>();

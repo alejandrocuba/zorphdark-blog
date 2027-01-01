@@ -41,7 +41,7 @@ import { SeoMeta } from '../layout/seo-meta';
         @for (post of posts(); track post.originalPath) {
           <li class="py-7">
             <h2 class="zd-card-title m-0">
-              <a [routerLink]="post.originalPath">{{ post.title }}</a>
+              <a [routerLink]="post.originalPath" [innerHTML]="post.titleHtml || post.title"></a>
             </h2>
             <p class="mt-3 text-base text-[var(--zd-text-secondary)]">{{ post.description }}</p>
             <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-base text-[var(--zd-text-secondary)]">

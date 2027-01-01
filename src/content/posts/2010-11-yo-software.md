@@ -1,5 +1,5 @@
 ---
-title: Yo, <em>software</em>
+title: 'Yo, *software*'
 slug: yo-software
 date: '2010-11-12T20:13:00.001Z'
 updated: '2022-08-12T14:15:54.451Z'

@@ -1,5 +1,5 @@
 ---
-title: Cómo titular un <em>post</em>
+title: 'Cómo titular un *post*'
 slug: como-titular-un-post
 date: '2010-04-27T17:28:00.001Z'
 updated: '2010-05-02T17:37:26.447Z'

@@ -1,5 +1,5 @@
 ---
-title: <em>Upgrades</em>
+title: '*Upgrades*'
 slug: upgrades
 date: '2010-09-16T12:44:00.004Z'
 updated: '2011-01-10T15:41:55.496Z'

@@ -1,5 +1,5 @@
 ---
-title: <em>Vibrio cholerae</em>
+title: '*Vibrio cholerae*'
 slug: vibrio-cholerae
 date: '2013-01-23T18:34:00.001Z'
 updated: '2025-04-13T23:34:50.153Z'

@@ -1,5 +1,5 @@
 ---
-title: <em>Sapiens</em>
+title: '*Sapiens*'
 slug: sapiens
 date: '2019-09-01T18:20:00Z'
 updated: '2019-09-01T22:29:37.364Z'

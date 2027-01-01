@@ -1,5 +1,5 @@
 ---
-title: <em>Seasons</em>
+title: '*Seasons*'
 slug: seasons
 date: '2011-04-01T19:04:00.004Z'
 updated: '2011-04-02T17:18:25.516Z'

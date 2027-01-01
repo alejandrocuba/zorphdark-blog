@@ -1,5 +1,5 @@
 ---
-title: <em>Social Network Wars</em>
+title: '*Social Network Wars*'
 slug: social-network-wars
 date: '2011-07-09T16:00:00.003Z'
 updated: '2020-06-29T16:43:52.567Z'

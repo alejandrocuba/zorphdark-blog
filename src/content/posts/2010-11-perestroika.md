@@ -1,5 +1,5 @@
 ---
-title: <em>Perestroika</em>
+title: '*Perestroika*'
 slug: perestroika
 date: '2010-11-08T21:26:00.004Z'
 updated: '2026-04-08T02:00:34.287Z'

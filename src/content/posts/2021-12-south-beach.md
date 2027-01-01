@@ -1,5 +1,5 @@
 ---
-title: <em>South Beach</em>
+title: '*South Beach*'
 slug: south-beach
 date: '2021-12-24T03:15:00.002Z'
 updated: '2021-12-24T03:15:11.151Z'

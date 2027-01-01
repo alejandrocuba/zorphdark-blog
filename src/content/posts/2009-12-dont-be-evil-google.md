@@ -1,5 +1,5 @@
 ---
-title: <em>Don't be evil</em>, Google
+title: "*Don't be evil*, Google"
 slug: dont-be-evil-google
 date: '2009-12-01T15:53:00Z'
 updated: '2011-01-10T15:41:55.506Z'

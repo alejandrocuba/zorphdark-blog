@@ -1,5 +1,5 @@
 ---
-title: <em>Paparazzi</em>
+title: '*Paparazzi*'
 slug: paparazzi
 date: '2011-05-09T16:02:00Z'
 updated: '2011-05-09T17:40:20.218Z'

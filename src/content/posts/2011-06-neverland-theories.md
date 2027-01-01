@@ -1,5 +1,5 @@
 ---
-title: <em>Neverland theories</em>
+title: '*Neverland theories*'
 slug: neverland-theories
 date: '2011-06-08T21:24:00.001Z'
 updated: '2011-06-08T21:28:05.386Z'

@@ -1,5 +1,5 @@
 ---
-title: <em>Search it</em>
+title: '*Search it*'
 slug: search-it
 date: '2018-04-23T22:20:00.002Z'
 updated: '2025-03-31T00:37:27.471Z'

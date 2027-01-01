@@ -1,5 +1,5 @@
 ---
-title: <em>Born in the CPU</em>
+title: '*Born in the CPU*'
 slug: born-in-cpu
 date: '2008-11-17T21:04:00.006Z'
 updated: '2013-01-10T21:39:07.781Z'

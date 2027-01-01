@@ -1,5 +1,5 @@
 ---
-title: <em>Non terrae plus ultra</em>
+title: '*Non terrae plus ultra*'
 slug: non-terrae-plus-ultra
 date: '2010-11-02T14:50:00.003Z'
 updated: '2011-03-10T07:24:07.463Z'

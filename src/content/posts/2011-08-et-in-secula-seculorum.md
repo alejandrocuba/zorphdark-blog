@@ -1,5 +1,5 @@
 ---
-title: <em>Et in secula seculorum</em>
+title: '*Et in secula seculorum*'
 slug: et-in-secula-seculorum
 date: '2011-09-01T00:06:00Z'
 updated: '2011-09-02T02:15:19.884Z'

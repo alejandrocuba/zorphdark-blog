@@ -1,5 +1,5 @@
 ---
-title: <em>Et cetĕra</em>
+title: '*Et cetĕra*'
 slug: et-cetera
 date: '2010-12-10T22:59:00.002Z'
 updated: '2022-08-12T14:22:07.257Z'

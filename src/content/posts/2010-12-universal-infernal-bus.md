@@ -1,5 +1,5 @@
 ---
-title: <em>Universal [Infern]al Bus</em>
+title: '*Universal [Infern]al Bus*'
 slug: universal-infernal-bus
 date: '2010-12-21T14:19:00.002Z'
 updated: '2010-12-21T14:26:08.105Z'

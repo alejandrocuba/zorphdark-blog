@@ -1,5 +1,5 @@
 ---
-title: <em>Gold farming</em>
+title: '*Gold farming*'
 slug: gold-farming
 date: '2012-01-16T14:45:00.001Z'
 updated: '2025-03-31T00:47:05.420Z'

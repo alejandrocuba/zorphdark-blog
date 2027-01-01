@@ -1,5 +1,5 @@
 ---
-title: <em>Mono, haz clic en google.com</em>
+title: '*Mono, haz clic en google.com*'
 slug: mono-haz-click-en-googlecom
 date: '2010-04-21T17:24:00.006Z'
 updated: '2011-11-22T14:08:08.237Z'

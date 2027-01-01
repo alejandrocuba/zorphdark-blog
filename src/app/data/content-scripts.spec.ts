@@ -11,7 +11,7 @@ import {
   // @ts-expect-error ESM build script module without declaration file
 } from '../../../scripts/new-post.mjs';
 // @ts-expect-error ESM build script module without declaration file
-import { isSafeUrl, markdownToHtml, parseFrontmatter, sanitizeHtml } from '../../../scripts/build-content.mjs';
+import { formatTitle, isSafeUrl, markdownToHtml, parseFrontmatter, sanitizeHtml } from '../../../scripts/build-content.mjs';
 
 const tempDirs: string[] = [];
 
@@ -110,5 +110,24 @@ describe('build-content.mjs helpers', () => {
     expect(clean).not.toContain('javascript:');
     expect(clean).not.toContain('evil.example');
     expect(clean).toContain('youtube.com/embed/abc');
+  });
+
+  it('formats dual plain title and sanitized inline titleHtml', () => {
+    expect(formatTitle('*Vibe Coding*')).toEqual({
+      title: 'Vibe Coding',
+      titleHtml: '<em>Vibe Coding</em>',
+    });
+    expect(formatTitle('13<sup>er</sup> trabajo')).toEqual({
+      title: '13er trabajo',
+      titleHtml: '13<sup>er</sup> trabajo',
+    });
+    expect(formatTitle('*geek')).toEqual({
+      title: '*geek',
+      titleHtml: '*geek',
+    });
+    expect(formatTitle('<script>alert(1)</script><em>OK</em>')).toEqual({
+      title: 'OK',
+      titleHtml: '<em>OK</em>',
+    });
   });
 });

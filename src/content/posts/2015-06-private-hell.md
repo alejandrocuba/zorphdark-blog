@@ -1,5 +1,5 @@
 ---
-title: <em>Private hell</em>
+title: '*Private hell*'
 slug: private-hell
 date: '2015-06-13T17:01:00.001Z'
 updated: '2025-03-31T00:39:24.330Z'

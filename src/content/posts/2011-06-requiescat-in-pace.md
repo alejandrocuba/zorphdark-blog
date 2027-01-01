@@ -1,5 +1,5 @@
 ---
-title: <em>Requiescat in Pace</em>
+title: '*Requiescat in Pace*'
 slug: requiescat-in-pace
 date: '2011-06-21T17:47:00.002Z'
 updated: '2011-06-21T18:03:31.554Z'

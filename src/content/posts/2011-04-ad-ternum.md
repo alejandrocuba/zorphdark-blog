@@ -1,5 +1,5 @@
 ---
-title: <em>Ad æternum</em>
+title: '*Ad æternum*'
 slug: ad-ternum
 date: '2011-04-13T14:45:00.002Z'
 updated: '2014-08-25T03:20:58.371Z'

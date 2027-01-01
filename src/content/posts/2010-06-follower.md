@@ -1,5 +1,5 @@
 ---
-title: <em>Follower</em>
+title: '*Follower*'
 slug: follower
 date: '2010-06-17T17:55:00.004Z'
 updated: '2010-06-17T19:34:07.052Z'

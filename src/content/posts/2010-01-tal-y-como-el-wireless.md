@@ -1,5 +1,5 @@
 ---
-title: Tal y como el <em>wireless</em>
+title: 'Tal y como el *wireless*'
 slug: tal-y-como-el-wireless
 date: '2010-01-06T18:35:00.002Z'
 updated: '2011-01-22T20:26:22.981Z'

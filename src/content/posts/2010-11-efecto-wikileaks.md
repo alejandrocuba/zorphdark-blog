@@ -1,5 +1,5 @@
 ---
-title: Efecto <em>WikiLeaks</em>
+title: 'Efecto *WikiLeaks*'
 slug: efecto-wikileaks
 date: '2010-11-30T19:55:00.001Z'
 updated: '2020-06-29T17:18:57.160Z'

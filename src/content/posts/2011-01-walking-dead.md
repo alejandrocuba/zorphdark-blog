@@ -1,5 +1,5 @@
 ---
-title: <em>The Walking Dead</em>
+title: '*The Walking Dead*'
 slug: walking-dead
 date: '2011-01-04T01:49:00.011Z'
 updated: '2011-01-04T05:57:21.632Z'

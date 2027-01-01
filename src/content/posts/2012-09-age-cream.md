@@ -1,5 +1,5 @@
 ---
-title: <em>Age cream</em>
+title: '*Age cream*'
 slug: age-cream
 date: '2012-09-28T16:44:00Z'
 updated: '2012-09-28T16:45:14.116Z'

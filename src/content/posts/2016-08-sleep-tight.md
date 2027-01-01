@@ -1,5 +1,5 @@
 ---
-title: <em>Sleep tight</em>
+title: '*Sleep tight*'
 slug: sleep-tight
 date: '2016-08-02T00:23:00.002Z'
 updated: '2025-03-31T00:38:22.985Z'

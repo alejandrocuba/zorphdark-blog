@@ -1,5 +1,5 @@
 ---
-title: <em>Reservoir Dogs</em>
+title: '*Reservoir Dogs*'
 slug: reservoir-dogs
 date: '2010-02-22T16:10:00.002Z'
 updated: '2013-01-10T21:39:07.602Z'

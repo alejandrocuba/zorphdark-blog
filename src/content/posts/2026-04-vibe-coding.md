@@ -1,5 +1,5 @@
 ---
-title: <em>Vibe Coding</em>
+title: '*Vibe Coding*'
 slug: vibe-coding
 date: '2026-04-08T02:11:00.001Z'
 updated: '2026-04-08T15:31:43.241Z'

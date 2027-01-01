@@ -1,5 +1,5 @@
 ---
-title: <em>Terraforming Earth</em>
+title: '*Terraforming Earth*'
 slug: terraforming-earth
 date: '2021-01-03T14:07:00.002Z'
 updated: '2021-01-03T14:07:17.283Z'

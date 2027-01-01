@@ -1,5 +1,5 @@
 ---
-title: La vida después de <em>Lost</em>
+title: 'La vida después de *Lost*'
 slug: la-vida-despues-de-lost
 date: '2010-06-14T13:57:00.002Z'
 updated: '2020-06-18T16:18:45.433Z'

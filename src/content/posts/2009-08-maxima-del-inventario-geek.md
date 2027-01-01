@@ -1,5 +1,5 @@
 ---
-title: Máxima del inventario <em>geek</em>
+title: 'Máxima del inventario *geek*'
 slug: maxima-del-inventario-geek
 date: '2009-08-25T14:03:00.003Z'
 updated: '2011-01-10T15:50:18.635Z'
