@@ -1,6 +1,8 @@
 /// <reference types="vitest" />
 import { defineConfig } from 'vite';
 import analog from '@analogjs/platform';
+import angular from '@analogjs/vite-plugin-angular';
+import { nitro } from 'nitro/vite';
 import tailwindcss from '@tailwindcss/vite';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,7 +15,7 @@ interface GeneratedIndex {
 }
 
 function getPrerenderRoutes(): string[] {
-  const indexPath = path.resolve(__dirname, 'src/app/data/generated-index.json');
+  const indexPath = path.resolve(import.meta.dirname, 'src/app/data/generated-index.json');
   const baseRoutes = ['/', '/archivo', '/404'];
   if (!fs.existsSync(indexPath)) {
     return baseRoutes;
@@ -50,18 +52,23 @@ export default defineConfig(() => ({
         routes: getPrerenderRoutes(),
         sitemap: undefined,
       },
-      nitro: {
-        preset: 'static',
-        prerender: {
-          failOnError: true,
-        },
+    }),
+    angular(),
+    nitro({
+      preset: 'static',
+      output: {
+        dir: 'dist/analog',
+        publicDir: 'dist/analog/public',
+      },
+      prerender: {
+        failOnError: true,
       },
     }),
   ],
   test: {
     globals: true,
     environment: 'jsdom',
-    setupFiles: [path.resolve(__dirname, 'src/test-setup.ts')],
+    setupFiles: [path.resolve(import.meta.dirname, 'src/test-setup.ts')],
     include: ['src/**/*.spec.ts'],
     reporters: ['default'],
   },

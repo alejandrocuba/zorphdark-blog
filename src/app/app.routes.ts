@@ -1,4 +1,7 @@
-import { Routes, UrlMatcher, UrlSegment } from '@angular/router';
+import { inject } from '@angular/core';
+import { ResolveFn, Routes, UrlMatcher, UrlSegment } from '@angular/router';
+import { ContentStore } from './data/content-store';
+import type { FullPost, LegacyComment, StaticPageContent } from './data/content.model';
 import { HomePage } from './pages/home-page';
 import { PostPage } from './pages/post-page';
 import { StaticPage } from './pages/static-page';
@@ -6,6 +9,30 @@ import { YearPage } from './pages/year-page';
 import { TagPage } from './pages/tag-page';
 import { ArchivePage } from './pages/archive-page';
 import { NotFoundPage } from './pages/not-found-page';
+
+export interface ResolvedPost {
+  post: FullPost | null;
+  comments: LegacyComment[];
+}
+
+export const postResolver: ResolveFn<ResolvedPost> = async (route) => {
+  const store = inject(ContentStore);
+  const year = route.paramMap.get('year') || '';
+  const month = route.paramMap.get('month') || '';
+  const slug = (route.paramMap.get('slug') || '').replace(/\.html$/, '');
+  const post = await store.loadPost(year, month, slug);
+  if (!post) {
+    return { post: null, comments: [] };
+  }
+  const comments = post.commentCount > 0 ? await store.loadComments(post.commentKey) : [];
+  return { post, comments };
+};
+
+export const staticPageResolver: ResolveFn<StaticPageContent | null> = async (route) => {
+  const store = inject(ContentStore);
+  const slug = (route.paramMap.get('slug') || '').replace(/\.html$/, '');
+  return store.loadPage(slug);
+};
 
 export const postHtmlMatcher: UrlMatcher = (segments: UrlSegment[]) => {
   if (
@@ -58,8 +85,8 @@ export const routes: Routes = [
   { path: '', component: HomePage, pathMatch: 'full' },
   { path: 'archivo', component: ArchivePage },
   { path: 'etiqueta/:tag', component: TagPage },
-  { matcher: staticHtmlMatcher, component: StaticPage },
-  { matcher: postHtmlMatcher, component: PostPage },
+  { matcher: staticHtmlMatcher, component: StaticPage, resolve: { page: staticPageResolver } },
+  { matcher: postHtmlMatcher, component: PostPage, resolve: { resolved: postResolver } },
   { matcher: yearMatcher, component: YearPage },
   { path: '404', component: NotFoundPage },
   { path: '**', component: NotFoundPage },
