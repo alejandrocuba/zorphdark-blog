@@ -14,6 +14,7 @@ export interface YearSummary {
 
 export interface FeedPostItem {
   title: string;
+  titleHtml?: string;
   slug: string;
   originalPath: string;
   date: string;
@@ -26,6 +27,7 @@ export interface FeedPostItem {
 
 export interface PostSummary {
   title: string;
+  titleHtml?: string;
   slug: string;
   originalPath: string;
   year: number;
@@ -48,11 +50,13 @@ export interface PageSummary {
 
 export interface PostNavLink {
   title: string;
+  titleHtml?: string;
   originalPath: string;
 }
 
 export interface FullPost {
   title: string;
+  titleHtml?: string;
   slug: string;
   originalPath: string;
   year: number;

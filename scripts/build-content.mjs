@@ -385,13 +385,40 @@ function cleanDir(dir, predicate = () => true) {
   }
 }
 
+const TITLE_SANITIZE_OPTIONS = {
+  allowedTags: ['em', 'i', 'strong', 'b', 'code', 'sub', 'sup', 'q', 'abbr', 'span'],
+  allowedAttributes: {
+    '*': ['lang'],
+    abbr: ['title'],
+  },
+};
+
+/**
+ * Produces both plain-text `title` (for `<title>`, `og:title`, RSS, JSON-LD, ARIA)
+ * and sanitized inline `titleHtml` (supporting `*italic*`, `**bold**`, `` `code` ``,
+ * and safe typographic inline tags like `<em>`, `<sup>`, `<sub>`, `<q>`, `<abbr>`).
+ */
+export function formatTitle(rawTitle) {
+  const input = String(rawTitle || '');
+  const withInlineMd = input
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*\s][^*]*?[^*\s]|[^*\s])\*/g, '<em>$1</em>');
+  const titleHtml = sanitizeHtmlLib(withInlineMd, TITLE_SANITIZE_OPTIONS).trim();
+  const title = sanitizeHtmlLib(titleHtml, { allowedTags: [], allowedAttributes: {} })
+    .replace(/&(nbsp|amp|lt|gt|quot);/g, (entity) => HTML_ENTITIES[entity] ?? entity)
+    .replace(/\s+/g, ' ')
+    .trim();
+  return { title, titleHtml };
+}
+
 function normalizeEntry(filePath, isPage) {
   const raw = fs.readFileSync(filePath, 'utf-8');
   const { data, body } = parseFrontmatter(raw);
   const rawHtml = data.format === 'markdown' ? markdownToHtml(body) : body.trim();
   const contentHtml = sanitizeHtml(rawHtml);
   const plainText = stripHtml(contentHtml);
-  const title = String(data.title || path.basename(filePath, '.md'));
+  const { title, titleHtml } = formatTitle(data.title || path.basename(filePath, '.md'));
   if (!data.date) {
     throw new Error(`Missing required "date" frontmatter in ${path.relative(ROOT, filePath)}`);
   }
@@ -422,6 +449,7 @@ function normalizeEntry(filePath, isPage) {
 
   return {
     title,
+    ...(titleHtml !== title ? { titleHtml } : {}),
     slug,
     originalPath,
     year,
@@ -509,8 +537,20 @@ function runBuild() {
     const older = i + 1 < posts.length ? posts[i + 1] : null;
     const newer = i > 0 ? posts[i - 1] : null;
     const adjacent = {
-      prev: older ? { title: older.title, originalPath: older.originalPath } : null,
-      next: newer ? { title: newer.title, originalPath: newer.originalPath } : null,
+      prev: older
+        ? {
+            title: older.title,
+            ...(older.titleHtml ? { titleHtml: older.titleHtml } : {}),
+            originalPath: older.originalPath,
+          }
+        : null,
+      next: newer
+        ? {
+            title: newer.title,
+            ...(newer.titleHtml ? { titleHtml: newer.titleHtml } : {}),
+            originalPath: newer.originalPath,
+          }
+        : null,
     };
     const isDuplicateSlug = (slugCounts.get(post.slug) || 0) > 1;
     const { commentKey, commentCount } = findComments(post.year, post.month, post.slug, isDuplicateSlug);
@@ -537,6 +577,7 @@ function runBuild() {
       const { excerptHtml, isTruncated } = buildExcerpt(p.contentHtml);
       return {
         title: p.title,
+        ...(p.titleHtml ? { titleHtml: p.titleHtml } : {}),
         slug: p.slug,
         originalPath: p.originalPath,
         date: p.date,
@@ -583,6 +624,7 @@ function runBuild() {
 
   const postsIndex = posts.map((p) => ({
     title: p.title,
+    ...(p.titleHtml ? { titleHtml: p.titleHtml } : {}),
     slug: p.slug,
     originalPath: p.originalPath,
     year: p.year,

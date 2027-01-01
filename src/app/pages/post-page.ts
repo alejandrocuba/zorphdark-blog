@@ -19,6 +19,7 @@ import { NotFoundPage } from './not-found-page';
       <article class="zd-reading-lane py-12 sm:py-16">
         <zd-article-header
           [title]="entry.title"
+          [titleHtml]="entry.titleHtml"
           [slug]="entry.slug"
           [year]="entry.year"
           [date]="entry.date"
@@ -37,7 +38,7 @@ import { NotFoundPage } from './not-found-page';
             @if (adjacent().prev; as prev) {
               <p class="m-0 text-base text-[var(--zd-text-secondary)]">Anterior</p>
               <a [routerLink]="prev.originalPath" class="mt-1 inline-flex min-h-11 items-center text-base text-[var(--zd-accent-sage)]">
-                ← {{ prev.title }}
+                ← <span class="ml-1" [innerHTML]="prev.titleHtml || prev.title"></span>
               </a>
             }
           </div>
@@ -45,7 +46,7 @@ import { NotFoundPage } from './not-found-page';
             @if (adjacent().next; as next) {
               <p class="m-0 text-base text-[var(--zd-text-secondary)]">Siguiente</p>
               <a [routerLink]="next.originalPath" class="mt-1 inline-flex min-h-11 items-center text-base text-[var(--zd-accent-sage)]">
-                {{ next.title }} →
+                <span class="mr-1" [innerHTML]="next.titleHtml || next.title"></span> →
               </a>
             }
           </div>

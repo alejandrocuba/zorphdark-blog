@@ -28,9 +28,8 @@ import { SeoMeta } from '../layout/seo-meta';
             <a
               [routerLink]="post.originalPath"
               class="block text-xl font-medium text-[var(--zd-text-primary)] transition-colors hover:text-[var(--zd-accent-sage)] hover:no-underline"
-            >
-              {{ post.title }}
-            </a>
+              [innerHTML]="post.titleHtml || post.title"
+            ></a>
             <div class="mt-1 flex flex-wrap items-center gap-x-3 text-base text-[var(--zd-text-secondary)]">
               <time [attr.datetime]="post.date">{{ formatDate(post.date) }}</time>
               <span aria-hidden="true">·</span>
