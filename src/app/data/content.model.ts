@@ -35,8 +35,6 @@ export interface PostSummary {
   description: string;
   tags: TagRef[];
   wordCount: number;
-  noindex: boolean;
-  draft: boolean;
 }
 
 export interface PageSummary {
@@ -46,8 +44,6 @@ export interface PageSummary {
   date: string;
   updated: string;
   description: string;
-  noindex: boolean;
-  draft: boolean;
 }
 
 export interface PostNavLink {
@@ -67,15 +63,11 @@ export interface FullPost {
   tags: string[];
   tagSlugs: string[];
   wordCount: number;
-  draft: boolean;
-  noindex: boolean;
   canonicalUrl: string;
   author: string;
   contentHtml: string;
   commentKey: string;
   commentCount: number;
-  prevPost: PostNavLink | null;
-  nextPost: PostNavLink | null;
 }
 
 export interface StaticPageContent {
@@ -90,8 +82,6 @@ export interface StaticPageContent {
   tags: string[];
   tagSlugs: string[];
   wordCount: number;
-  draft: boolean;
-  noindex: boolean;
   canonicalUrl: string;
   author: string;
   contentHtml: string;

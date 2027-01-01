@@ -8,6 +8,7 @@ import type {
   FullPost,
   LegacyComment,
   PaginationMeta,
+  PostNavLink,
   PostSummary,
   SiteIndex,
   StaticPageContent,
@@ -45,13 +46,11 @@ export class ContentStore {
   }
 
   getPostsByYear(year: number): PostSummary[] {
-    return this.index.posts.filter((p) => p.year === year && !p.draft);
+    return this.index.posts.filter((p) => p.year === year);
   }
 
   getPostsByTagSlug(tagSlug: string): PostSummary[] {
-    return this.index.posts.filter(
-      (p) => !p.draft && p.tags.some((t) => t.slug === tagSlug),
-    );
+    return this.index.posts.filter((p) => p.tags.some((t) => t.slug === tagSlug));
   }
 
   findTag(tagSlug: string): TagSummary | undefined {
@@ -67,6 +66,20 @@ export class ContentStore {
     return {
       prev: idx > 0 ? sortedAsc[idx - 1] : null,
       next: idx + 1 < sortedAsc.length ? sortedAsc[idx + 1] : null,
+    };
+  }
+
+  getAdjacentPosts(originalPath: string): { prev: PostNavLink | null; next: PostNavLink | null } {
+    const idx = this.index.posts.findIndex((p) => p.originalPath === originalPath);
+    if (idx === -1) {
+      return { prev: null, next: null };
+    }
+    // `index.posts` is sorted newest-first, so idx + 1 is older (previous) and idx - 1 is newer (next).
+    const older = idx + 1 < this.index.posts.length ? this.index.posts[idx + 1] : null;
+    const newer = idx > 0 ? this.index.posts[idx - 1] : null;
+    return {
+      prev: older ? { title: older.title, originalPath: older.originalPath } : null,
+      next: newer ? { title: newer.title, originalPath: newer.originalPath } : null,
     };
   }
 

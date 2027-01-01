@@ -87,14 +87,12 @@ const sitemapUrls = [
   ...index.years.map((y) => ({ loc: `${CANONICAL_ORIGIN}/${y.year}/`, priority: '0.7' })),
   ...index.tags.map((t) => ({ loc: `${CANONICAL_ORIGIN}/etiqueta/${t.slug}/`, priority: '0.6' })),
   ...index.pages
-    .filter((pg) => !pg.draft && !pg.noindex)
     .map((pg) => ({
       loc: `${CANONICAL_ORIGIN}${pg.originalPath}`,
       lastmod: toIsoDate(pg.updated || pg.date),
       priority: '0.8',
     })),
   ...index.posts
-    .filter((p) => !p.draft && !p.noindex)
     .map((p) => ({
       loc: `${CANONICAL_ORIGIN}${p.originalPath}`,
       lastmod: toIsoDate(p.updated || p.date),
@@ -115,7 +113,7 @@ const sitemapXml =
     .join('\n') +
   `\n</urlset>\n`;
 
-const rssPosts = index.posts.filter((p) => !p.draft && !p.noindex).slice(0, 50);
+const rssPosts = index.posts.slice(0, 50);
 const lastBuildDate = rssPosts[0] ? toRfc822(rssPosts[0].updated || rssPosts[0].date) : new Date().toUTCString();
 const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
@@ -158,7 +156,6 @@ Entradas publicadas: ${index.totalPosts}
 - [Feed RSS 2.0](${CANONICAL_ORIGIN}/rss.xml): Sindicación actualizada
 - [Sitemap XML](${CANONICAL_ORIGIN}/sitemap.xml): Mapa canónico del sitio
 ${index.pages
-  .filter((pg) => !pg.draft && !pg.noindex)
   .map((pg) => `- [${pg.title}](${CANONICAL_ORIGIN}${pg.originalPath}): ${pg.description}`)
   .join('\n')}
 

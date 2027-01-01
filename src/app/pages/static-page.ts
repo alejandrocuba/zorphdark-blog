@@ -50,7 +50,7 @@ export class StaticPage implements OnInit {
         description: entry.description,
         path: entry.originalPath,
         type: 'website',
-        noindex: entry.noindex,
+        noindex: false,
       });
     });
   }

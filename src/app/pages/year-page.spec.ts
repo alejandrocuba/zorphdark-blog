@@ -23,8 +23,6 @@ describe('YearPage', () => {
           description: 'Desc',
           tags: [],
           wordCount: 55,
-          noindex: false,
-          draft: false,
         },
       ],
       getAdjacentYears: () => ({ prev: 2024, next: 2026 }),

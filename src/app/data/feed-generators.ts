@@ -33,7 +33,6 @@ export function generateSitemapXml(index: SiteIndex): string {
     urls.push({ loc: `${CANONICAL_ORIGIN}/etiqueta/${t.slug}/`, priority: '0.6' });
   }
   for (const pg of index.pages) {
-    if (pg.draft || pg.noindex) continue;
     urls.push({
       loc: `${CANONICAL_ORIGIN}${pg.originalPath}`,
       lastmod: toIsoDate(pg.updated || pg.date),
@@ -41,7 +40,6 @@ export function generateSitemapXml(index: SiteIndex): string {
     });
   }
   for (const p of index.posts) {
-    if (p.draft || p.noindex) continue;
     urls.push({
       loc: `${CANONICAL_ORIGIN}${p.originalPath}`,
       lastmod: toIsoDate(p.updated || p.date),
@@ -61,7 +59,7 @@ export function generateSitemapXml(index: SiteIndex): string {
 }
 
 export function generateRssXml(index: SiteIndex, maxItems = 50): string {
-  const eligible = index.posts.filter((p) => !p.draft && !p.noindex).slice(0, maxItems);
+  const eligible = index.posts.slice(0, maxItems);
   const lastBuild = eligible[0] ? toRfc822(eligible[0].updated || eligible[0].date) : new Date().toUTCString();
 
   const items = eligible
@@ -103,7 +101,6 @@ export function generateLlmsTxt(index: SiteIndex): string {
     .map((t) => `- [#${t.name}](${CANONICAL_ORIGIN}/etiqueta/${t.slug}/) (${t.count})`)
     .join('\n');
   const pages = index.pages
-    .filter((pg) => !pg.draft && !pg.noindex)
     .map((pg) => `- [${pg.title}](${CANONICAL_ORIGIN}${pg.originalPath}): ${pg.description}`)
     .join('\n');
 
