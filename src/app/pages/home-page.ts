@@ -10,7 +10,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { ContentStore } from '../data/content-store';
 import type { FeedPostItem } from '../data/content.model';
@@ -61,7 +61,7 @@ import { ArticleCard } from '../ui/article-card';
       </section>
     }
 
-    <section id="entradas-recientes" aria-label="Entradas recientes" class="zd-reading-lane py-10">
+    <section #recentSection id="entradas-recientes" aria-label="Entradas recientes" class="zd-reading-lane py-10">
       <div class="flex flex-col">
         @for (post of feedPosts(); track post.originalPath; let isLast = $last) {
           <div class="py-12">
@@ -104,6 +104,8 @@ export class HomePage implements OnInit, AfterViewInit, OnDestroy {
   private readonly store = inject(ContentStore);
   private readonly seo = inject(SeoMeta);
   private readonly platformId = inject(PLATFORM_ID);
+  private readonly doc = inject(DOCUMENT);
+  private readonly recentSectionRef = viewChild<ElementRef<HTMLElement>>('recentSection');
   private readonly sentinelRef = viewChild<ElementRef<HTMLElement>>('sentinel');
 
   private observer: IntersectionObserver | null = null;
@@ -123,13 +125,14 @@ export class HomePage implements OnInit, AfterViewInit, OnDestroy {
     if (!isPlatformBrowser(this.platformId)) {
       return;
     }
-    const target = document.getElementById('entradas-recientes');
+    const target = this.recentSectionRef()?.nativeElement;
     if (!target) {
       return;
     }
+    const view = this.doc.defaultView;
     const prefersReduced =
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      typeof view?.matchMedia === 'function' &&
+      view.matchMedia('(prefers-reduced-motion: reduce)').matches;
     target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
   }
 

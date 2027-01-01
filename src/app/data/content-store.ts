@@ -8,7 +8,6 @@ import type {
   FullPost,
   LegacyComment,
   PaginationMeta,
-  PostNavLink,
   PostSummary,
   SiteIndex,
   StaticPageContent,
@@ -105,21 +104,6 @@ export class ContentStore {
     } catch {
       return [];
     }
-  }
-
-  async getAdjacentPosts(originalPath: string): Promise<{ prev: PostNavLink | null; next: PostNavLink | null }> {
-    const posts = await this.ensurePostsIndex();
-    const idx = posts.findIndex((p) => p.originalPath === originalPath);
-    if (idx === -1) {
-      return { prev: null, next: null };
-    }
-    // `posts` is sorted newest-first, so idx + 1 is older (previous) and idx - 1 is newer (next).
-    const older = idx + 1 < posts.length ? posts[idx + 1] : null;
-    const newer = idx > 0 ? posts[idx - 1] : null;
-    return {
-      prev: older ? { title: older.title, originalPath: older.originalPath } : null,
-      next: newer ? { title: newer.title, originalPath: newer.originalPath } : null,
-    };
   }
 
   async loadFeedPage(pageNumber: number): Promise<FeedPostItem[]> {

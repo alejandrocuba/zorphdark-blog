@@ -9,13 +9,6 @@ import type {
   PostSummary,
   StaticPageContent,
 } from './data/content.model';
-import { HomePage } from './pages/home-page';
-import { PostPage } from './pages/post-page';
-import { StaticPage } from './pages/static-page';
-import { YearPage } from './pages/year-page';
-import { TagPage } from './pages/tag-page';
-import { ArchivePage } from './pages/archive-page';
-import { NotFoundPage } from './pages/not-found-page';
 
 export interface ResolvedPost {
   post: FullPost | null;
@@ -112,12 +105,42 @@ export const yearMatcher: UrlMatcher = (segments: UrlSegment[]) => {
 };
 
 export const routes: Routes = [
-  { path: '', component: HomePage, pathMatch: 'full', resolve: { initialPosts: homeFeedResolver } },
-  { path: 'archivo', component: ArchivePage },
-  { path: 'etiqueta/:tag', component: TagPage, resolve: { posts: tagPostsResolver } },
-  { matcher: staticHtmlMatcher, component: StaticPage, resolve: { page: staticPageResolver } },
-  { matcher: postHtmlMatcher, component: PostPage, resolve: { resolved: postResolver } },
-  { matcher: yearMatcher, component: YearPage, resolve: { posts: yearPostsResolver } },
-  { path: '404', component: NotFoundPage },
-  { path: '**', component: NotFoundPage },
+  {
+    path: '',
+    loadComponent: () => import('./pages/home-page').then((m) => m.HomePage),
+    pathMatch: 'full',
+    resolve: { initialPosts: homeFeedResolver },
+  },
+  {
+    path: 'archivo',
+    loadComponent: () => import('./pages/archive-page').then((m) => m.ArchivePage),
+  },
+  {
+    path: 'etiqueta/:tag',
+    loadComponent: () => import('./pages/tag-page').then((m) => m.TagPage),
+    resolve: { posts: tagPostsResolver },
+  },
+  {
+    matcher: staticHtmlMatcher,
+    loadComponent: () => import('./pages/static-page').then((m) => m.StaticPage),
+    resolve: { page: staticPageResolver },
+  },
+  {
+    matcher: postHtmlMatcher,
+    loadComponent: () => import('./pages/post-page').then((m) => m.PostPage),
+    resolve: { resolved: postResolver },
+  },
+  {
+    matcher: yearMatcher,
+    loadComponent: () => import('./pages/year-page').then((m) => m.YearPage),
+    resolve: { posts: yearPostsResolver },
+  },
+  {
+    path: '404',
+    loadComponent: () => import('./pages/not-found-page').then((m) => m.NotFoundPage),
+  },
+  {
+    path: '**',
+    loadComponent: () => import('./pages/not-found-page').then((m) => m.NotFoundPage),
+  },
 ];

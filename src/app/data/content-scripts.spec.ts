@@ -130,4 +130,10 @@ describe('build-content.mjs helpers', () => {
       titleHtml: '<em>OK</em>',
     });
   });
+
+  it('keeps Markdown conversion active when body starts with an inline tag', () => {
+    const html = markdownToHtml('*Hola* mundo\n\n**Segunda** línea', false);
+    expect(html).toContain('<p><em>Hola</em> mundo</p>');
+    expect(html).toContain('<p><strong>Segunda</strong> línea</p>');
+  });
 });
