@@ -82,4 +82,23 @@ test.describe('ZorphDark user journeys & technical SEO', () => {
     expect(llms.status()).toBe(200);
     expect(await llms.text()).toContain('# ZorphDark');
   });
+
+  test('Pagefind search dialog loads and returns results under production CSP', async ({ page }) => {
+    const cspErrors: string[] = [];
+    page.on('console', (msg) => {
+      if (msg.type() === 'error' && /content security policy|wasm/i.test(msg.text())) {
+        cspErrors.push(msg.text());
+      }
+    });
+
+    const resp = await page.goto('/');
+    expect(resp?.headers()['content-security-policy']).toContain("'wasm-unsafe-eval'");
+
+    await page.getByRole('button', { name: /Buscar/i }).click();
+    const input = page.locator('#zd-search-input');
+    await expect(input).toBeVisible();
+    await input.fill('ciencia');
+    await expect(page.locator('dialog ul li a').first()).toBeVisible({ timeout: 10000 });
+    expect(cspErrors).toEqual([]);
+  });
 });

@@ -10,8 +10,8 @@ describe('YearPage', () => {
   it('renders year heading, post links, and adjacent year navigation', async () => {
     ensureTestBed();
     const paramMap$ = new BehaviorSubject(convertToParamMap({ year: '2025' }));
-    const mockStore = {
-      getPostsByYear: () => [
+    const data$ = new BehaviorSubject({
+      posts: [
         {
           title: 'Entrada 2025',
           slug: 'entrada-2025',
@@ -25,6 +25,8 @@ describe('YearPage', () => {
           wordCount: 55,
         },
       ],
+    });
+    const mockStore = {
       getAdjacentYears: () => ({ prev: 2024, next: 2026 }),
     };
 
@@ -32,7 +34,10 @@ describe('YearPage', () => {
       imports: [YearPage],
       providers: [
         provideRouter([]),
-        { provide: ActivatedRoute, useValue: { paramMap: paramMap$.asObservable() } },
+        {
+          provide: ActivatedRoute,
+          useValue: { paramMap: paramMap$.asObservable(), data: data$.asObservable() },
+        },
         { provide: ContentStore, useValue: mockStore },
       ],
     }).compileComponents();
