@@ -4,7 +4,7 @@ import { SiteHeader } from './layout/header';
 import { SiteFooter } from './layout/footer';
 
 @Component({
-  selector: 'zd-root',
+  selector: 'zorphdark-root',
   standalone: true,
   imports: [RouterOutlet, SiteHeader, SiteFooter],
   changeDetection: ChangeDetectionStrategy.OnPush,

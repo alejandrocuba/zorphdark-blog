@@ -3,7 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#071017" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        background-color: #071017;
+        color: #e6edf3;
+        color-scheme: dark;
+      }
+    </style>
     <title>ZorphDark — ...liberando ideas posteriores a esta década</title>
     <meta name="description" content="...liberando ideas posteriores a esta década. Microensayos, ciencia ficción, tecnología y reflexiones por Alejandro Cuba Ruiz." />
     <base href="/" />
@@ -15,6 +25,7 @@
 
     <link rel="preload" as="font" type="font/woff2" href="/fonts/hanken-grotesk-latin-normal-400.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-serif-latin-normal-400.woff2" crossorigin />
+    <link rel="stylesheet" href="/src/styles/global.css" />
 
     <!-- Google Analytics 4 (async, non-blocking) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-327630778"></script>
@@ -28,7 +39,7 @@
     </script>
   </head>
   <body>
-    <zd-root></zd-root>
+    <zorphdark-root></zorphdark-root>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
