@@ -1,0 +1,7 @@
+# macOS metadata
+.DS_Store
+**/.DS_Store
+
+# Private Blogger Takeout exports (personal email, IDs, follower list)
+archive/Blogger/Blogs/ZorphDark/settings.csv
+archive/Blogger/Blogs/ZorphDark/followers.csv

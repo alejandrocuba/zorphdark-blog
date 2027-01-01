@@ -1,0 +1,1471 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+  <head>
+    <meta content='width=device-width, initial-scale=1' name='viewport'/>
+    <b:include data='blog' name='all-head-content'/>
+
+    <b:if cond='data:view.isSingleItem'>
+      <title><data:blog.pageName/> | <data:blog.title/></title>
+    <b:elseif cond='data:view.isHomepage'/>
+      <b:if cond='data:blog.description != &quot;&quot;'>
+        <title><data:blog.title/> - <data:blog.description/></title>
+      <b:else/>
+        <title><data:blog.title/></title>
+      </b:if>
+    <b:else/>
+      <title><data:blog.pageTitle/></title>
+    </b:if>
+
+    <link href='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgDSrrl7KIyQP4R8wC1c6sTP4W7DHQEY768zb0PzrTRN-ipQm-Vs1Te9Ka801c-gmDCAhxSEsIZxE36Nfx5dbxfoh4-OGHp7ZKoISVYzNvNKwHSRUT_jAdansop9EgRYrP-Zk3l81TSV_w/s512-no/' rel='shortcut icon' type='image/png'/>
+    <link color='#000000' href='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgDSrrl7KIyQP4R8wC1c6sTP4W7DHQEY768zb0PzrTRN-ipQm-Vs1Te9Ka801c-gmDCAhxSEsIZxE36Nfx5dbxfoh4-OGHp7ZKoISVYzNvNKwHSRUT_jAdansop9EgRYrP-Zk3l81TSV_w/s512-no/' rel='mask-icon'/>
+    <link href='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgDSrrl7KIyQP4R8wC1c6sTP4W7DHQEY768zb0PzrTRN-ipQm-Vs1Te9Ka801c-gmDCAhxSEsIZxE36Nfx5dbxfoh4-OGHp7ZKoISVYzNvNKwHSRUT_jAdansop9EgRYrP-Zk3l81TSV_w/s512-no/' rel='apple-touch-icon'/>
+
+    <meta content='ZorphDark' name='author'/>
+    <meta content='ZorphDark' property='og:site_name'/>
+    <b:if cond='!data:view.isSingleItem'>
+      <meta content='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgDSrrl7KIyQP4R8wC1c6sTP4W7DHQEY768zb0PzrTRN-ipQm-Vs1Te9Ka801c-gmDCAhxSEsIZxE36Nfx5dbxfoh4-OGHp7ZKoISVYzNvNKwHSRUT_jAdansop9EgRYrP-Zk3l81TSV_w/s512-no/' property='og:image'/>
+    </b:if>
+
+    <b:skin><![CDATA[/* 
+- Blogger Template Style
+- Name:      ZorphDark
+- Author:    ZorphDark
+- URL:       zorphdark.com
+- Theme Creation Date:      17 August 2010
+- Based on: TicTac (Blueberry)
+*/
+
+/* Variable definitions
+   ====================
+   <Variable name="textcolor" description="Text Color" type="color" default="#CCC" value="#CCCCCC">
+   <Variable name="pagetitlecolor" description="Page Header Color" type="color" default="#FFF" value="#FFFFFF">
+   <Variable name="datecolor" description="Date Header Color" type="color" default="#666" value="#666666">
+   <Variable name="titlecolor" description="Post Title Color" type="color" default="#FFF" value="#FFFFFF">
+   <Variable name="footercolor" description="Post Footer Color" type="color" default="#B3B3B3" value="#B3B3B3">
+   <Variable name="sidebartextcolor" description="Sidebar Text Color" type="color" default="#999" value="#999999">
+   <Variable name="sidebarcolor" description="Sidebar Title Color" type="color" default="#666" value="#666666">
+   <Variable name="linkcolor" description="Link Color" type="color" default="#47a347" value="#47a347">
+   <Variable name="visitedlinkcolor" description="Visited Link Color" type="color" default="#4E854E" value="#4E854E">
+   <Variable name="bodyfont" description="Text Font" type="font" default="normal normal 100% Verdana, sans-serif" value="normal normal 100% Verdana, sans-serif">
+   <Variable name="pagetitlefont" description="Page Header Font" type="font" default="normal normal 100% Lucida Grande, Trebuchet MS" value="normal normal 100% Lucida Grande, Trebuchet MS">
+   <Variable name="titlefont" description="Post Title Font" type="font" default="normal bold 130% Lucida Grande, Trebuchet MS" value="normal bold 130% Lucida Grande, Trebuchet MS">
+   <Variable name="sidebarheaderfont" description="Sidebar Title Font" type="font" default="normal bold 130% Lucida Grande, Trebuchet MS" value="normal bold 130% Lucida Grande, Trebuchet MS">
+   <Variable name="startSide" description="Start side in blog language" type="automatic" default="left">
+   <Variable name="endSide" description="End side in blog language" type="automatic" default="right">
+*/
+
+/* ---( page defaults )--- */
+body {
+margin: 0;
+padding: 0;
+font-size: medium;
+text-align: center;
+color: #BBB;
+background: #000 url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhARr_hSVs9P9QBBR9x6P_G96fj_JUDL6LrtX91svG2MKHCEBzUPiwgfoR53nHVXx2OpyzSvnlBmxU2W414Ec7OgbzGEPn6h0L1X3D_dCuvqw3o0sCOLr3CdPmZhWdo3nzCsMAfyizTCNs/) repeat-y center top;
+}
+blockquote {
+margin-top: 0;
+margin-right: 0;
+margin-bottom: 0;
+margin-left: 30px;
+padding-top: 10px;
+padding-right: 0;
+padding-bottom: 0;
+padding-left: 20px;
+font-size: 88%;
+font-style: italic;
+line-height: 1.5em;
+color: #999;
+background: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgFpACzJh71TOcX5d2A0S2hHdaOGn2riRIDNN1EYaH_eg3xQ9xXoAAELS67-GSXFibFI-8isR3PG501Fp_X5M0noHfaH1onBE3eaW3YzUnf9pwJxNffkWO8ApIAhQJLjskaW4Oe3bs-kUs/) no-repeat top left;
+}
+blockquote p { margin-top: 0; }
+abbr, acronym {
+cursor: help;
+font-style: normal;
+border-bottom: 1px dashed;
+}
+hr { display: none; }
+img { border: none; max-width: 100%; height: auto; }
+/* unordered list style */
+ul {
+list-style: none;
+margin-left: 0px;
+padding: 0;
+}
+li {
+list-style: none;
+padding-left: 20px;
+margin-bottom: 3px;
+background: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgJEEJ4atBg4in-eG6As7kYiKSFOEAFZ1HyKoJ8dGJR5gEzfFCGIWaH5gbIUC6wCiPdzOjT-YSsFXbClh9wC0Edt87UXaCOY12W6OOYtQczrYQYQTOC_8Vc1lw4_jlbecyIjT6KFiofXeA/) no-repeat left 6px;
+}
+ol li {
+list-style:decimal;
+padding-left:6px;
+background:none;
+}
+figure {
+margin-bottom:2em;
+}
+figcaption {
+line-height:1.5em;
+font-style:italic;
+font-size:medium;
+color:#777;
+}
+/* links */
+a { color: #999; text-decoration: none; outline:none; }
+a:hover { color: #FFF; text-decoration: underline; }
+a:active { color: #FFF; text-decoration: none; }
+/* ---( layout structure )---*/
+#outer-wrapper {
+width: 781px;
+margin: 0px auto 1em;
+text-align: left;
+font: normal normal 100% Verdana, sans-serif;
+background: #000;
+}
+#content-wrapper {
+margin-left: 30px;
+width: 751px;
+}
+#main {
+float: left;
+width: 710px;
+margin-top: 20px;
+margin-right: 0;
+margin-bottom: 0;
+margin-left: 0;
+padding-top: 0;
+padding-right: 0;
+padding-bottom: 0;
+padding-left:0;
+font-size:159%;
+line-height: 1.5em;
+word-wrap: break-word;
+overflow: hidden;
+}
+#sidebar {
+position:relative;
+float:right;
+width: 232px;
+font-size: 85%;
+line-height: 1.4em;
+word-wrap: break-word;
+overflow: hidden;
+}
+/* ---( header and site name )--- */
+#header-wrapper {
+margin-left: 0;
+padding: 0;
+font: normal 100% Verdana, sans-serif;
+}
+#header {
+height:160px;
+margin: 0;
+padding-top:0;
+padding-right: 11px;
+padding-bottom:0;
+padding-left: 20px;
+color: #FFF;
+background: #090909 url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi-bTQu0jyfqFKG4e_FraT1jQ3Gr7_A8ox1TkrtDn-oNHqi8l059tx-H5ZRbR-JzQ6VWdLo4EjKzeVNEsBte7ZJuAP-90u-b7T__UIgqgnSEiiwJspG0plmtmXdkbWfJIovb_DFEQeW1rk/s781/header.png) no-repeat center 30px;
+}
+#header h1 {
+color:#e6e6e6;
+font-size: 250%;
+font-weight:normal;
+text-shadow: #333 2px 2px 2px;
+margin-top: 18px;
+padding-top:3px
+}
+#header h1 span { font-size:125%; }
+
+#header h1 a {
+text-decoration: none;
+color:#e6e6e6;
+}
+#header .descriptionwrapper {
+float:right;
+position:relative;
+color:#808080;
+}
+/* ---( navigation menu )--- */
+#menu { margin-left:222px; }
+#menu ul {
+position:relative;
+top:19px;
+margin:0;
+padding:0;
+font-size:135%;
+text-align:center;
+line-height:70px;
+}
+#menu li {
+display:inline-block;
+height:65px;
+width:auto;
+background:#000;
+padding: 0 15px;
+margin:0 -8px 0 0;
+cursor:pointer;
+min-width: 90px;
+text-align: left;
+}
+#menu li a { color:#ccc; }
+#menu li a:hover, menu li a:active { color:#fff; }
+#menu li.active a { color:#fff; }
+
+#menu li .info {
+display:block;
+position:relative;
+top:13px;
+left: 8px;
+text-align: left;
+color:#8b8b8b;
+font-size:55%;
+line-height:0;
+font-variant:small-caps;
+}
+
+#menu li:hover {
+    background: rgb(51,51,51);
+    background: linear-gradient(180deg, rgb(51 51 51 / 65%) 0%, rgba(0,0,0,1) 100%);
+}
+
+.status-msg-body {
+text-align: left;
+position: static;
+margin-bottom: 1em;
+}
+
+/* ---( main column )--- */
+h2.date-header {
+margin-top: 0;
+padding-left: 14px;
+font-size: 90%;
+color: #999999;
+}
+.date-outer + .date-outer { margin-top:1.5em; }
+
+.post h3 {
+margin-top: 0;
+font: normal bold 115% Verdana, sans-serif;
+color: #FFF;
+}
+.post h3 a {
+color: #FFF;
+text-decoration: none;
+}
+
+.post {
+margin:0;
+margin-bottom:1.5em;
+padding-top: 1em;
+padding-right: 1.5em;
+padding-bottom: 2.5em;
+padding-left: 14px;
+border-bottom: 2px solid #181818;
+}
+.post-body a:link { color: #47a347; }
+.post-body a:visited { color: #4E854E; }
+.post-body a:hover, .post a:active { color: #74D774; }
+
+.post-footer {
+margin: 0;
+padding-top: 0;
+padding-right: 0;
+padding-bottom: 0;
+padding-left: 1em;
+font-size: 75%;
+color: #666;
+}
+.post-footer a:link{ color:#666; }
+.post-footer abbr { border:none; }
+.post-labels a:link { color:#999; }
+.post-labels a:hover { color:#FFF; }
+
+.post-comment-link { white-space: nowrap; }
+
+.social { margin-top:1em;}
+
+.cite-author {
+text-align: right;
+color:#808080;
+font-size:88%;
+margin-bottom:1em;
+}
+.cite-author a:link { color:#ccc; }
+
+code{color:#FFFFFF; font-family:monospace; font-size:small; font-weight:bold; letter-spacing:0.2ex;}
+
+.post img {
+display: block;
+margin: 0 auto 1em;
+padding: 6px;
+border-top: 1px solid #444;
+border-left: 1px solid #444;
+border-bottom: 1px solid #222;
+border-right: 1px solid #222;
+box-sizing: border-box;
+}
+div.other-links {
+clear:none;
+display: inline;
+padding: 0;
+margin: 0;
+margin-right: 4px;
+}
+.blog-feeds {
+display:none;
+}
+
+#blog-pager {
+text-align: center;
+font-size: 80%;
+margin: 0 0 2em;
+padding: 0;
+}
+#blog-pager a:link { color:#999; }
+#blog-pager a:hover { color:#777; }
+#blog-pager-newer-link {
+float: left;
+}
+#blog-pager-older-link {
+float: right;
+margin-right:1em;
+}
+
+/* comment styles */
+#comments {
+padding: 10px 10px 0px 10px;
+font-size: 85%;
+line-height: 1.5em;
+color: #999;
+background: #000;
+}
+#comments h4 {
+margin-top: 0px;
+margin-right: 0;
+margin-bottom: 2em;
+margin-left: 0;
+padding-top: 0px;
+padding-right: 0;
+padding-bottom: 0;
+padding-left: 40px;
+font-family: Verdana, sans-serif;
+font-size: 130%;
+color: #666;
+height: 29px !important;
+}
+#comments ul {
+margin-left: 0;
+}
+#comments li {
+background: none;
+padding-left: 0;
+}
+.comment-body {
+padding-top: 0;
+padding-right: 10px;
+padding-bottom: 0;
+padding-left: 25px;
+}
+.comment-body p {
+margin: 0;
+}
+.comment-body a {
+color: #BBB;
+}
+.comment-author {
+margin-top: 4px;
+margin-right: 0;
+margin-bottom: 0;
+margin-left: 0;
+padding:0 10px 0 13px;
+color: #FFF;
+}
+.comment-author a { color:#FFF }
+
+.comment-footer {
+margin:0 0 2em 0;
+padding: 0 0 0 26px;
+font-size:smaller;
+}
+.comment-timestamp a { color:#666 }
+
+.deleted-comment {
+font-style:italic;
+color:#666;
+}
+/* ---( sidebar )--- */
+.sidebar h2 {
+margin-top: 0;
+margin-right: 0;
+margin-bottom: 0;
+margin-left: 0;
+padding-top: 10px;
+padding-right: 0;
+padding-bottom: 0;
+padding-left: 0;
+font: normal bold 120% Verdana,sans-serif;
+color: #FFF;
+height: 32px !important;
+}
+.sidebar .widget {
+margin: 0 0 1.5em 0;
+padding-top: 0;
+padding-right: 0;
+padding-bottom: 10px;
+padding-left: 14px;
+color:#999;
+background: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgYANrX8C-dqk_yQZ1vJ0tPJW3tgzlFeq9TTqKl4BP3_6oacFb7IuyB7XNKBHjs_hO1XfVYM8McER5wF_jF9748ZB0TZ-RSLBQZhSEaL9cXgalpEtYoaUtQy2MsAtYKRPI3zOMwxoZaQM8/) repeat-y left;
+}
+.sidebar a:link { color:#CCC; }
+.sidebar a:hover { color:#FFF; }
+.sidebar a:visited { color:#666; }
+
+#CustomSearch1 {
+background:none;
+margin:0
+}
+#CustomSearch1 h2 {
+font-size:90%;
+font-weight:normal;
+}
+#CustomSearch1 .gsc-branding { display:none; }
+#CustomSearch1 input.gsc-search-button { display:none; }
+#CustomSearch1 input.gsc-input {
+width:160px;
+background:#E6E6E6;
+border:2px solid #666666;
+font-weight:bold;
+}
+
+#ArchiveList .post-count-link { color:#999; }
+
+/* ---( footer )--- */
+.clear {
+clear: both;
+}
+#footer-wrapper {
+margin-left: 20px;
+}
+#footer {
+background:url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi31erRGFoc88PalQSNeC87VF54T_11g-qdNRQgcM5iQlgHQfLRTw3p4GcmGKpoNtsuL7rd0nJOjX_-4MOaVxrB5niROPJGtGBBmHmQvKwXawAprVxOtPl1ev_k5cs5Qlc0ujmHrxTXK6M/) no-repeat left;
+font-size:80%;
+}
+#footer .widget-content {
+display:inline-block;
+color:#b3b3b3;
+margin-left:136px;
+text-align:center;
+}
+/** Page structure tweaks for layout editor wireframe */
+body#layout #outer-wrapper,
+body#layout #main,
+body#layout #sidebar {
+padding-top: 0;
+margin-top: 0;
+}
+body#layout #outer-wrapper,
+body#layout #content-wrapper {
+width: 740px;
+}
+body#layout #sidebar {
+margin-right: 0;
+margin-bottom: 1em;
+}
+body#layout #header,
+body#layout #footer,
+body#layout #main {
+padding: 0;
+}
+body#layout #content-wrapper {
+margin: 0px;
+}
+
+/* ---( Mobile-First Responsive Overrides for Googlebot Smartphone )--- */
+@media screen and (max-width: 800px) {
+  body { background-image: none; }
+  #outer-wrapper, #content-wrapper, #main, #sidebar, #header-wrapper, #footer-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    float: none !important;
+    box-sizing: border-box;
+  }
+  #content-wrapper { padding: 0 12px; }
+  #header {
+    height: auto;
+    min-height: 120px;
+    padding: 12px;
+    background-size: contain;
+  }
+  #header .descriptionwrapper { float: none; }
+  #menu { margin-left: 0; }
+  #menu ul { top: 0; line-height: 44px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+  #menu li { height: auto; min-width: auto; margin: 0; padding: 4px 10px; }
+  #menu li .info { display: none; }
+  .post { padding-left: 4px; padding-right: 4px; }
+  #footer .widget-content { margin-left: 0; width: 100%; }
+}
+]]></b:skin>
+
+<script async='async' src='https://www.googletagmanager.com/gtag/js?id=G-VMTSEVWSW5'/>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag(&#39;js&#39;, new Date());
+
+  gtag(&#39;config&#39;, &#39;G-VMTSEVWSW5&#39;);
+</script>
+
+</head>
+
+
+<body>
+  <div id='outer-wrapper'><div id='wrap2'>
+
+    <!-- skip links for text browsers -->
+    <span id='skiplinks' style='display:none;'>
+      <a href='#main'>skip to main </a> |
+      <a href='#sidebar'>skip to sidebar</a>
+    </span>
+
+    <div id='header-wrapper'>
+      <b:section class='header' id='header' maxwidgets='1' showaddelement='no'>
+        <b:widget id='Header1' locked='true' title='ZorphDark (cabecera)' type='Header' version='1'>
+          <b:widget-settings>
+            <b:widget-setting name='displayUrl'/>
+            <b:widget-setting name='displayHeight'>0</b:widget-setting>
+            <b:widget-setting name='sectionWidth'>-1</b:widget-setting>
+            <b:widget-setting name='useImage'>false</b:widget-setting>
+            <b:widget-setting name='shrinkToFit'>false</b:widget-setting>
+            <b:widget-setting name='imagePlacement'>BEHIND</b:widget-setting>
+            <b:widget-setting name='displayWidth'>0</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+
+  <b:if cond='data:useImage'>
+    <b:if cond='data:imagePlacement == &quot;REPLACE&quot;'>
+      <!--Show just the image, no text-->
+      <div id='header-inner'>
+        <a expr:href='data:blog.homepageUrl' style='display: block'>
+          <img expr:alt='data:title' expr:height='data:height' expr:id='data:widget.instanceId + &quot;_headerimg&quot;' expr:src='data:sourceUrl' expr:width='data:width' style='display: block'/>
+        </a>
+      </div>
+    <b:else/>
+      <!--
+      Show image as background to text. You can't really calculate the width
+      reliably in JS because margins are not taken into account by any of
+      clientWidth, offsetWidth or scrollWidth, so we don't force a minimum
+      width if the user is using shrink to fit.
+      This results in a margin-width's worth of pixels being cropped. If the
+      user is not using shrink to fit then we expand the header.
+      -->
+      <div expr:style='&quot;background-image: url(\&quot;&quot; + data:sourceUrl + &quot;\&quot;); &quot;                      + &quot;background-position: &quot;                      + data:backgroundPositionStyleStr + &quot;; &quot;                      + data:widthStyleStr                      + &quot;min-height: &quot; + data:height + &quot;px;&quot;                      + &quot;_height: &quot; + data:height + &quot;px;&quot;                      + &quot;background-repeat: no-repeat; &quot;' id='header-inner'>
+        <b:include name='description'/>
+        <div class='titlewrapper' style='background: transparent'>
+          <h1 class='title' style='background: transparent; border-width: 0px'>
+            ZorphDark
+          </h1>
+        </div>
+      </div>
+    </b:if>
+  <b:else/>
+    <!--No header image -->
+    <div id='header-inner'>
+	  <b:include name='description'/>
+      <div class='titlewrapper'>
+        <h1 class='title'>
+          <a expr:href='data:blog.homepageUrl'>ZorphDark</a>
+        </h1>
+      </div>
+      <div id='menu'>
+		<ul>
+		  <li id='book'><span class='info'>libro </span><a href='https://www.zorphdark.com/p/publicaciones.html' target='_blank'>La isla del tiempo</a></li>
+		  <li id='instagram'><span class='info'>fotos </span><a href='https://www.instagram.com/alejandrocubaruiz/' target='_blank'>Fotoblog</a></li>
+		  <li id='contacto'><span class='info'>contacta </span><a href='https://zorphdark.com/p/me.html'>#me</a></li>
+		</ul>
+	  </div>
+    </div>
+  </b:if>
+</b:includable>
+          <b:includable id='description'>
+  <div class='descriptionwrapper'>
+    <p class='description'><span><data:description/></span></p>
+  </div>
+</b:includable>
+          <b:includable id='shrinkToFitStyle'>
+  <style type='text/css'>
+    .header-widget-img-shrink-to-fit {
+      max-width: 100%;
+      height: auto;
+      object-fit: scale-down;
+    }
+  </style>
+</b:includable>
+          <b:includable id='title'>
+  <b:if cond='data:blog.url == data:blog.homepageUrl'>
+    ZorphDark
+  <b:else/>
+    <a expr:href='data:blog.homepageUrl'>ZorphDark</a>
+  </b:if>
+</b:includable>
+        </b:widget>
+      </b:section>
+    </div>
+ 
+    <div id='content-wrapper'>
+
+      <div id='crosscol-wrapper' style='text-align:center'>
+        <b:section class='crosscol' id='crosscol' showaddelement='no'/>
+      </div>
+
+      <div id='main-wrapper'>
+        <b:section class='main' id='main' showaddelement='no'>
+          <b:widget id='Blog1' locked='true' title='Entradas del blog' type='Blog' version='1'>
+            <b:widget-settings>
+              <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+              <b:widget-setting name='commentLabel'>notas</b:widget-setting>
+              <b:widget-setting name='showShareButtons'>false</b:widget-setting>
+              <b:widget-setting name='authorLabel'>Posted by</b:widget-setting>
+              <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+              <b:widget-setting name='showAuthor'>false</b:widget-setting>
+              <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
+              <b:widget-setting name='timestampLabel'>Liberado el</b:widget-setting>
+              <b:widget-setting name='reactionsLabel'/>
+              <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
+              <b:widget-setting name='style.layout'>300x250</b:widget-setting>
+              <b:widget-setting name='showLabels'>true</b:widget-setting>
+              <b:widget-setting name='showLocation'>false</b:widget-setting>
+              <b:widget-setting name='postLabelsLabel'>Σ</b:widget-setting>
+              <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+              <b:widget-setting name='postsPerAd'>1</b:widget-setting>
+              <b:widget-setting name='showBacklinks'>false</b:widget-setting>
+              <b:widget-setting name='showInlineAds'>false</b:widget-setting>
+              <b:widget-setting name='backlinksLabel'/>
+              <b:widget-setting name='showReactions'>false</b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main' var='top'>
+  <!-- posts -->
+  <div class='blog-posts hfeed'>
+
+    <b:include data='top' name='status-message'/>
+
+    <data:defaultAdStart/>
+    <b:loop values='data:posts' var='post'>
+      <b:if cond='data:post.isDateStart'>
+        <b:if cond='data:post.isFirstPost == &quot;false&quot;'>
+          &lt;/div&gt;&lt;/div&gt;
+        </b:if>
+      </b:if>
+      <b:if cond='data:post.isDateStart'>
+        &lt;div class=&quot;date-outer&quot;&gt;
+      </b:if>
+      <b:if cond='data:post.dateHeader'>
+        <h2 class='date-header'><span><data:post.dateHeader/></span></h2>
+      </b:if>
+      <b:if cond='data:post.isDateStart'>
+        &lt;div class=&quot;date-posts&quot;&gt;
+      </b:if>
+      <div class='post-outer'>
+      <b:include data='post' name='post'/>
+      <b:if cond='data:blog.pageType == &quot;static_page&quot;'>
+        <b:include data='post' name='comments'/>
+      </b:if>
+      <b:if cond='data:blog.pageType == &quot;item&quot;'>
+        <b:include data='post' name='comments'/>
+      </b:if>
+      </div>
+      <b:if cond='data:post.includeAd'>
+        <b:if cond='data:post.isFirstPost'>
+          <data:defaultAdEnd/>
+        <b:else/>
+          <data:adEnd/>
+        </b:if>
+        <div class='inline-ad'>
+          <data:adCode/>
+        </div>
+        <data:adStart/>
+      </b:if>
+      <b:if cond='data:post.trackLatency'>
+        <data:post.latencyJs/>
+      </b:if>
+    </b:loop>
+    <b:if cond='data:numPosts != 0'>
+      &lt;/div&gt;&lt;/div&gt;
+    </b:if>
+    <data:adEnd/>
+  </div>
+
+  <!-- navigation -->
+  <b:include name='nextprev'/>
+
+  <!-- feed links -->
+  <b:include name='feedLinks'/>
+  
+  <b:if cond='data:top.showStars'>
+    <script src='https://www.google.com/jsapi' type='text/javascript'/>
+    <script type='text/javascript'>
+      google.load(&quot;annotations&quot;, &quot;1&quot;, {&quot;locale&quot;: &quot;<data:top.languageCode/>&quot;});
+      function initialize() {
+        google.annotations.setApplicationId(<data:top.blogspotReviews/>);
+        google.annotations.createAll();
+        google.annotations.fetch();
+      }
+      google.setOnLoadCallback(initialize);
+    </script>
+  </b:if>
+</b:includable>
+            <b:includable id='backlinkDeleteIcon' var='backlink'>
+  <span expr:class='&quot;item-control &quot; + data:backlink.adminClass'>
+    <a expr:href='data:backlink.deleteUrl' expr:title='data:top.deleteBacklinkMsg'>
+      <img src='https://www.blogger.com/img/icon_delete13.gif'/>
+    </a>
+  </span>
+</b:includable>
+            <b:includable id='backlinks' var='post'/>
+            <b:includable id='comment-form' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <b:if cond='data:mobile'>
+      <h4 id='comment-post-message'>
+        <a expr:id='data:widget.instanceId + &quot;_comment-editor-toggle-link&quot;' href='javascript:void(0)'><data:postCommentMsg/></a></h4>
+      <p><data:blogCommentMessage/></p>
+      <data:blogTeamBlogMessage/>
+      <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+      <iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' frameborder='0' height='410' id='comment-editor' name='comment-editor' src='' style='display: none' width='100%'/>
+    <b:else/>
+      <h4 id='comment-post-message'><data:postCommentMsg/></h4>
+      <p><data:blogCommentMessage/></p>
+      <data:blogTeamBlogMessage/>
+      <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+      <iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' frameborder='0' height='410' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    </b:if>
+    <data:post.friendConnectJs/>
+    <data:post.cmtfpIframe/>
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup' style='width:100px;height:20px;'>
+        <iframe allowtransparency='true' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;, &#39;<data:post.communityId/>&#39;);
+    </script>
+  </div>
+</b:includable>
+            <b:includable id='commentDeleteIcon' var='comment'>
+  <span expr:class='&quot;item-control &quot; + data:comment.adminClass'>
+    <a expr:href='data:comment.deleteUrl' expr:title='data:top.deleteCommentMsg'>
+      <img src='https://www.blogger.com/img/icon_delete13.gif'/>
+    </a>
+  </span>
+</b:includable>
+            <b:includable id='comment_count_picker' var='post'>
+  <a class='comment-link' expr:href='data:post.addCommentUrl' expr:onclick='data:post.addCommentOnclick'>
+    <data:post.commentLabelFull/>:
+  </a>
+</b:includable>
+            <b:includable id='comment_picker' var='post'>
+  <b:if cond='data:post.showThreadedComments'>
+    <b:include data='post' name='threaded_comments'/>
+  <b:else/>
+    <b:include data='post' name='comments'/>
+  </b:if>
+</b:includable>
+            <b:includable id='comments' var='post'>
+  <div class='comments' id='comments'>
+    <a name='comments'/>
+    <b:if cond='data:post.allowComments'>
+      <h4>
+        <b:if cond='data:post.numComments == 1'>
+          1 <data:commentLabel/>:
+        <b:else/>
+          <data:post.numComments/> <data:commentLabelPlural/>:
+        </b:if>
+      </h4>
+
+      <b:if cond='data:post.commentPagingRequired'>
+        <span class='paging-control-container'>
+          <a expr:class='data:post.oldLinkClass' expr:href='data:post.oldestLinkUrl'><data:post.oldestLinkText/></a>
+          &#160;
+          <a expr:class='data:post.oldLinkClass' expr:href='data:post.olderLinkUrl'><data:post.olderLinkText/></a>
+          &#160;
+          <data:post.commentRangeText/>
+          &#160;
+          <a expr:class='data:post.newLinkClass' expr:href='data:post.newerLinkUrl'><data:post.newerLinkText/></a>
+          &#160;
+          <a expr:class='data:post.newLinkClass' expr:href='data:post.newestLinkUrl'><data:post.newestLinkText/></a>
+        </span>
+      </b:if>
+
+      <dl expr:class='data:post.avatarIndentClass' id='comments-block'>
+        <b:loop values='data:post.comments' var='comment'>
+          <dt expr:class='&quot;comment-author &quot; + data:comment.authorClass' expr:id='data:comment.anchorName'>
+            <b:if cond='data:comment.favicon'>
+              <img expr:src='data:comment.favicon' height='16px' style='margin-bottom:-2px;' width='16px'/>
+            </b:if>
+            <a expr:name='data:comment.anchorName'/>
+            <b:if cond='data:blog.enabledCommentProfileImages'>
+              <data:comment.authorAvatarImage/>
+            </b:if>
+            <b:if cond='data:comment.authorUrl'>
+              <a expr:href='data:comment.authorUrl' rel='nofollow'><data:comment.author/></a>
+            <b:else/>
+              <data:comment.author/>
+            </b:if>
+            <data:commentPostedByMsg/>
+          </dt>
+          <dd class='comment-body'>
+            <b:if cond='data:comment.isDeleted'>
+              <span class='deleted-comment'><data:comment.body/></span>
+            <b:else/>
+              <p><data:comment.body/></p>
+            </b:if>
+          </dd>
+          <dd class='comment-footer'>
+            <span class='comment-timestamp'>
+              <a expr:href='data:comment.url' title='comment permalink'>
+                <data:comment.timestamp/>
+              </a>
+              <b:include data='comment' name='commentDeleteIcon'/>
+            </span>
+          </dd>
+        </b:loop>
+      </dl>
+
+      <b:if cond='data:post.commentPagingRequired'>
+        <span class='paging-control-container'>
+          <a expr:class='data:post.oldLinkClass' expr:href='data:post.oldestLinkUrl'>
+            <data:post.oldestLinkText/>
+          </a>
+          <a expr:class='data:post.oldLinkClass' expr:href='data:post.olderLinkUrl'>
+            <data:post.olderLinkText/>
+          </a>
+          &#160;
+          <data:post.commentRangeText/>
+          &#160;
+          <a expr:class='data:post.newLinkClass' expr:href='data:post.newerLinkUrl'>
+            <data:post.newerLinkText/>
+          </a>
+          <a expr:class='data:post.newLinkClass' expr:href='data:post.newestLinkUrl'>
+            <data:post.newestLinkText/>
+          </a>
+        </span>
+      </b:if>
+
+      <p class='comment-footer'>
+        <b:if cond='data:post.embedCommentForm'>
+          <b:if cond='data:post.allowNewComments'>
+            <b:include data='post' name='comment-form'/>
+          <b:else/>
+            <data:post.noNewCommentsText/>
+          </b:if>
+        <b:else/>
+          <b:if cond='data:post.allowComments'>
+            <a expr:href='data:post.addCommentUrl' expr:onclick='data:post.addCommentOnclick'><data:postCommentMsg/></a>
+          </b:if>
+        </b:if>
+
+      </p>
+    </b:if>
+
+    <div id='backlinks-container'>
+    <div expr:id='data:widget.instanceId + &quot;_backlinks-container&quot;'>
+       <b:if cond='data:post.showBacklinks'>
+         <b:include data='post' name='backlinks'/>
+       </b:if>
+    </div>
+    </div>
+  </div>
+</b:includable>
+            <b:includable id='feedLinks'>
+  <b:if cond='data:blog.pageType != &quot;item&quot;'> <!-- Blog feed links -->
+    <b:if cond='data:feedLinks'>
+      <div class='blog-feeds'>
+        <b:include data='feedLinks' name='feedLinksBody'/>
+      </div>
+    </b:if>
+
+  <b:else/> <!--Post feed links -->
+    <div class='post-feeds'>
+      <b:loop values='data:posts' var='post'>
+        <b:include cond='data:post.allowComments and data:post.feedLinks' data='post.feedLinks' name='feedLinksBody'/>
+      </b:loop>
+    </div>
+  </b:if>
+</b:includable>
+            <b:includable id='feedLinksBody' var='links'>
+  <div class='feed-links'>
+  <img src='https://img1.blogblog.com/img/icon_feed12.png'/>
+  <data:feedLinksMsg/>
+  <b:loop values='data:links' var='f'>
+     <a class='feed-link' expr:href='data:f.url' expr:type='data:f.mimeType' target='_blank'><data:f.name/> (<data:f.feedType/>)</a>
+  </b:loop>
+  </div>
+</b:includable>
+            <b:includable id='iframe_comments' var='post'>
+  <!-- G+ comments, no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+            <b:includable id='mobile-index-post' var='post'>
+  <b:if cond='data:post.dateHeader'>
+    <div class='mobile-index-date'>
+      <div class='date-header'>
+        <span><data:post.dateHeader/></span>
+      </div>
+    </div>
+  </b:if>
+
+  <div class='mobile-post-outer'>
+    <div class='mobile-index-title-outer'>
+      <h3 class='mobile-index-title entry-title'>
+        <a href='javascript:void(0)'><data:post.title/></a>
+      </h3>
+    </div>
+
+    <div>
+      <div class='mobile-index-arrow'>
+        <a href='javascript:void(0)'>&amp;rsaquo;</a>
+      </div>
+
+      <div class='mobile-post-contents'>
+        <b:if cond='data:post.thumbnailUrl'>
+          <div class='mobile-index-thumbnail'>
+            <div class='Image'>
+              <img expr:src='data:post.thumbnailUrl'/>
+            </div>
+          </div>
+        </b:if>
+
+        <div class='post-body'>
+          <b:if cond='data:post.snippet'><data:post.snippet/></b:if>
+        </div>
+      </div>
+      <div style='clear: both;'/>
+    </div>
+
+    <div class='mobile-index-comment'>
+      <b:if cond='data:blog.pageType != &quot;item&quot;'>
+        <b:if cond='data:blog.pageType != &quot;static_page&quot;'>
+          <b:if cond='data:post.allowComments'>
+            <b:if cond='data:post.numComments != 0'>
+              <a class='comment-link' expr:href='data:post.addCommentUrl' expr:onclick='data:post.addCommentOnclick'><b:if cond='data:post.numComments == 1'>1 <data:top.commentLabel/><b:else/><data:post.numComments/> <data:top.commentLabelPlural/></b:if></a>
+            </b:if>
+          </b:if>
+        </b:if>
+      </b:if>
+    </div>
+  </div>
+</b:includable>
+            <b:includable id='mobile-main' var='top'>
+    <!-- posts -->
+    <div class='blog-posts hfeed'>
+
+      <b:include data='top' name='status-message'/>
+
+      <b:if cond='data:blog.pageType == &quot;index&quot;'>
+        <b:loop values='data:posts' var='post'>
+          <b:include data='post' name='mobile-index-post'/>
+        </b:loop>
+      <b:else/>
+        <b:loop values='data:posts' var='post'>
+          <b:include data='post' name='mobile-post'/>
+        </b:loop>
+      </b:if>
+    </div>
+
+   <b:include name='mobile-nextprev'/>
+</b:includable>
+            <b:includable id='mobile-nextprev'>
+  <div class='blog-pager' id='blog-pager'>
+    <b:if cond='data:newerPageUrl'>
+      <div class='mobile-link-button' id='blog-pager-newer-link'>
+      <a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-newer-link&quot;' expr:title='data:newerPageTitle'>&amp;lsaquo;</a>
+      </div>
+    </b:if>
+
+    <b:if cond='data:olderPageUrl'>
+      <div class='mobile-link-button' id='blog-pager-older-link'>
+      <a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-older-link&quot;' expr:title='data:olderPageTitle'>&amp;rsaquo;</a>
+      </div>
+    </b:if>
+
+    <div class='mobile-link-button' id='blog-pager-home-link'>
+    <a class='home-link' expr:href='data:blog.homepageUrl'><data:homeMsg/></a>
+    </div>
+
+    <div class='mobile-desktop-link'>
+      <a class='home-link' expr:href='data:desktopLinkUrl'><data:desktopLinkMsg/></a>
+    </div>
+
+  </div>
+  <div class='clear'/>
+</b:includable>
+            <b:includable id='mobile-post' var='post'>
+  <div class='date-outer'>
+    <b:if cond='data:post.dateHeader'>
+      <h2 class='date-header'><span><data:post.dateHeader/></span></h2>
+    </b:if>
+    <div class='date-posts'>
+      <div class='post-outer'>
+
+        <div class='post hentry uncustomized-post-template' itemscope='itemscope' itemtype='https://schema.org/BlogPosting'>
+          <b:if cond='data:post.thumbnailUrl'>
+            <meta expr:content='data:post.thumbnailUrl' itemprop='image_url'/>
+          </b:if>
+          <meta expr:content='data:blog.blogId' itemprop='blogId'/>
+          <meta expr:content='data:post.id' itemprop='postId'/>
+
+          <a expr:name='data:post.id'/>
+          <b:if cond='data:post.title'>
+            <h3 class='post-title entry-title' itemprop='name'>
+              <b:if cond='data:post.link'>
+                <a expr:href='data:post.link'><data:post.title/></a>
+              <b:elseif cond='data:post.url and data:blog.url != data:post.url'/>
+                <a expr:href='data:post.url'><data:post.title/></a>
+              <b:else/>
+                <data:post.title/>
+              </b:if>
+            </h3>
+          </b:if>
+
+          <div class='post-header'>
+            <div class='post-header-line-1'/>
+          </div>
+
+          <div class='post-body entry-content' expr:id='&quot;post-body-&quot; + data:post.id' itemprop='articleBody'>
+            <data:post.body/>
+            <div style='clear: both;'/> <!-- clear for photos floats -->
+          </div>
+
+          <div class='post-footer'>
+            <div class='post-footer-line post-footer-line-1'>
+              <span class='post-author vcard'>
+                <b:if cond='data:top.showAuthor'>
+                  <b:if cond='data:post.authorProfileUrl'>
+                    <span class='fn' itemprop='author' itemscope='itemscope' itemtype='https://schema.org/Person'>
+                      <meta expr:content='data:post.authorProfileUrl' itemprop='url'/>
+                      <a expr:href='data:post.authorProfileUrl' rel='author' title='author profile'>
+                        <span itemprop='name'><data:post.author/></span>
+                      </a>
+                    </span>
+                  <b:else/>
+                    <span class='fn' itemprop='author' itemscope='itemscope' itemtype='https://schema.org/Person'>
+                      <span itemprop='name'><data:post.author/></span>
+                    </span>
+                  </b:if>
+                </b:if>
+              </span>
+
+              <span class='post-timestamp'>
+                <b:if cond='data:top.showTimestamp'>
+                  <data:top.timestampLabel/>
+                  <b:if cond='data:post.url'>
+                    <meta expr:content='data:post.url.canonical' itemprop='url'/>
+                    <a class='timestamp-link' expr:href='data:post.url' rel='bookmark' title='permanent link'><abbr class='published' expr:title='data:post.timestampISO8601' itemprop='datePublished'><data:post.timestamp/></abbr></a>
+                  </b:if>
+                </b:if>
+              </span>
+
+              <span class='post-comment-link'>
+                <b:include cond='data:blog.pageType not in {&quot;item&quot;,&quot;static_page&quot;}                                  and data:post.allowComments' data='post' name='comment_count_picker'/>
+              </span>
+            </div>
+
+            <div class='post-footer-line post-footer-line-2'>
+              <b:if cond='data:top.showMobileShare'>
+                <div class='mobile-link-button goog-inline-block' id='mobile-share-button'>
+                  <a href='javascript:void(0);'><data:shareMsg/></a>
+                </div>
+              </b:if>
+            </div>
+
+          </div>
+        </div>
+
+        <b:include cond='data:blog.pageType in {&quot;static_page&quot;,&quot;item&quot;}' data='post' name='comment_picker'/>
+      </div>
+    </div>
+  </div>
+</b:includable>
+            <b:includable id='nextprev'>
+  <div class='blog-pager' id='blog-pager'>
+    <b:if cond='data:newerPageUrl'>
+      <span id='blog-pager-newer-link'>
+      <a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-newer-link&quot;' title='Textos más recientes'>&#8592; Anteriores</a>
+      </span>
+    </b:if>
+
+    <b:if cond='data:olderPageUrl'>
+      <span id='blog-pager-older-link'>
+      <a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-older-link&quot;' title='Más textos'><b:if cond='data:newerPageUrl'>Continuar leyendo &#8594;<b:else/>Continuar leyendo &#8594;</b:if></a>
+      </span>
+    </b:if>
+
+  </div>
+  <div class='clear'/>
+</b:includable>
+            <b:includable id='post' var='post'>
+  <div class='post hentry'>
+    <a expr:name='data:post.id'/>
+    <b:if cond='data:post.title'>
+      <h3 class='post-title entry-title'>
+     <b:if cond='data:post.link'>
+       <a expr:href='data:post.link'><data:post.title/></a>
+     <b:else/>
+        <b:if cond='data:post.url'>
+          <a expr:href='data:post.url'><data:post.title/></a>
+        <b:else/>
+          <data:post.title/>
+        </b:if>
+     </b:if>
+			</h3>
+    </b:if>
+
+    <div class='post-header-line-1'/>
+    <div class='post-body entry-content' expr:id='&quot;post-&quot; + data:post.id'>
+      <data:post.body/>
+      <div style='clear: both;'/> <!-- clear for photos floats -->
+    </div>
+
+    <div class='post-footer'>      
+    <div class='post-footer-line post-footer-line-1'><span class='post-timestamp'>
+        <b:if cond='data:top.showTimestamp'>
+          <data:top.timestampLabel/>
+        <b:if cond='data:post.url'>
+          <a class='timestamp-link' expr:href='data:post.url' rel='bookmark' title='permanent link'><abbr class='published' expr:title='data:post.timestampISO8601'><data:post.timestamp/></abbr></a>
+        </b:if>
+        </b:if>
+      </span>
+      <span class='post-icons'>
+        <!-- email post links -->
+        <b:if cond='data:post.emailPostUrl'>
+          <span class='item-action'>
+          <a expr:href='data:post.emailPostUrl' expr:title='data:top.emailPostMsg'>
+              <img alt='' class='icon-action' height='13' src='https://www.blogger.com/img/icon18_email.gif' width='18'/>
+          </a>
+          </span>
+        </b:if>
+      </span> 
+			</div>
+      
+      <div class='post-footer-line post-footer-line-2'>
+      <span class='post-labels'>
+        <b:if cond='data:post.labels'>
+          <!-- <data:postLabelsLabel/> -->
+          <b:loop values='data:post.labels' var='label'>#<a expr:href='data:label.url' rel='tag'><data:label.name/></a><b:if cond='data:label.isLast != &quot;true&quot;'/>
+          </b:loop>
+        </b:if>
+      </span> </div>
+      <div class='post-footer-line post-footer-line-3'/>
+    </div>
+  </div>
+</b:includable>
+            <b:includable id='postQuickEdit' var='post'>
+  <b:if cond='data:post.editUrl'>
+    <span expr:class='&quot;item-control &quot; + data:post.adminClass'>
+      <a expr:href='data:post.editUrl' expr:title='data:top.editPostMsg'>
+        <img alt='' class='icon-action' height='18' src='https://www.blogger.com/img/icon18_edit_allbkg.gif' width='18'/>
+      </a>
+    </span>
+  </b:if>
+</b:includable>
+            <b:includable id='shareButtons' var='post'>
+  <a class='share-button sb-email' expr:href='data:post.sharePostUrl + &quot;&amp;target=email&quot;' expr:title='data:top.emailThisMsg' target='_blank'>
+    <span class='share-button-link-text'><data:top.emailThisMsg/></span></a>
+  <a class='share-button sb-blog' expr:href='data:post.sharePostUrl + &quot;&amp;target=blog&quot;' expr:onclick='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=270,width=475\&quot;); return false;&quot;' expr:title='data:top.blogThisMsg' target='_blank'>
+    <span class='share-button-link-text'><data:top.blogThisMsg/></span></a>
+  <a class='share-button sb-twitter' expr:href='data:post.sharePostUrl + &quot;&amp;target=twitter&quot;' expr:title='data:top.shareToTwitterMsg' target='_blank'>
+    <span class='share-button-link-text'><data:top.shareToTwitterMsg/></span></a>
+  <a class='share-button sb-facebook' expr:href='data:post.sharePostUrl + &quot;&amp;target=facebook&quot;' expr:onclick='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=430,width=640\&quot;); return false;&quot;' expr:title='data:top.shareToFacebookMsg' target='_blank'>
+    <span class='share-button-link-text'><data:top.shareToFacebookMsg/></span></a>
+  <a class='share-button sb-buzz' expr:href='data:post.sharePostUrl + &quot;&amp;target=buzz&quot;' expr:onclick='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=415,width=690\&quot;); return false;&quot;' expr:title='data:top.shareToBuzzMsg' target='_blank'>
+    <span class='share-button-link-text'><data:top.shareToBuzzMsg/></span></a>
+</b:includable>
+            <b:includable id='status-message'>
+  <b:if cond='data:navMessage'>
+    <div class='status-msg-body'>
+      #<data:blog.searchLabel/>
+    </div>
+  <div style='clear: both;'/>
+  </b:if>
+</b:includable>
+            <b:includable id='threaded-comment-form' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <b:if cond='data:mobile'>
+      <p><data:blogCommentMessage/></p>
+      <data:blogTeamBlogMessage/>
+      <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+      <iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight' frameborder='0' id='comment-editor' name='comment-editor' src='' style='display: none' width='100%'/>
+    <b:else/>
+      <p><data:blogCommentMessage/></p>
+      <data:blogTeamBlogMessage/>
+      <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+      <iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    </b:if>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+            <b:includable id='threaded_comment_js' var='post'>
+  <script async='async' expr:src='data:post.commentSrc' type='text/javascript'/>
+
+  <script type='text/javascript'>
+    (function() {
+      var items = <data:post.commentJso/>;
+      var msgs = <data:post.commentMsgs/>;
+      var config = <data:post.commentConfig/>;
+
+// <![CDATA[
+      var cursor = null;
+      if (items && items.length > 0) {
+        cursor = parseInt(items[items.length - 1].timestamp) + 1;
+      }
+
+      var bodyFromEntry = function(entry) {
+        var text = (entry &&
+                    ((entry.content && entry.content.$t) ||
+                     (entry.summary && entry.summary.$t))) ||
+            '';
+        if (entry && entry.gd$extendedProperty) {
+          for (var k in entry.gd$extendedProperty) {
+            if (entry.gd$extendedProperty[k].name == 'blogger.contentRemoved') {
+              return '<span class="deleted-comment">' + text + '</span>';
+            }
+          }
+        }
+        return text;
+      }
+
+      var parse = function(data) {
+        cursor = null;
+        var comments = [];
+        if (data && data.feed && data.feed.entry) {
+          for (var i = 0, entry; entry = data.feed.entry[i]; i++) {
+            var comment = {};
+            // comment ID, parsed out of the original id format
+            var id = /blog-(\d+).post-(\d+)/.exec(entry.id.$t);
+            comment.id = id ? id[2] : null;
+            comment.body = bodyFromEntry(entry);
+            comment.timestamp = Date.parse(entry.published.$t) + '';
+            if (entry.author && entry.author.constructor === Array) {
+              var auth = entry.author[0];
+              if (auth) {
+                comment.author = {
+                  name: (auth.name ? auth.name.$t : undefined),
+                  profileUrl: (auth.uri ? auth.uri.$t : undefined),
+                  avatarUrl: (auth.gd$image ? auth.gd$image.src : undefined)
+                };
+              }
+            }
+            if (entry.link) {
+              if (entry.link[2]) {
+                comment.link = comment.permalink = entry.link[2].href;
+              }
+              if (entry.link[3]) {
+                var pid = /.*comments\/default\/(\d+)\?.*/.exec(entry.link[3].href);
+                if (pid && pid[1]) {
+                  comment.parentId = pid[1];
+                }
+              }
+            }
+            comment.deleteclass = 'item-control blog-admin';
+            if (entry.gd$extendedProperty) {
+              for (var k in entry.gd$extendedProperty) {
+                if (entry.gd$extendedProperty[k].name == 'blogger.itemClass') {
+                  comment.deleteclass += ' ' + entry.gd$extendedProperty[k].value;
+                } else if (entry.gd$extendedProperty[k].name == 'blogger.displayTime') {
+                  comment.displayTime = entry.gd$extendedProperty[k].value;
+                }
+              }
+            }
+            comments.push(comment);
+          }
+        }
+        return comments;
+      };
+
+      var paginator = function(callback) {
+        if (hasMore()) {
+          var url = config.feed + '?alt=json&v=2&orderby=published&reverse=false&max-results=50';
+          if (cursor) {
+            url += '&published-min=' + new Date(cursor).toISOString();
+          }
+          window.bloggercomments = function(data) {
+            var parsed = parse(data);
+            cursor = parsed.length < 50 ? null
+                : parseInt(parsed[parsed.length - 1].timestamp) + 1
+            callback(parsed);
+            window.bloggercomments = null;
+          }
+          url += '&callback=bloggercomments';
+          var script = document.createElement('script');
+          script.type = 'text/javascript';
+          script.src = url;
+          document.getElementsByTagName('head')[0].appendChild(script);
+        }
+      };
+      var hasMore = function() {
+        return !!cursor;
+      };
+      var getMeta = function(key, comment) {
+        if ('iswriter' == key) {
+          var matches = !!comment.author
+              && comment.author.name == config.authorName
+              && comment.author.profileUrl == config.authorUrl;
+          return matches ? 'true' : '';
+        } else if ('deletelink' == key) {
+          return config.baseUri + '/comment/delete/'
+               + config.blogId + '/' + comment.id;
+        } else if ('deleteclass' == key) {
+          return comment.deleteclass;
+        }
+        return '';
+      };
+
+      var replybox = null;
+      var replyUrlParts = null;
+      var replyParent = undefined;
+
+      var onReply = function(commentId, domId) {
+        if (replybox == null) {
+          // lazily cache replybox, and adjust to suit this style:
+          replybox = document.getElementById('comment-editor');
+          if (replybox != null) {
+            replybox.height = '250px';
+            replybox.style.display = 'block';
+            replyUrlParts = replybox.src.split('#');
+          }
+        }
+        if (replybox && (commentId !== replyParent)) {
+          replybox.src = '';
+          document.getElementById(domId).insertBefore(replybox, null);
+          replybox.src = replyUrlParts[0]
+              + (commentId ? '&parentID=' + commentId : '')
+              + '#' + replyUrlParts[1];
+          replyParent = commentId;
+        }
+      };
+
+      var hash = (window.location.hash || '#').substring(1);
+      var startThread, targetComment;
+      if (/^comment-form_/.test(hash)) {
+        startThread = hash.substring('comment-form_'.length);
+      } else if (/^c[0-9]+$/.test(hash)) {
+        targetComment = hash.substring(1);
+      }
+
+      // Configure commenting API:
+      var configJso = {
+        'maxDepth': config.maxThreadDepth
+      };
+      var provider = {
+        'id': config.postId,
+        'data': items,
+        'loadNext': paginator,
+        'hasMore': hasMore,
+        'getMeta': getMeta,
+        'onReply': onReply,
+        'rendered': true,
+        'initComment': targetComment,
+        'initReplyThread': startThread,
+        'config': configJso,
+        'messages': msgs
+      };
+
+      var render = function() {
+        if (window.goog && window.goog.comments) {
+          var holder = document.getElementById('comment-holder');
+          window.goog.comments.render(holder, provider);
+        }
+      };
+
+      // render now, or queue to render when library loads:
+      if (window.goog && window.goog.comments) {
+        render();
+      } else {
+        window.goog = window.goog || {};
+        window.goog.comments = window.goog.comments || {};
+        window.goog.comments.loadQueue = window.goog.comments.loadQueue || [];
+        window.goog.comments.loadQueue.push(render);
+      }
+    })();
+// ]]>
+  </script>
+</b:includable>
+            <b:includable id='threaded_comments' var='post'>
+  <div class='comments' id='comments'>
+    <a name='comments'/>
+    <h4><data:post.commentLabelFull/>:</h4>
+
+    <div class='comments-content'>
+      <b:include cond='data:post.embedCommentForm' data='post' name='threaded_comment_js'/>
+      <div id='comment-holder'>
+         <data:post.commentHtml/>
+      </div>
+    </div>
+
+    <p class='comment-footer'>
+      <b:if cond='data:post.allowNewComments'>
+        <b:include data='post' name='threaded-comment-form'/>
+      <b:else/>
+        <data:post.noNewCommentsText/>
+      </b:if>
+    </p>
+
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='true' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+
+    <div id='backlinks-container'>
+    <div expr:id='data:widget.instanceId + &quot;_backlinks-container&quot;'>
+    </div>
+    </div>
+  </div>
+</b:includable>
+          </b:widget>
+        </b:section>
+      </div>
+
+      <!--<div id='sidebar-wrapper'>
+        <b:section class='sidebar' id='sidebar' preferred='yes'/>
+      </div>-->
+
+      <!-- spacer for skins that want sidebar and main to be the same height-->
+      <div class='clear'>&#160;</div>
+
+    </div> <!-- end content-wrapper -->
+
+    <div id='footer-wrapper'>
+      <b:section class='footer' id='footer'>
+        <b:widget id='HTML1' locked='false' title='' type='HTML'>
+          <b:widget-settings>
+            <b:widget-setting name='content'><![CDATA[Contenido licenciado bajo <br /><a style="color:#FFF;" href="https://zorphdark.com/2008/12/aqu-usted-es-libre-de.html"><strong>Creative Commons</strong></a>]]></b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
+        </b:widget>
+      </b:section>
+    </div>
+
+  </div></div> <!-- end outer-wrapper -->
+</body>
+</html>
