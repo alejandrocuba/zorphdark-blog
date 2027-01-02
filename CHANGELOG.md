@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/alejandrocuba/zorphdark-blog/compare/v1.2.0...v1.3.0) (2027-01-02)
+
+
+### Features
+
+* **seo:** add article SMO metadata, fix footer hydration, and tighten checks ([#16](https://github.com/alejandrocuba/zorphdark-blog/issues/16)) ([c2dc86e](https://github.com/alejandrocuba/zorphdark-blog/commit/c2dc86edf69cd9ba321d00d199ff57e5c2963eda))
+
 ## [1.2.0](https://github.com/alejandrocuba/zorphdark-blog/compare/v1.1.0...v1.2.0) (2027-01-01)
 
 
