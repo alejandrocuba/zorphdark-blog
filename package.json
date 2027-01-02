@@ -10,9 +10,10 @@
     "new:post": "node scripts/new-post.mjs",
     "preview": "node scripts/serve-dist.mjs",
     "test": "node scripts/build-content.mjs && vitest run --config vitest.config.ts",
+    "test:worker": "vitest run --dir workers/contact --environment node",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "typecheck": "node scripts/build-content.mjs && tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.spec.json",
+    "typecheck": "node scripts/build-content.mjs && tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.spec.json && tsc --noEmit -p workers/contact/tsconfig.json",
     "budget": "node scripts/check-bundle-budget.mjs",
     "prepare": "husky"
   },
