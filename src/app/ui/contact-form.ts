@@ -78,7 +78,7 @@ export interface ContactFormModel {
               [attr.aria-describedby]="nameError() ? 'zd-contact-name-error' : null"
               toolparamdescription="Full name of the sender."
               placeholder="Tu nombre"
-              class="min-h-11 rounded-[var(--zd-radius-sm)] border border-[var(--zd-border-hairline)] bg-[var(--zd-bg-surface)] px-3.5 text-base text-[var(--zd-text-primary)] placeholder:text-[var(--zd-text-muted)] transition-colors focus:border-[var(--zd-accent-sage)] focus:outline-none"
+              class="min-h-11 rounded-[var(--zd-radius-sm)] border border-[var(--zd-border-hairline)] bg-[var(--zd-bg-surface)] px-3.5 text-base text-[var(--zd-text-primary)] placeholder:text-[var(--zd-text-muted)] transition-colors focus:border-[var(--zd-accent-sage)]"
             />
             @if (nameError(); as err) {
               <span id="zd-contact-name-error" class="text-sm text-[var(--zd-danger-text)]">
@@ -101,7 +101,7 @@ export interface ContactFormModel {
               [attr.aria-describedby]="emailError() ? 'zd-contact-email-error' : null"
               toolparamdescription="Valid email address where the author can reply."
               placeholder="nombre@dominio.com"
-              class="min-h-11 rounded-[var(--zd-radius-sm)] border border-[var(--zd-border-hairline)] bg-[var(--zd-bg-surface)] px-3.5 text-base text-[var(--zd-text-primary)] placeholder:text-[var(--zd-text-muted)] transition-colors focus:border-[var(--zd-accent-sage)] focus:outline-none"
+              class="min-h-11 rounded-[var(--zd-radius-sm)] border border-[var(--zd-border-hairline)] bg-[var(--zd-bg-surface)] px-3.5 text-base text-[var(--zd-text-primary)] placeholder:text-[var(--zd-text-muted)] transition-colors focus:border-[var(--zd-accent-sage)]"
             />
             @if (emailError(); as err) {
               <span id="zd-contact-email-error" class="text-sm text-[var(--zd-danger-text)]">
@@ -123,7 +123,7 @@ export interface ContactFormModel {
               [attr.aria-describedby]="messageError() ? 'zd-contact-message-error' : null"
               toolparamdescription="Body text of the message to send to Alejandro Cuba Ruiz."
               placeholder="¿Qué tienes en mente?"
-              class="min-h-32 resize-y rounded-[var(--zd-radius-sm)] border border-[var(--zd-border-hairline)] bg-[var(--zd-bg-surface)] p-3.5 text-base leading-relaxed text-[var(--zd-text-primary)] placeholder:text-[var(--zd-text-muted)] transition-colors focus:border-[var(--zd-accent-sage)] focus:outline-none"
+              class="min-h-32 resize-y rounded-[var(--zd-radius-sm)] border border-[var(--zd-border-hairline)] bg-[var(--zd-bg-surface)] p-3.5 text-base leading-relaxed text-[var(--zd-text-primary)] placeholder:text-[var(--zd-text-muted)] transition-colors focus:border-[var(--zd-accent-sage)]"
             ></textarea>
             @if (messageError(); as err) {
               <span id="zd-contact-message-error" class="text-sm text-[var(--zd-danger-text)]">
@@ -285,11 +285,13 @@ export class ContactForm {
           }),
         });
         if (!res.ok) throw new Error('Request failed');
+        if (this.destroyed) return;
         this.submitted.set(true);
       } catch {
+        if (this.destroyed) return;
         this.submitError.set('network');
       } finally {
-        if (!this.submitted()) {
+        if (!this.destroyed && !this.submitted()) {
           this.resetTurnstile();
         }
       }

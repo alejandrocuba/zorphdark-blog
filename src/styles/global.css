@@ -38,7 +38,8 @@
 
   a:focus-visible,
   button:focus-visible,
-  input:focus-visible {
+  input:focus-visible,
+  textarea:focus-visible {
     outline: 2px solid var(--zd-focus-ring);
     outline-offset: 3px;
     border-radius: var(--zd-radius-sm);
@@ -343,24 +344,6 @@
   * {
     transition-duration: 0.001ms !important;
   }
-}
-
-/* Native search dialog */
-dialog.zd-search-dialog {
-  width: min(92vw, 38rem);
-  max-height: 82vh;
-  margin: 8vh auto auto;
-  padding: 0;
-  border: 1px solid var(--zd-border-strong);
-  border-radius: var(--zd-radius-md);
-  background-color: var(--zd-bg-surface);
-  color: var(--zd-text-primary);
-  box-shadow: var(--zd-shadow-dialog);
-}
-
-dialog.zd-search-dialog::backdrop {
-  background-color: var(--zd-bg-overlay);
-  backdrop-filter: blur(4px);
 }
 
 /* Skip link for keyboard accessibility */

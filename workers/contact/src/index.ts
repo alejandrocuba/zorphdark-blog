@@ -108,7 +108,7 @@ async function verifyTurnstile(
 
   if (!result.success) return 'invalid';
   if (result.action !== expectedAction) return 'invalid';
-  if (allowedHostnames.size > 0 && !allowedHostnames.has(result.hostname ?? '')) {
+  if (allowedHostnames.size === 0 || !allowedHostnames.has(result.hostname ?? '')) {
     return 'invalid';
   }
   return 'ok';
@@ -140,9 +140,17 @@ export default {
     }
 
     const recipient = env.DESTINATION_EMAIL?.trim();
-    const name = String(data.name ?? '').trim();
-    const email = String(data.email ?? '').trim();
-    const message = String(data.message ?? '').trim();
+    if (
+      typeof data.name !== 'string' ||
+      typeof data.email !== 'string' ||
+      typeof data.message !== 'string' ||
+      typeof data['cf-turnstile-response'] !== 'string'
+    ) {
+      return Response.json({ error: 'Missing required fields' }, { status: 400, headers });
+    }
+    const name = data.name.trim();
+    const email = data.email.trim();
+    const message = data.message.trim();
 
     if (!name || !EMAIL_PATTERN.test(email) || !message) {
       return Response.json({ error: 'Missing required fields' }, { status: 400, headers });
@@ -155,16 +163,21 @@ export default {
       logError('missing_turnstile_secret', {});
       return Response.json({ error: 'Turnstile not configured' }, { status: 500, headers });
     }
+    const allowedHostnames = new Set(
+      (env.TURNSTILE_HOSTNAMES ?? '')
+        .split(',')
+        .map((h) => h.trim())
+        .filter(Boolean),
+    );
+    if (allowedHostnames.size === 0) {
+      logError('missing_turnstile_hostnames', {});
+      return Response.json({ error: 'Turnstile hostnames not configured' }, { status: 500, headers });
+    }
     if (name.length > 120 || email.length > 254 || message.length > 4000) {
       return Response.json({ error: 'Payload too large' }, { status: 400, headers });
     }
 
-    const token = String(data['cf-turnstile-response'] ?? '');
-    const allowedHostnames = new Set(
-      env.TURNSTILE_HOSTNAMES.split(',')
-        .map((h) => h.trim())
-        .filter(Boolean),
-    );
+    const token = data['cf-turnstile-response'];
     const clientIp = request.headers.get('CF-Connecting-IP') ?? '';
     const turnstileStatus = await verifyTurnstile(
       token,

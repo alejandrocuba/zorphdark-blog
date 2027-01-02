@@ -6,7 +6,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs';
@@ -67,10 +67,12 @@ import { BrandMark } from './brand-mark';
 })
 export class SiteHeader {
   private readonly router = inject(Router);
+  private readonly doc = inject(DOCUMENT);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly destroyRef = inject(DestroyRef);
 
   private lastScrollY = 0;
+  private rafId: number | null = null;
   readonly isVisible = signal(true);
   readonly isScrolled = signal(false);
 
@@ -98,7 +100,7 @@ export class SiteHeader {
         if (!isHomeRoute()) {
           return 16;
         }
-        const h1 = document.querySelector('main h1');
+        const h1 = this.doc.querySelector('main h1');
         if (h1) {
           const h1Top = h1.getBoundingClientRect().top + window.scrollY;
           return Math.max(16, h1Top);
@@ -108,10 +110,11 @@ export class SiteHeader {
 
       this.lastScrollY = Math.max(0, window.scrollY);
       this.isScrolled.set(this.lastScrollY > borderThreshold());
-      let ticking = false;
+      let rafPending = false;
 
       const update = () => {
-        ticking = false;
+        rafPending = false;
+        this.rafId = null;
         const currentY = Math.max(0, window.scrollY);
         const delta = currentY - this.lastScrollY;
         this.isScrolled.set(currentY > borderThreshold());
@@ -129,14 +132,23 @@ export class SiteHeader {
       };
 
       const onScroll = () => {
-        if (!ticking) {
-          ticking = true;
-          requestAnimationFrame(update);
+        if (!rafPending) {
+          rafPending = true;
+          const id = requestAnimationFrame(update);
+          if (rafPending) {
+            this.rafId = id;
+          }
         }
       };
 
       window.addEventListener('scroll', onScroll, { passive: true });
-      this.destroyRef.onDestroy(() => window.removeEventListener('scroll', onScroll));
+      this.destroyRef.onDestroy(() => {
+        window.removeEventListener('scroll', onScroll);
+        if (this.rafId !== null) {
+          cancelAnimationFrame(this.rafId);
+          this.rafId = null;
+        }
+      });
     }
   }
 }

@@ -79,6 +79,12 @@ describe('ArchivePage', () => {
     const fromFallback = String(comp.highlightExcerpt('Texto con idea nueva', 'idea'));
     expect(fromFallback).toContain('<mark>idea</mark>');
 
+    const entitySafe = String(comp.highlightExcerpt('Cita "real" & ampollas', 'quot amp'));
+    expect(entitySafe).toContain('&quot;real&quot;');
+    expect(entitySafe).not.toContain('&<mark>quot</mark>;');
+    expect(entitySafe).toContain('&amp;');
+    expect(entitySafe).not.toContain('&<mark>amp</mark>;');
+
     comp.searchModel.set({ query: 'oro' });
     expect(comp.resultHref('/2010/05/perdidos.html')).toBe('/2010/05/perdidos.html#:~:text=oro');
     expect(comp.resultHref('/2010/05/perdidos/index.html')).toBe('/2010/05/perdidos/#:~:text=oro');

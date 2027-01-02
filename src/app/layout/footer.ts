@@ -113,6 +113,7 @@ export class SiteFooter {
   private readonly atBottom = signal(false);
   private readonly scrolledPastHero = signal(false);
   private lastScrollY = 0;
+  private rafId: number | null = null;
 
   readonly isVisible = computed(() => this.atBottom() || this.scrolledDown());
   readonly showScrollTop = computed(() => this.scrolledPastHero());
@@ -134,8 +135,11 @@ export class SiteFooter {
     if (isPlatformBrowser(this.platformId)) {
       this.lastScrollY = Math.max(0, window.scrollY);
       this.updateScrollMetrics(this.lastScrollY);
+      let rafPending = false;
 
-      const onScroll = () => {
+      const update = () => {
+        rafPending = false;
+        this.rafId = null;
         const currentY = Math.max(0, window.scrollY);
         const delta = currentY - this.lastScrollY;
         this.updateScrollMetrics(currentY);
@@ -152,8 +156,24 @@ export class SiteFooter {
         }
       };
 
+      const onScroll = () => {
+        if (!rafPending) {
+          rafPending = true;
+          const id = requestAnimationFrame(update);
+          if (rafPending) {
+            this.rafId = id;
+          }
+        }
+      };
+
       window.addEventListener('scroll', onScroll, { passive: true });
-      this.destroyRef.onDestroy(() => window.removeEventListener('scroll', onScroll));
+      this.destroyRef.onDestroy(() => {
+        window.removeEventListener('scroll', onScroll);
+        if (this.rafId !== null) {
+          cancelAnimationFrame(this.rafId);
+          this.rafId = null;
+        }
+      });
     }
   }
 

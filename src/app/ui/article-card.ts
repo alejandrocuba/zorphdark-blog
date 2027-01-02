@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { DomSanitizer, type SafeHtml } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import type { FeedPostItem } from '../data/content.model';
-import { CANONICAL_ORIGIN, formatSpanishDate, markPostTitleClick, postTitleTransitionName } from '../data/slug-utils';
+import { formatSpanishDate, markPostTitleClick, postTitleTransitionName } from '../data/slug-utils';
+import { createShareController } from './share-post';
 
 @Component({
   selector: 'zd-article-card',
@@ -97,10 +98,11 @@ import { CANONICAL_ORIGIN, formatSpanishDate, markPostTitleClick, postTitleTrans
 })
 export class ArticleCard {
   private readonly sanitizer = inject(DomSanitizer);
+  private readonly shareCtrl = createShareController();
 
   readonly post = input.required<FeedPostItem>();
   readonly useH1 = input<boolean>(false);
-  readonly copied = signal(false);
+  readonly copied = this.shareCtrl.copied;
 
   safeExcerpt(): SafeHtml {
     return this.sanitizer.bypassSecurityTrustHtml(this.post().excerptHtml);
@@ -129,24 +131,8 @@ export class ArticleCard {
     return formatted.endsWith(yearStr) ? formatted.slice(0, -yearStr.length).trimEnd() : formatted;
   }
 
-  async share(): Promise<void> {
-    const url = `${CANONICAL_ORIGIN}${this.post().originalPath}`;
-    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-      try {
-        await navigator.share({ title: this.post().title, url });
-        return;
-      } catch {
-        // Fallback to clipboard copy if user dismissed native share
-      }
-    }
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      try {
-        await navigator.clipboard.writeText(url);
-        this.copied.set(true);
-        setTimeout(() => this.copied.set(false), 1800);
-      } catch {
-        // Ignore clipboard errors in restricted contexts
-      }
-    }
+  share(): Promise<void> {
+    const p = this.post();
+    return this.shareCtrl.share(p.title, p.originalPath);
   }
 }

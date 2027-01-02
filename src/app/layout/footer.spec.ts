@@ -20,6 +20,10 @@ describe('SiteFooter', () => {
       value: 800,
       configurable: true,
     });
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
+      cb(0);
+      return 0;
+    });
     setScrollY(0);
   });
 

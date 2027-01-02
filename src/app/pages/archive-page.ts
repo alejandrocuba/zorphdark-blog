@@ -77,7 +77,7 @@ interface PagefindModule {
                 placeholder="Buscar por título, contenido o etiqueta…"
                 toolparamdescription="Keywords to match against post titles, body text, or tags."
                 [formField]="searchForm.query"
-                class="min-h-11 w-full rounded-[var(--zd-radius-sm)] border border-[var(--zd-border-hairline)] bg-[var(--zd-bg-surface)] py-2.5 ps-10 pe-4 text-base text-[var(--zd-text-primary)] placeholder:text-[var(--zd-text-muted)] transition-colors focus:border-[var(--zd-accent-sage)] focus:outline-none"
+                class="min-h-11 w-full rounded-[var(--zd-radius-sm)] border border-[var(--zd-border-hairline)] bg-[var(--zd-bg-surface)] py-2.5 ps-10 pe-4 text-base text-[var(--zd-text-primary)] placeholder:text-[var(--zd-text-muted)] transition-colors focus:border-[var(--zd-accent-sage)]"
               />
             </div>
           </form>
@@ -253,40 +253,48 @@ export class ArchivePage implements OnInit, AfterViewInit {
       const doc = new DOMParser().parseFromString(html, 'text/html');
       return doc.body.textContent ?? '';
     }
-    return html;
+    return html.replace(/<[^>]*>/g, '');
   }
 
   /**
    * Preserves only bare `<mark>` tags from Pagefind (escaping everything else)
-   * and highlights matching query words in the plain-text dev fallback.
+   * and highlights matching query words in plain text *before* HTML-escaping so
+   * entities like `&quot;` or `&amp;` are never corrupted.
    */
   highlightExcerpt(rawHtml: string, rawQuery: string): SafeHtml {
-    const escaped = this.escapeHtml(this.stripTagsPreservingMarks(rawHtml));
-    const safeWithMarks = escaped
-      .replaceAll('&lt;mark&gt;', '<mark>')
-      .replaceAll('&lt;/mark&gt;', '</mark>');
+    const parts = rawHtml.split(/(<\/?mark>)/gi);
+    const hasPagefindMarks = parts.some((part) => /^<\/?mark>$/i.test(part));
 
-    if (safeWithMarks.includes('<mark>')) {
-      return this.sanitizer.bypassSecurityTrustHtml(safeWithMarks);
+    if (hasPagefindMarks) {
+      const safe = parts
+        .map((part) =>
+          /^<\/?mark>$/i.test(part) ? part.toLowerCase() : this.escapeHtml(this.stripTags(part)),
+        )
+        .join('');
+      return this.sanitizer.bypassSecurityTrustHtml(safe);
     }
 
+    const plain = this.stripTags(rawHtml);
     const terms = rawQuery
       .trim()
       .split(/\s+/)
       .filter((t) => t.length >= 2)
       .map((t) => this.escapeRegExp(t));
     if (terms.length === 0) {
-      return this.sanitizer.bypassSecurityTrustHtml(safeWithMarks);
+      return this.sanitizer.bypassSecurityTrustHtml(this.escapeHtml(plain));
     }
-    const regex = new RegExp(`(${terms.join('|')})`, 'gi');
-    return this.sanitizer.bypassSecurityTrustHtml(safeWithMarks.replace(regex, '<mark>$1</mark>'));
-  }
 
-  private stripTagsPreservingMarks(html: string): string {
-    return html
-      .split(/(<\/?mark>)/gi)
-      .map((part) => (/^<\/?mark>$/i.test(part) ? part.toLowerCase() : this.stripTags(part)))
+    const regex = new RegExp(`(${terms.join('|')})`, 'gi');
+    const segments = plain.split(regex);
+    const exactTermRegex = new RegExp(`^(?:${terms.join('|')})$`, 'i');
+    const highlighted = segments
+      .map((segment) =>
+        exactTermRegex.test(segment)
+          ? `<mark>${this.escapeHtml(segment)}</mark>`
+          : this.escapeHtml(segment),
+      )
       .join('');
+    return this.sanitizer.bypassSecurityTrustHtml(highlighted);
   }
 
   private escapeHtml(text: string): string {

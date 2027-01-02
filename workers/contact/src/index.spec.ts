@@ -87,7 +87,7 @@ describe('zorphdark contact worker', () => {
     expect(env.CONTACT_MAIL.send).not.toHaveBeenCalled();
   });
 
-  it('fails closed when DESTINATION_EMAIL or TURNSTILE_SECRET is missing', async () => {
+  it('fails closed when DESTINATION_EMAIL, TURNSTILE_SECRET, or TURNSTILE_HOSTNAMES is missing', async () => {
     const payload = {
       name: 'Ada',
       email: 'ada@example.com',
@@ -100,6 +100,24 @@ describe('zorphdark contact worker', () => {
 
     const noSecret = await worker.fetch(makeRequest(payload), makeEnv({ TURNSTILE_SECRET: '' }));
     expect(noSecret.status).toBe(500);
+
+    const noHosts = await worker.fetch(makeRequest(payload), makeEnv({ TURNSTILE_HOSTNAMES: '  , ' }));
+    expect(noHosts.status).toBe(500);
+  });
+
+  it('rejects non-string field values with 400', async () => {
+    const env = makeEnv();
+    const res = await worker.fetch(
+      makeRequest({
+        name: ['Ada'],
+        email: 'ada@example.com',
+        message: { text: 'Hola' },
+        'cf-turnstile-response': 'tok',
+      }),
+      env,
+    );
+    expect(res.status).toBe(400);
+    expect(env.CONTACT_MAIL.send).not.toHaveBeenCalled();
   });
 
   it('handles Turnstile unavailable (503) and action/hostname mismatch (403)', async () => {

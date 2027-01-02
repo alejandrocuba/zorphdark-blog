@@ -7,6 +7,7 @@ import { CANONICAL_ORIGIN, formatSpanishDate, hasMeaningfulUpdate } from '../dat
 import { DEFAULT_OG_IMAGE, SeoMeta } from '../layout/seo-meta';
 import { ArticleHeader } from '../ui/article-header';
 import { CommentsSection } from '../ui/comments-section';
+import { createShareController } from '../ui/share-post';
 import { NotFoundPage } from './not-found-page';
 
 export function extractFirstImageUrl(html: string): string | null {
@@ -149,12 +150,13 @@ export class PostPage implements OnInit {
   private readonly seo = inject(SeoMeta);
   private readonly sanitizer = inject(DomSanitizer);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly shareCtrl = createShareController();
 
   readonly post = signal<FullPost | null>(null);
   readonly adjacent = signal<{ prev: PostNavLink | null; next: PostNavLink | null }>({ prev: null, next: null });
   readonly comments = signal<LegacyComment[]>([]);
   readonly notFound = signal(false);
-  readonly copied = signal(false);
+  readonly copied = this.shareCtrl.copied;
 
   ngOnInit(): void {
     this.route.data.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((data) => {
@@ -279,24 +281,7 @@ export class PostPage implements OnInit {
     return hasMeaningfulUpdate(entry.date, entry.updated);
   }
 
-  async share(entry: FullPost): Promise<void> {
-    const url = `${CANONICAL_ORIGIN}${entry.originalPath}`;
-    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-      try {
-        await navigator.share({ title: entry.title, url });
-        return;
-      } catch {
-        // Fallback to clipboard copy if user dismissed native share
-      }
-    }
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      try {
-        await navigator.clipboard.writeText(url);
-        this.copied.set(true);
-        setTimeout(() => this.copied.set(false), 1800);
-      } catch {
-        // Ignore clipboard errors in restricted contexts
-      }
-    }
+  share(entry: FullPost): Promise<void> {
+    return this.shareCtrl.share(entry.title, entry.originalPath);
   }
 }
