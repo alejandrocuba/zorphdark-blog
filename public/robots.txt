@@ -4,3 +4,4 @@ Disallow: /search
 Disallow: /feeds
 
 Sitemap: https://www.zorphdark.com/sitemap.xml
+Agentmap: https://www.zorphdark.com/.well-known/ard.json

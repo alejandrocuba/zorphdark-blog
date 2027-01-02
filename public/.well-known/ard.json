@@ -1,0 +1,47 @@
+{
+  "$schema": "https://agenticresourcediscovery.org/schemas/ard-manifest.schema.json",
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "ZorphDark",
+    "identifier": "did:web:www.zorphdark.com"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:www.zorphdark.com:index:llms-txt",
+      "displayName": "ZorphDark Archive Overview (llms.txt)",
+      "type": "text/plain",
+      "url": "https://www.zorphdark.com/llms.txt",
+      "description": "Structured Spanish literary blog summary covering posts from 2008 to 2026 by Alejandro Cuba Ruiz.",
+      "representativeQueries": [
+        "what is ZorphDark about",
+        "find microessays and science fiction posts by Alejandro Cuba Ruiz",
+        "list the main sections of the ZorphDark archive"
+      ],
+      "tags": ["blog", "essays", "science-fiction", "spanish", "archive"]
+    },
+    {
+      "identifier": "urn:air:www.zorphdark.com:feed:rss",
+      "displayName": "ZorphDark RSS Feed",
+      "type": "application/rss+xml",
+      "url": "https://www.zorphdark.com/rss.xml",
+      "description": "Syndication feed containing the 50 most recent posts published on ZorphDark.",
+      "representativeQueries": [
+        "get the latest posts from ZorphDark",
+        "subscribe to recent Spanish essays on ZorphDark"
+      ],
+      "tags": ["rss", "feed", "latest-posts", "spanish"]
+    },
+    {
+      "identifier": "urn:air:www.zorphdark.com:index:sitemap",
+      "displayName": "ZorphDark XML Sitemap",
+      "type": "application/xml",
+      "url": "https://www.zorphdark.com/sitemap.xml",
+      "description": "Complete canonical URL catalog for all posts, static pages, year archives, and tag pages.",
+      "representativeQueries": [
+        "list all URLs in the ZorphDark blog",
+        "discover posts by year or tag on ZorphDark"
+      ],
+      "tags": ["sitemap", "urls", "catalog", "archive"]
+    }
+  ]
+}
