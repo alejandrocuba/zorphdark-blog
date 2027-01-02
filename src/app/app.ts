@@ -15,7 +15,11 @@ import { SiteFooter } from './layout/footer';
       <main id="main-content" class="flex-1 pb-12" data-pagefind-body>
         <router-outlet />
       </main>
-      <zd-footer />
+      @defer (hydrate on idle) {
+        <zd-footer />
+      } @placeholder {
+        <zd-footer />
+      }
     </div>
   `,
 })

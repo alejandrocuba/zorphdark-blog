@@ -48,6 +48,55 @@ function flattenHtmlDirectories(dir) {
 const flattenedCount = flattenHtmlDirectories(OUT_DIR);
 console.log(`Flattened ${flattenedCount} directory-wrapped .html route(s).`);
 
+// Inline small built stylesheet into prerendered HTML to eliminate render-blocking CSS requests
+const cssCache = new Map();
+function inlineStylesheets(dir) {
+  let inlinedFiles = 0;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name === 'pagefind' || entry.name === 'assets' || entry.name === 'data') continue;
+      inlinedFiles += inlineStylesheets(full);
+    } else if (/\.html$/i.test(entry.name)) {
+      const html = fs.readFileSync(full, 'utf-8');
+      const next = html.replace(
+        /<link\b[^>]*rel=["']stylesheet["'][^>]*href=["'](\/assets\/[^"']+\.css)["'][^>]*>/gi,
+        (tag, href) => {
+          const cssPath = path.join(OUT_DIR, href);
+          if (!fs.existsSync(cssPath)) return tag;
+          if (!cssCache.has(cssPath)) {
+            const css = fs.readFileSync(cssPath, 'utf-8');
+            cssCache.set(cssPath, css.length <= 40 * 1024 ? css : null);
+          }
+          const css = cssCache.get(cssPath);
+          return css ? `<style>${css}</style>` : tag;
+        },
+      );
+      if (next !== html) {
+        fs.writeFileSync(full, next, 'utf-8');
+        inlinedFiles += 1;
+      }
+    }
+  }
+  return inlinedFiles;
+}
+const inlinedCssCount = inlineStylesheets(OUT_DIR);
+console.log(`Inlined stylesheet into ${inlinedCssCount} HTML file(s).`);
+
+// Preload LCP hero image on the homepage only
+const rootIndex = path.join(OUT_DIR, 'index.html');
+if (fs.existsSync(rootIndex)) {
+  const html = fs.readFileSync(rootIndex, 'utf-8');
+  const heroPreload = '<link rel="preload" as="image" type="image/webp" href="/images/hero-home.webp" fetchpriority="high">';
+  if (!html.includes('hero-home.webp" fetchpriority="high">') || !html.includes('rel="preload" as="image"')) {
+    const updated = html.replace('</head>', `${heroPreload}</head>`);
+    if (updated !== html) {
+      fs.writeFileSync(rootIndex, updated, 'utf-8');
+      console.log('Injected LCP hero preload on homepage.');
+    }
+  }
+}
+
 // Ensure physical 404.html at output root
 const nested404 = path.join(OUT_DIR, '404/index.html');
 const root404 = path.join(OUT_DIR, '404.html');
