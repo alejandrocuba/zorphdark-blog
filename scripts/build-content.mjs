@@ -494,11 +494,16 @@ export function extractInternalPostLinks(html) {
   if (!html) return links;
   const hrefRegex = /\bhref\s*=\s*"([^"]+)"/gi;
   for (const match of html.matchAll(hrefRegex)) {
-    let raw = match[1].trim();
-    if (raw.startsWith(CANONICAL_ORIGIN)) {
-      raw = raw.slice(CANONICAL_ORIGIN.length);
+    const raw = match[1].trim();
+    if (!raw) continue;
+    let parsed;
+    try {
+      parsed = new URL(raw, CANONICAL_ORIGIN);
+    } catch {
+      continue;
     }
-    const clean = raw.split(/[?#]/)[0];
+    if (parsed.origin !== CANONICAL_ORIGIN) continue;
+    const clean = parsed.pathname;
     if (/^\/\d{4}\/\d{2}\/[^/]+\.html$/.test(clean)) {
       links.add(clean);
     }

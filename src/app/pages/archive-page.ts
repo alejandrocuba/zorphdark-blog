@@ -253,7 +253,7 @@ export class ArchivePage implements OnInit, AfterViewInit {
       const doc = new DOMParser().parseFromString(html, 'text/html');
       return doc.body.textContent ?? '';
     }
-    return html.replace(/<[^>]*>/g, '');
+    return html.replace(/[<>]/g, '');
   }
 
   /**
