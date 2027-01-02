@@ -41,7 +41,7 @@ import { ArticleCard } from '../ui/article-card';
           height="756"
           fetchpriority="high"
           decoding="sync"
-          class="zd-hero-image will-change-[opacity,transform]"
+          class="zd-hero-image"
           [class.transition-[opacity,transform]]="heroReady()"
           [class.duration-[600ms]]="heroReady()"
           [class.ease-[cubic-bezier(0.22,1,0.36,1)]]="heroReady()"
@@ -49,7 +49,7 @@ import { ArticleCard } from '../ui/article-card';
           [class.scale-[1.03]]="scrolled()"
         />
         <div
-          class="zd-hero-scrim will-change-[opacity]"
+          class="zd-hero-scrim"
           [class.transition-opacity]="heroReady()"
           [class.duration-[600ms]]="heroReady()"
           [class.ease-[cubic-bezier(0.22,1,0.36,1)]]="heroReady()"
@@ -64,7 +64,7 @@ import { ArticleCard } from '../ui/article-card';
         </div>
 
         <div
-          class="relative z-10 flex min-h-0 items-end justify-center overflow-hidden will-change-[opacity]"
+          class="relative z-10 flex min-h-0 items-end justify-center overflow-hidden"
           [class.transition-opacity]="heroReady()"
           [class.duration-[450ms]]="heroReady()"
           [class.ease-[cubic-bezier(0.22,1,0.36,1)]]="heroReady()"
@@ -95,7 +95,6 @@ import { ArticleCard } from '../ui/article-card';
     <section #recentSection id="entradas-recientes" aria-label="Posts recientes" class="zd-reading-lane pb-10">
       @if (feedPosts().length > 0) {
         <hr
-          class="will-change-[opacity]"
           [class.transition-opacity]="heroReady()"
           [class.duration-[600ms]]="heroReady()"
           [class.ease-[cubic-bezier(0.22,1,0.36,1)]]="heroReady()"

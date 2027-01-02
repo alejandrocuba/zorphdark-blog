@@ -10,7 +10,7 @@
       ],
       "startServerCommand": "node scripts/serve-dist.mjs",
       "startServerReadyPattern": "Serving",
-      "numberOfRuns": 1
+      "numberOfRuns": 3
     },
     "assert": {
       "assertions": {
