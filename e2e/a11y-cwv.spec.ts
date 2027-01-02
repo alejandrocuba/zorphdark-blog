@@ -42,6 +42,8 @@ test.describe('Accessibility & mobile layout guardrails', () => {
 
     const notFoundResp = await page.goto('/2099/01/no-existe.html');
     expect(notFoundResp?.status()).toBe(404);
+    const footer = page.locator('zd-footer footer');
+    await expect(footer).toHaveCSS('opacity', '1');
     await expectNoBlockingAxe(page);
   });
 });
