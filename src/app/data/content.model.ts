@@ -35,6 +35,8 @@ export interface PostSummary {
   date: string;
   updated: string;
   description: string;
+  excerptHtml?: string;
+  isTruncated?: boolean;
   tags: TagRef[];
   wordCount: number;
 }
@@ -52,6 +54,7 @@ export interface PostNavLink {
   title: string;
   titleHtml?: string;
   originalPath: string;
+  year?: number;
 }
 
 export interface FullPost {
@@ -73,6 +76,7 @@ export interface FullPost {
   commentKey: string;
   commentCount: number;
   adjacent?: { prev: PostNavLink | null; next: PostNavLink | null };
+  related?: PostNavLink[];
 }
 
 export interface StaticPageContent {

@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildCanonicalUrl,
+  consumePostTitleClick,
   formatSpanishDate,
+  hasMeaningfulUpdate,
   isLegacyHtmlPath,
+  markPostTitleClick,
   parsePostPath,
   postTitleTransitionName,
   readingMinutes,
@@ -39,8 +42,22 @@ describe('slug-utils', () => {
   });
 
   it('formats dates in Spanish and computes reading time', () => {
-    expect(formatSpanishDate('2025-05-10T12:00:00Z')).toContain('2025');
+    expect(formatSpanishDate('2026-10-12T03:24:50.804Z')).toBe('12 de octubre de 2026');
     expect(readingMinutes(32)).toBe(1);
     expect(readingMinutes(450)).toBe(3);
+  });
+
+  it('detects meaningful updates on a later UTC calendar day', () => {
+    expect(hasMeaningfulUpdate('2025-05-10T12:00:00Z')).toBe(false);
+    expect(hasMeaningfulUpdate('2025-05-10T12:00:00Z', '2025-05-10T12:05:00Z')).toBe(false);
+    expect(hasMeaningfulUpdate('2025-05-10T12:00:00Z', '2025-05-11T00:01:00Z')).toBe(true);
+    expect(hasMeaningfulUpdate('2025-05-10T12:00:00Z', '2025-05-09T12:00:00Z')).toBe(false);
+  });
+
+  it('tracks post-title clicks as a single-use flag for View Transitions', () => {
+    expect(consumePostTitleClick()).toBe(false);
+    markPostTitleClick();
+    expect(consumePostTitleClick()).toBe(true);
+    expect(consumePostTitleClick()).toBe(false);
   });
 });
