@@ -10,9 +10,9 @@ import { RouterLink } from '@angular/router';
     <a
       routerLink="/"
       aria-label="ZorphDark — Inicio"
-      class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--zd-text-primary)] bg-[var(--zd-bg-surface)]/70 font-[family-name:var(--zd-font-display)] text-lg tracking-tight text-[var(--zd-text-primary)] transition-colors hover:border-[var(--zd-accent-sage)] hover:text-[var(--zd-accent-sage)] hover:no-underline"
+      class="zd-brand-wordmark inline-flex min-h-11 items-center px-1 text-[var(--zd-text-primary)] transition-colors hover:text-[var(--zd-accent-sage)] hover:no-underline"
     >
-      <span aria-hidden="true">zD</span>
+      <span aria-hidden="true">ZorphDark</span>
     </a>
   `,
 })

@@ -1,4 +1,4 @@
-import { TestBed } from '@angular/core/testing';
+import { DeferBlockState, TestBed } from '@angular/core/testing';
 import { DOCUMENT } from '@angular/common';
 import { ActivatedRoute, provideRouter } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
@@ -19,7 +19,7 @@ describe('extractFirstImageUrl', () => {
 });
 
 describe('PostPage', () => {
-  it('renders resolved article, adjacent navigation links, comments, and BlogPosting image JSON-LD', async () => {
+  it('renders resolved article, related posts list, comments, and BlogPosting image JSON-LD', async () => {
     ensureTestBed();
     const data$ = new BehaviorSubject({
       resolved: {
@@ -40,10 +40,10 @@ describe('PostPage', () => {
           contentHtml: '<p>Cuerpo del ensayo</p><img src="/images/posts/hero.webp" alt="Hero">',
           commentKey: 'ensayo-de-prueba',
           commentCount: 1,
-        },
-        adjacent: {
-          prev: { title: 'Anterior', originalPath: '/2025/04/anterior.html' },
-          next: { title: 'Siguiente', originalPath: '/2025/06/siguiente.html' },
+          related: [
+            { title: 'Relacionado uno', originalPath: '/2025/04/relacionado-uno.html' },
+            { title: 'Relacionado dos', originalPath: '/2025/06/relacionado-dos.html' },
+          ],
         },
         comments: [
           {
@@ -70,8 +70,16 @@ describe('PostPage', () => {
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('h1')?.textContent?.trim()).toBe('Ensayo de prueba');
     expect(el.textContent).toContain('Cuerpo del ensayo');
-    expect(el.querySelector('a[href="/2025/04/anterior.html"]')?.textContent).toContain('Anterior');
-    expect(el.querySelector('a[href="/2025/06/siguiente.html"]')?.textContent).toContain('Siguiente');
+    expect(el.textContent).toContain('Posts relacionados');
+    expect(el.querySelector('a[href="/2025/04/relacionado-uno.html"]')?.textContent).toContain('Relacionado uno');
+    expect(el.querySelector('a[href="/2025/06/relacionado-dos.html"]')?.textContent).toContain('Relacionado dos');
+    expect(el.textContent).not.toContain('Anterior');
+    expect(el.textContent).not.toContain('Siguiente');
+    const deferBlocks = await fixture.getDeferBlocks();
+    expect(deferBlocks.length).toBe(1);
+    await deferBlocks[0].render(DeferBlockState.Complete);
+    fixture.detectChanges();
+
     expect(el.textContent).toContain('Buen texto');
 
     const doc = TestBed.inject(DOCUMENT);

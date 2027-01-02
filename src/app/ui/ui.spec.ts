@@ -4,6 +4,7 @@ import { describe, expect, it, beforeEach } from 'vitest';
 import { ensureTestBed } from '../../test-setup';
 import { ArticleCard } from './article-card';
 import { ArticleHeader } from './article-header';
+import { CommentsSection } from './comments-section';
 
 describe('ArticleCard & ArticleHeader', () => {
   beforeEach(() => ensureTestBed());
@@ -29,29 +30,53 @@ describe('ArticleCard & ArticleHeader', () => {
 
     const el = fixture.nativeElement as HTMLElement;
     expect(el.textContent).toContain('Encélado');
-    expect(el.textContent).toContain('Leer entrada completa');
+    expect(el.textContent).toContain('Leer post completo');
+    expect(el.querySelector('time')?.getAttribute('datetime')).toBe('2025-01-10T10:00:00Z');
     expect(el.querySelector('a[href="/etiqueta/ciencia-ficcion"]')).not.toBeNull();
     expect(el.querySelector('h2')?.style.viewTransitionName).toBe('post-title-encelado');
   });
 
-  it('renders ArticleHeader with single h1 and time element', async () => {
+  it('renders ArticleHeader with single h1', async () => {
     await TestBed.configureTestingModule({
       imports: [ArticleHeader],
-      providers: [provideRouter([])],
     }).compileComponents();
 
     const fixture = TestBed.createComponent(ArticleHeader);
     fixture.componentRef.setInput('title', 'Infoxicados');
     fixture.componentRef.setInput('slug', 'infoxicados');
-    fixture.componentRef.setInput('year', 2024);
-    fixture.componentRef.setInput('date', '2024-06-15T12:00:00Z');
-    fixture.componentRef.setInput('wordCount', 42);
-    fixture.componentRef.setInput('tags', [{ name: 'ideas', slug: 'ideas' }]);
     fixture.detectChanges();
 
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelectorAll('h1').length).toBe(1);
-    expect(el.querySelector('time')?.getAttribute('datetime')).toBe('2024-06-15T12:00:00Z');
-    expect(el.textContent).toContain('42 palabras');
+    expect(el.textContent).toContain('Infoxicados');
+    expect(el.textContent).not.toContain('min de lectura');
+    expect(el.textContent).not.toContain('palabras');
+  });
+
+  it('hides CommentsSection when empty and renders Blogger heading when populated', async () => {
+    await TestBed.configureTestingModule({
+      imports: [CommentsSection],
+      providers: [provideRouter([])],
+    }).compileComponents();
+
+    const emptyFixture = TestBed.createComponent(CommentsSection);
+    emptyFixture.componentRef.setInput('comments', []);
+    emptyFixture.detectChanges();
+    expect(emptyFixture.nativeElement.querySelector('section')).toBeNull();
+
+    const populatedFixture = TestBed.createComponent(CommentsSection);
+    populatedFixture.componentRef.setInput('comments', [
+      {
+        id: '1',
+        author: 'Lector',
+        date: '2020-05-10T12:00:00Z',
+        contentHtml: '<p>Excelente texto.</p>',
+      },
+    ]);
+    populatedFixture.detectChanges();
+    const el = populatedFixture.nativeElement as HTMLElement;
+    expect(el.textContent).toContain('Comentarios archivados');
+    expect(el.textContent).not.toContain('(1)');
+    expect(el.querySelector('article header time')?.getAttribute('datetime')).toBe('2020-05-10T12:00:00Z');
   });
 });

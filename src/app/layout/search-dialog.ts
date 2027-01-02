@@ -38,7 +38,7 @@ interface PagefindModule {
     >
       <div class="flex flex-col gap-4 p-5 sm:p-6">
         <div class="flex items-center justify-between gap-4">
-          <h2 id="zd-search-title" class="text-2xl text-[var(--zd-text-primary)]">Buscar en el archivo</h2>
+          <h2 id="zd-search-title" class="text-2xl text-[var(--zd-text-primary)]">Archivo</h2>
           <button
             type="button"
             (click)="close()"

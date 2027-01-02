@@ -27,6 +27,11 @@ describe('YearPage', () => {
       ],
     });
     const mockStore = {
+      getYears: () => [
+        { year: 2026, count: 4 },
+        { year: 2025, count: 1 },
+        { year: 2024, count: 3 },
+      ],
       getAdjacentYears: () => ({ prev: 2024, next: 2026 }),
     };
 
