@@ -11,7 +11,9 @@ import {
   // @ts-expect-error ESM build script module without declaration file
 } from '../../../scripts/new-post.mjs';
 // @ts-expect-error ESM build script module without declaration file
-import { formatTitle, isSafeUrl, markdownToHtml, parseFrontmatter, sanitizeHtml } from '../../../scripts/build-content.mjs';
+import { computeRelatedPosts, extractInternalPostLinks, formatTitle, isSafeUrl, markdownToHtml, parseFrontmatter, prioritizeFirstImage, sanitizeHtml } from '../../../scripts/build-content.mjs';
+// @ts-expect-error ESM build script module without declaration file
+import { upsertUpdatedFrontmatter } from '../../../scripts/update-post-timestamps.mjs';
 
 const tempDirs: string[] = [];
 
@@ -135,5 +137,108 @@ describe('build-content.mjs helpers', () => {
     const html = markdownToHtml('*Hola* mundo\n\n**Segunda** línea', false);
     expect(html).toContain('<p><em>Hola</em> mundo</p>');
     expect(html).toContain('<p><strong>Segunda</strong> línea</p>');
+  });
+});
+
+describe('update-post-timestamps.mjs', () => {
+  const iso = '2027-01-02T06:42:00.000Z';
+
+  it('replaces an existing updated field in place', () => {
+    const input = `---\ntitle: Test\ndate: '2025-01-01T00:00:00.000Z'\nupdated: '2025-01-02T00:00:00.000Z'\n---\n\nBody\n`;
+    const result = upsertUpdatedFrontmatter(input, iso);
+    expect(result).toContain(`updated: '${iso}'`);
+    expect(result).not.toContain('2025-01-02');
+    expect(result.endsWith('\n\nBody\n')).toBe(true);
+  });
+
+  it('inserts updated right after date when missing', () => {
+    const input = `---\ntitle: Test\ndate: '2025-01-01T00:00:00.000Z'\ntags: []\n---\n\nBody`;
+    const result = upsertUpdatedFrontmatter(input, iso);
+    expect(result).toBe(`---\ntitle: Test\ndate: '2025-01-01T00:00:00.000Z'\nupdated: '${iso}'\ntags: []\n---\n\nBody`);
+  });
+
+  it('appends updated when neither updated nor date exists', () => {
+    const input = `---\ntitle: Test\n---\n\nBody`;
+    const result = upsertUpdatedFrontmatter(input, iso);
+    expect(result).toBe(`---\ntitle: Test\nupdated: '${iso}'\n---\n\nBody`);
+  });
+
+  it('leaves content unchanged when there is no frontmatter', () => {
+    const input = `# Just markdown\n\nBody`;
+    expect(upsertUpdatedFrontmatter(input, iso)).toBe(input);
+  });
+});
+
+describe('related posts algorithm', () => {
+  it('extracts normalized internal post links and ignores external or non-post URLs', () => {
+    const html = `
+      <p>
+        <a href="https://www.zorphdark.com/2023/06/generativos.html#top">Gen</a>
+        <a href="/2024/01/otra.html?ref=1">Otra</a>
+        <a href="/p/me.html">Me</a>
+        <a href="https://example.com/2024/01/ext.html">Ext</a>
+      </p>
+    `;
+    expect(Array.from(extractInternalPostLinks(html))).toEqual([
+      '/2023/06/generativos.html',
+      '/2024/01/otra.html',
+    ]);
+  });
+
+  it('prioritizes internal links and backlinks over shared generic tags', () => {
+    const posts = [
+      {
+        title: 'Source',
+        originalPath: '/2026/04/source.html',
+        year: 2026,
+        date: '2026-04-08T00:00:00Z',
+        tagSlugs: ['ideas'],
+        contentHtml: '<p><a href="https://www.zorphdark.com/2023/06/linked.html">L</a></p>',
+      },
+      {
+        title: 'Linked',
+        originalPath: '/2023/06/linked.html',
+        year: 2023,
+        date: '2023-06-01T00:00:00Z',
+        tagSlugs: [],
+        contentHtml: '<p>Target</p>',
+      },
+      {
+        title: 'Backlink',
+        originalPath: '/2026/05/backlink.html',
+        year: 2026,
+        date: '2026-05-01T00:00:00Z',
+        tagSlugs: [],
+        contentHtml: '<p><a href="/2026/04/source.html">Ref</a></p>',
+      },
+      {
+        title: 'TagOnly',
+        originalPath: '/2026/03/tag-only.html',
+        year: 2026,
+        date: '2026-03-01T00:00:00Z',
+        tagSlugs: ['ideas'],
+        contentHtml: '<p>Same tag</p>',
+      },
+    ];
+
+    const related = computeRelatedPosts(posts, 3).get('/2026/04/source.html') ?? [];
+    expect(related.map((r: { originalPath: string }) => r.originalPath)).toEqual([
+      '/2023/06/linked.html',
+      '/2026/05/backlink.html',
+      '/2026/03/tag-only.html',
+    ]);
+  });
+
+  it('promotes only the first image to eager + high fetchpriority and keeps self-closing syntax', () => {
+    const html =
+      '<p>Hi</p><img alt="" loading="lazy" src="/images/posts/a.webp" /><img alt="" loading="lazy" src="/images/posts/b.webp" />';
+    const out = prioritizeFirstImage(html);
+    expect(out).toContain('<img alt="" loading="eager" src="/images/posts/a.webp" fetchpriority="high" />');
+    expect(out).toContain('<img alt="" loading="lazy" src="/images/posts/b.webp" />');
+  });
+
+  it('adds loading="eager" and fetchpriority="high" when first image omits loading', () => {
+    const out = prioritizeFirstImage('<img src="/images/posts/a.webp" alt="A">');
+    expect(out).toBe('<img src="/images/posts/a.webp" alt="A" loading="eager" fetchpriority="high">');
   });
 });

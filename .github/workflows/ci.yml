@@ -4,6 +4,9 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   checks:
     name: Typecheck, Audit & Unit Tests
@@ -21,6 +24,7 @@ jobs:
       - run: pnpm run typecheck
       - run: pnpm audit --audit-level=high
       - run: pnpm test
+      - run: pnpm run test:worker
 
   e2e:
     name: Build, Budget, Playwright & Lighthouse

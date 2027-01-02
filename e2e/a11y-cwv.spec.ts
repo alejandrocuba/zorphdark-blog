@@ -28,7 +28,7 @@ test.describe('Accessibility & mobile layout guardrails', () => {
 
   test('post, tag, and 404 pages have zero serious/critical axe violations', async ({ page }) => {
     await page.goto('/2025/');
-    const firstPostHref = await page.locator('ul li a').first().getAttribute('href');
+    const firstPostHref = await page.locator('article h2 a').first().getAttribute('href');
     expect(firstPostHref).toBeTruthy();
 
     await page.goto(firstPostHref!);
@@ -37,8 +37,13 @@ test.describe('Accessibility & mobile layout guardrails', () => {
     await page.goto('/etiqueta/ciencia-ficcion/');
     await expectNoBlockingAxe(page);
 
+    await page.goto('/p/me.html');
+    await expectNoBlockingAxe(page);
+
     const notFoundResp = await page.goto('/2099/01/no-existe.html');
     expect(notFoundResp?.status()).toBe(404);
+    const footer = page.locator('zd-footer footer');
+    await expect(footer).toHaveCSS('opacity', '1');
     await expectNoBlockingAxe(page);
   });
 });

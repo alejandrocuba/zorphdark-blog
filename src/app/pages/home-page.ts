@@ -25,28 +25,59 @@ import { ArticleCard } from '../ui/article-card';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (heroPost(); as lead) {
-      <section class="zd-hero-backdrop flex min-h-[calc(100svh-var(--zd-header-height))] flex-col justify-between pt-8 pb-12 sm:pt-14 sm:pb-16">
+      <section
+        class="zd-hero-backdrop relative grid"
+        [class.transition-[grid-template-rows]]="heroReady()"
+        [class.duration-[600ms]]="heroReady()"
+        [class.ease-[cubic-bezier(0.22,1,0.36,1)]]="heroReady()"
+        [class.min-h-[calc(100svh-var(--zd-header-height))]]="heroSpacerPx() === null"
+        [class.grid-rows-[1fr_auto_1fr]]="heroSpacerPx() === null"
+        [style.grid-template-rows]="heroGridRows()"
+      >
         <img
           src="/images/hero-home.webp"
           alt=""
           width="1344"
           height="756"
           fetchpriority="high"
-          decoding="async"
+          decoding="sync"
           class="zd-hero-image"
+          [class.transition-[opacity,transform]]="heroReady()"
+          [class.duration-[600ms]]="heroReady()"
+          [class.ease-[cubic-bezier(0.22,1,0.36,1)]]="heroReady()"
+          [class.!opacity-0]="scrolled()"
+          [class.scale-[1.03]]="scrolled()"
         />
-        <div class="zd-hero-scrim" aria-hidden="true"></div>
+        <div
+          class="zd-hero-scrim"
+          [class.transition-opacity]="heroReady()"
+          [class.duration-[600ms]]="heroReady()"
+          [class.ease-[cubic-bezier(0.22,1,0.36,1)]]="heroReady()"
+          [class.opacity-0]="scrolled()"
+          aria-hidden="true"
+        ></div>
 
-        <div class="zd-reading-lane relative z-10 my-auto py-8">
+        <div class="min-h-0 overflow-hidden" aria-hidden="true"></div>
+
+        <div #heroPostWrap class="zd-reading-lane relative z-10 py-12">
           <zd-article-card [post]="lead" [useH1]="true" />
         </div>
 
-        <div class="relative z-10 flex justify-center pt-4">
+        <div
+          class="relative z-10 flex min-h-0 items-end justify-center overflow-hidden"
+          [class.transition-opacity]="heroReady()"
+          [class.duration-[450ms]]="heroReady()"
+          [class.ease-[cubic-bezier(0.22,1,0.36,1)]]="heroReady()"
+          [class.opacity-100]="!scrolled()"
+          [class.opacity-0]="scrolled()"
+          [class.pointer-events-none]="scrolled()"
+          [attr.inert]="scrolled() ? '' : null"
+        >
           <a
             href="#entradas-recientes"
             (click)="scrollToRecent($event)"
-            aria-label="Desplazarse a más entradas"
-            class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-[var(--zd-text-secondary)] transition-colors hover:text-[var(--zd-accent-sage)]"
+            aria-label="Desplazarse a más posts"
+            class="mb-6 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-[var(--zd-text-secondary)] transition-colors hover:text-[var(--zd-accent-sage)]"
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
@@ -61,7 +92,16 @@ import { ArticleCard } from '../ui/article-card';
       </section>
     }
 
-    <section #recentSection id="entradas-recientes" aria-label="Entradas recientes" class="zd-reading-lane py-10">
+    <section #recentSection id="entradas-recientes" aria-label="Posts recientes" class="zd-reading-lane pb-10">
+      @if (feedPosts().length > 0) {
+        <hr
+          [class.transition-opacity]="heroReady()"
+          [class.duration-[600ms]]="heroReady()"
+          [class.ease-[cubic-bezier(0.22,1,0.36,1)]]="heroReady()"
+          [class.opacity-0]="!scrolled()"
+          [class.opacity-100]="scrolled()"
+        />
+      }
       <div class="flex flex-col">
         @for (post of feedPosts(); track post.originalPath; let isLast = $last) {
           <div class="py-12">
@@ -74,25 +114,31 @@ import { ArticleCard } from '../ui/article-card';
       </div>
 
       @if (loadError()) {
-        <p class="mt-6 text-base text-[var(--zd-danger-text)]">{{ loadError() }}</p>
-      }
-
-      @if (hasMore()) {
-        <div #sentinel class="mt-10 flex flex-col items-center gap-4 border-t border-[var(--zd-border-hairline)] pt-10">
+        <div class="mt-8 flex flex-col items-center gap-3 text-center">
+          <p class="m-0 text-base text-[var(--zd-danger-text)]">{{ loadError() }}</p>
           <button
             type="button"
             (click)="loadNextPage()"
-            [disabled]="isLoading()"
-            class="inline-flex min-h-11 items-center justify-center rounded-full border border-[var(--zd-border-strong)] bg-[var(--zd-bg-surface)] px-7 py-2.5 text-base text-[var(--zd-text-primary)] transition-colors hover:border-[var(--zd-accent-sage)] hover:text-[var(--zd-accent-sage)] disabled:opacity-60"
+            class="inline-flex min-h-11 items-center justify-center rounded-[var(--zd-radius-sm)] border border-[var(--zd-border-strong)] bg-[var(--zd-bg-surface)] px-5 py-2 text-base text-[var(--zd-text-primary)] transition-colors hover:border-[var(--zd-accent-sage)] hover:text-[var(--zd-accent-sage)]"
           >
-            @if (isLoading()) {
-              Cargando…
-            } @else {
-              Cargar más
-            }
+            Reintentar
           </button>
-          <p class="text-base text-[var(--zd-text-secondary)]">
-            Mostrando {{ posts().length }} de {{ totalPosts }} entradas
+        </div>
+      }
+
+      @if (hasMore()) {
+        <div #sentinel class="mt-10 flex flex-col items-center gap-3 py-8">
+          @if (isLoading()) {
+            <div role="status" aria-live="polite" class="inline-flex min-h-11 items-center gap-2.5 text-base text-[var(--zd-text-secondary)]">
+              <span
+                aria-hidden="true"
+                class="h-4 w-4 rounded-full border-2 border-[var(--zd-border-strong)] border-t-[var(--zd-accent-sage)] motion-safe:animate-spin"
+              ></span>
+              <span>Cargando más posts…</span>
+            </div>
+          }
+          <p class="m-0 text-sm tabular-nums text-[var(--zd-text-secondary)]">
+            Mostrando {{ posts().length }} de {{ totalPosts }} posts
           </p>
         </div>
       }
@@ -105,10 +151,13 @@ export class HomePage implements OnInit, AfterViewInit, OnDestroy {
   private readonly seo = inject(SeoMeta);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly doc = inject(DOCUMENT);
+  private readonly heroPostWrapRef = viewChild<ElementRef<HTMLElement>>('heroPostWrap');
   private readonly recentSectionRef = viewChild<ElementRef<HTMLElement>>('recentSection');
   private readonly sentinelRef = viewChild<ElementRef<HTMLElement>>('sentinel');
 
   private observer: IntersectionObserver | null = null;
+  private scrollListener: (() => void) | null = null;
+  private resizeListener: (() => void) | null = null;
   private readonly loadedPages = new Set<number>();
   private loadingLock = false;
   readonly pagination = this.store.getPaginationMeta();
@@ -119,21 +168,47 @@ export class HomePage implements OnInit, AfterViewInit, OnDestroy {
   readonly hasMore = signal(this.pagination.totalPages > 1);
   readonly isLoading = signal(false);
   readonly loadError = signal('');
+  readonly scrolled = signal(false);
+  readonly heroSpacerPx = signal<number | null>(null);
+  readonly heroReady = signal(false);
+  private readyRafId: number | null = null;
+
+  heroGridRows(): string | null {
+    const spacer = this.heroSpacerPx();
+    if (spacer === null) {
+      return null;
+    }
+    const edge = this.scrolled() ? '0px' : `${spacer}px`;
+    return `${edge} auto ${edge}`;
+  }
 
   scrollToRecent(event: MouseEvent): void {
     event.preventDefault();
+    const wasCollapsed = this.scrolled();
+    this.scrolled.set(true);
     if (!isPlatformBrowser(this.platformId)) {
       return;
     }
-    const target = this.recentSectionRef()?.nativeElement;
-    if (!target) {
+    const view = this.doc.defaultView;
+    const target = this.recentSectionRef()?.nativeElement.querySelector('h2');
+    if (!view || !target) {
       return;
     }
-    const view = this.doc.defaultView;
     const prefersReduced =
-      typeof view?.matchMedia === 'function' &&
+      typeof view.matchMedia === 'function' &&
       view.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+    const measuredSpacer = this.heroSpacerPx();
+    const spacerCollapse = wasCollapsed
+      ? 0
+      : measuredSpacer !== null
+        ? measuredSpacer * 2
+        : 0;
+    const headerOffset = 24;
+    const targetY = Math.max(
+      0,
+      target.getBoundingClientRect().top + view.scrollY - spacerCollapse - headerOffset,
+    );
+    view.scrollTo({ top: targetY, behavior: prefersReduced ? 'auto' : 'smooth' });
   }
 
   heroPost(): FeedPostItem | null {
@@ -158,7 +233,7 @@ export class HomePage implements OnInit, AfterViewInit, OnDestroy {
 
   async ngOnInit(): Promise<void> {
     this.seo.update({
-      title: 'ZorphDark — ...liberando ideas posteriores a esta década',
+      title: 'ZorphDark - Liberando ideas posteriores a esta década',
       description:
         '...liberando ideas posteriores a esta década. Microensayos, ciencia ficción, tecnología y reflexiones por Alejandro Cuba Ruiz.',
       path: '/',
@@ -185,11 +260,50 @@ export class HomePage implements OnInit, AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     this.setupObserver();
+    if (isPlatformBrowser(this.platformId)) {
+      const updateHeroSpacer = () => {
+        const postEl = this.heroPostWrapRef()?.nativeElement;
+        const headerEl = this.doc.querySelector('header');
+        if (!postEl) {
+          return;
+        }
+        const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 56;
+        const slack = Math.max(0, window.innerHeight - headerHeight - postEl.getBoundingClientRect().height);
+        this.heroSpacerPx.set(Math.round(slack / 2));
+      };
+      const updateScrollFlags = () => {
+        this.scrolled.set(window.scrollY > 16);
+      };
+      updateHeroSpacer();
+      updateScrollFlags();
+      this.readyRafId = requestAnimationFrame(() => {
+        this.readyRafId = requestAnimationFrame(() => {
+          this.heroReady.set(true);
+          this.readyRafId = null;
+        });
+      });
+      this.resizeListener = updateHeroSpacer;
+      this.scrollListener = updateScrollFlags;
+      window.addEventListener('resize', this.resizeListener, { passive: true });
+      window.addEventListener('scroll', this.scrollListener, { passive: true });
+    }
   }
 
   ngOnDestroy(): void {
     this.observer?.disconnect();
     this.observer = null;
+    if (this.readyRafId !== null && isPlatformBrowser(this.platformId)) {
+      cancelAnimationFrame(this.readyRafId);
+      this.readyRafId = null;
+    }
+    if (this.scrollListener && isPlatformBrowser(this.platformId)) {
+      window.removeEventListener('scroll', this.scrollListener);
+      this.scrollListener = null;
+    }
+    if (this.resizeListener && isPlatformBrowser(this.platformId)) {
+      window.removeEventListener('resize', this.resizeListener);
+      this.resizeListener = null;
+    }
   }
 
   async loadInitialPage(): Promise<void> {
@@ -203,7 +317,7 @@ export class HomePage implements OnInit, AfterViewInit, OnDestroy {
       this.hasMore.set(this.pagination.totalPages > 1);
       this.loadError.set('');
     } catch {
-      this.loadError.set('No se pudieron cargar las entradas recientes.');
+      this.loadError.set('No se pudieron cargar los posts recientes.');
     } finally {
       this.isLoading.set(false);
     }
@@ -231,7 +345,17 @@ export class HomePage implements OnInit, AfterViewInit, OnDestroy {
     } finally {
       this.isLoading.set(false);
       this.loadingLock = false;
+      this.rearmObserver();
     }
+  }
+
+  private rearmObserver(): void {
+    const el = this.sentinelRef()?.nativeElement;
+    if (!this.observer || !el || !this.hasMore()) {
+      return;
+    }
+    this.observer.unobserve(el);
+    this.observer.observe(el);
   }
 
   private setupObserver(): void {
@@ -248,7 +372,7 @@ export class HomePage implements OnInit, AfterViewInit, OnDestroy {
           void this.loadNextPage();
         }
       },
-      { rootMargin: '0px 0px 120px 0px' },
+      { rootMargin: '0px 0px 400px 0px' },
     );
     this.observer.observe(el);
   }

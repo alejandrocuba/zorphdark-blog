@@ -5,11 +5,12 @@
         "http://127.0.0.1:4173/",
         "http://127.0.0.1:4173/archivo/",
         "http://127.0.0.1:4173/2025/",
-        "http://127.0.0.1:4173/2026/10/internautas.html"
+        "http://127.0.0.1:4173/2026/10/internautas.html",
+        "http://127.0.0.1:4173/p/me.html"
       ],
       "startServerCommand": "node scripts/serve-dist.mjs",
       "startServerReadyPattern": "Serving",
-      "numberOfRuns": 1
+      "numberOfRuns": 3
     },
     "assert": {
       "assertions": {

@@ -45,13 +45,23 @@ Escribe aquí el contenido en Markdown.
 
 Everything else is computed deterministically on build — no manual counters, `prev`/`next` links, word counts, canonical URLs, or tag slugs need to be edited by hand. Adjacent post navigation is derived automatically from the date-sorted index.
 
+### Updating Existing Posts
+
+A Husky `pre-commit` hook (`scripts/update-post-timestamps.mjs`) automatically updates or inserts `updated: '<UTC ISO>'` in the frontmatter of staged modified posts under `src/content/posts/*.md` (newly added posts are ignored). To skip bumping the timestamp on a typo fix:
+
+```bash
+SKIP_POST_UPDATED=1 git commit -m "fix(content): ..."
+```
+
+Dates are rendered with semantic HTML5 `<time datetime="...">` elements: publication date in feed cards and post headers, plus `Actualizado el…` in post headers when `updated` is on a strictly later UTC calendar day than `date`. The same `updated` value feeds `article:modified_time` (Open Graph), `dateModified` (JSON-LD), `sitemap.xml` `<lastmod>`, and `rss.xml` `<lastBuildDate>`.
+
 ## Sitemap, RSS, and Automation
 
 Running `pnpm build` executes three stages in order:
 
 1. `scripts/build-content.mjs` — compiles `src/content/**/*.md` into compact index metadata and lazy JSON chunks.
 2. `vite build` — prerenders all published routes into static HTML via AnalogJS and Nitro.
-3. `scripts/postbuild.mjs` — flattens `.html` routes, ensures a physical `404.html`, regenerates `sitemap.xml`, `rss.xml`, and `llms.txt`, indexes HTML with Pagefind, and scans for forbidden legacy residues.
+3. `scripts/postbuild.mjs` — flattens `.html` routes, ensures a physical `404.html`, regenerates `sitemap.xml`, `rss.xml` (50 latest posts, XML-escaped summaries, `atom:link` auto-discovery), and `llms.txt`, indexes HTML with Pagefind, and scans for forbidden legacy residues.
 
 Because Cloudflare Pages runs `pnpm build` on every push to `main`, `sitemap.xml`, `rss.xml`, `llms.txt`, and the search index stay up to date automatically with no separate GitHub Action required. GitHub Actions only runs PR verification (`ci.yml`), PR title checks (`pr-title-check.yml`), and releases (`release-please.yml`).
 

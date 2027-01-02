@@ -3,10 +3,11 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DomSanitizer, type SafeHtml } from '@angular/platform-browser';
 import type { FullPost, LegacyComment, PostNavLink, TagRef } from '../data/content.model';
-import { CANONICAL_ORIGIN } from '../data/slug-utils';
+import { CANONICAL_ORIGIN, formatSpanishDate, hasMeaningfulUpdate } from '../data/slug-utils';
 import { DEFAULT_OG_IMAGE, SeoMeta } from '../layout/seo-meta';
 import { ArticleHeader } from '../ui/article-header';
 import { CommentsSection } from '../ui/comments-section';
+import { createShareController } from '../ui/share-post';
 import { NotFoundPage } from './not-found-page';
 
 export function extractFirstImageUrl(html: string): string | null {
@@ -32,49 +33,114 @@ export function extractFirstImageUrl(html: string): string | null {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (post(); as entry) {
-      <article class="zd-reading-lane py-12 sm:py-16">
-        <zd-article-header
-          [title]="entry.title"
-          [titleHtml]="entry.titleHtml"
-          [slug]="entry.slug"
-          [year]="entry.year"
-          [date]="entry.date"
-          [wordCount]="entry.wordCount"
-          [tags]="tagRefs(entry)"
-        />
+      <article class="group/post zd-reading-lane py-12 sm:py-16">
+        <div class="mb-8 flex items-center justify-between gap-4">
+          <zd-article-header
+            class="min-w-0"
+            [title]="entry.title"
+            [titleHtml]="entry.titleHtml"
+            [slug]="entry.slug"
+          />
+          <button
+            type="button"
+            (click)="share(entry)"
+            [attr.title]="copied() ? 'Enlace copiado' : 'Compartir'"
+            [attr.aria-label]="copied() ? 'Enlace copiado' : 'Compartir ' + entry.title"
+            class="-me-3 inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full px-2 text-base text-[var(--zd-text-secondary)] transition-[opacity,color] duration-150 hover:text-[var(--zd-accent-sage)] focus-visible:opacity-100 group-hover/post:opacity-100 max-sm:opacity-100 [@media(hover:none)]:opacity-100"
+            [class.opacity-0]="!copied()"
+            [class.opacity-100]="copied()"
+          >
+            @if (copied()) {
+              <span>Copiado</span>
+            } @else {
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" />
+              </svg>
+            }
+          </button>
+        </div>
 
         <div class="zd-prose" [innerHTML]="safeContent(entry.contentHtml)"></div>
 
-        <nav
-          aria-label="Navegación entre entradas"
-          class="mt-16 grid grid-cols-1 gap-6 border-t border-[var(--zd-border-hairline)] pt-8 sm:grid-cols-2"
-          data-pagefind-ignore
-        >
-          <div>
-            @if (adjacent().prev; as prev) {
-              <p class="m-0 text-base text-[var(--zd-text-secondary)]">Anterior</p>
-              <a [routerLink]="prev.originalPath" class="mt-1 inline-flex min-h-11 items-center text-base text-[var(--zd-accent-sage)]">
-                ← <span class="ml-1" [innerHTML]="prev.titleHtml || prev.title"></span>
-              </a>
+        <footer class="mt-8 flex flex-col">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-base leading-snug text-[var(--zd-text-secondary)]">
+            <time [attr.datetime]="entry.date">
+              {{ datePrefix(entry) }}
+              <a
+                [routerLink]="'/' + entry.year"
+                class="tabular-nums text-[var(--zd-text-secondary)] no-underline transition-colors hover:text-[var(--zd-accent-sage)] hover:underline hover:underline-offset-4"
+              >{{ entry.year }}</a>
+            </time>
+            @if (showUpdated(entry)) {
+              <span>
+                (actualizado el
+                <time [attr.datetime]="entry.updated">{{ formatDate(entry.updated) }}</time>)
+              </span>
             }
           </div>
-          <div class="sm:text-right">
-            @if (adjacent().next; as next) {
-              <p class="m-0 text-base text-[var(--zd-text-secondary)]">Siguiente</p>
-              <a [routerLink]="next.originalPath" class="mt-1 inline-flex min-h-11 items-center text-base text-[var(--zd-accent-sage)]">
-                <span class="mr-1" [innerHTML]="next.titleHtml || next.title"></span> →
-              </a>
-            }
-          </div>
-        </nav>
 
-        <zd-comments-section [comments]="comments()" />
+          @if (tagRefs(entry).length > 0) {
+            <nav aria-label="Etiquetas del post" class="-ms-2.5 mt-1.5 flex flex-wrap items-center gap-x-1 gap-y-0">
+              @for (tag of tagRefs(entry); track tag.slug) {
+                <a
+                  [routerLink]="'/etiqueta/' + tag.slug"
+                  rel="tag"
+                  class="inline-flex min-h-11 items-center rounded-[var(--zd-radius-sm)] px-2.5 py-2 text-base text-[var(--zd-text-primary)] transition-colors hover:bg-[var(--zd-accent-sage-soft)] hover:text-[var(--zd-accent-sage)] hover:no-underline"
+                >
+                  #{{ tag.name }}
+                </a>
+              }
+            </nav>
+          }
+        </footer>
+
+        @if (entry.related?.length) {
+          <hr class="mt-12 mb-12" />
+          <aside
+            aria-labelledby="related-posts-heading"
+            data-pagefind-ignore
+          >
+            <h2 id="related-posts-heading" class="zd-eyebrow-heading m-0 mb-4">
+              Posts relacionados
+            </h2>
+            <nav aria-label="Posts relacionados">
+              <ul class="m-0 list-disc space-y-0.5 ps-5 marker:text-[var(--zd-text-muted)]">
+                @for (item of entry.related; track item.originalPath) {
+                  <li>
+                    <div class="inline-flex min-h-11 flex-wrap items-baseline gap-x-2">
+                      <a
+                        [routerLink]="item.originalPath"
+                        class="text-base text-[var(--zd-text-primary)] no-underline hover:text-[var(--zd-accent-sage)] hover:underline hover:underline-offset-4"
+                        [innerHTML]="item.titleHtml || item.title"
+                      ></a>
+                      @if (item.year) {
+                        <time
+                          [attr.datetime]="item.year"
+                          class="text-base tabular-nums text-[var(--zd-text-secondary)]"
+                        >{{ item.year }}</time>
+                      }
+                    </div>
+                  </li>
+                }
+              </ul>
+            </nav>
+          </aside>
+        }
+
+        @if (comments().length > 0) {
+          @defer (hydrate on viewport) {
+            <zd-comments-section [comments]="comments()" />
+          }
+        }
       </article>
     } @else if (notFound()) {
       <zd-not-found-page />
     } @else {
       <div class="zd-reading-lane py-16 text-base text-[var(--zd-text-secondary)]">
-        Cargando entrada…
+        Cargando post…
       </div>
     }
   `,
@@ -84,11 +150,13 @@ export class PostPage implements OnInit {
   private readonly seo = inject(SeoMeta);
   private readonly sanitizer = inject(DomSanitizer);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly shareCtrl = createShareController();
 
   readonly post = signal<FullPost | null>(null);
   readonly adjacent = signal<{ prev: PostNavLink | null; next: PostNavLink | null }>({ prev: null, next: null });
   readonly comments = signal<LegacyComment[]>([]);
   readonly notFound = signal(false);
+  readonly copied = this.shareCtrl.copied;
 
   ngOnInit(): void {
     this.route.data.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((data) => {
@@ -136,6 +204,11 @@ export class PostPage implements OnInit {
             dateModified: entry.updated || entry.date,
             inLanguage: 'es',
             wordCount: entry.wordCount,
+            ...(entry.tags.length > 0 ? { keywords: entry.tags } : {}),
+            ...(entry.commentCount > 0 ? { commentCount: entry.commentCount } : {}),
+            ...(entry.related?.length
+              ? { relatedLink: entry.related.map((item) => `${CANONICAL_ORIGIN}${item.originalPath}`) }
+              : {}),
             mainEntityOfPage: entry.canonicalUrl,
             url: entry.canonicalUrl,
             author: {
@@ -192,5 +265,23 @@ export class PostPage implements OnInit {
 
   safeContent(html: string): SafeHtml {
     return this.sanitizer.bypassSecurityTrustHtml(html);
+  }
+
+  formatDate(iso: string): string {
+    return formatSpanishDate(iso);
+  }
+
+  datePrefix(entry: FullPost): string {
+    const formatted = formatSpanishDate(entry.date);
+    const yearStr = String(entry.year);
+    return formatted.endsWith(yearStr) ? formatted.slice(0, -yearStr.length).trimEnd() : formatted;
+  }
+
+  showUpdated(entry: FullPost): boolean {
+    return hasMeaningfulUpdate(entry.date, entry.updated);
+  }
+
+  share(entry: FullPost): Promise<void> {
+    return this.shareCtrl.share(entry.title, entry.originalPath);
   }
 }

@@ -335,8 +335,8 @@ function buildDescription(plainText) {
 }
 
 function buildExcerpt(contentHtml) {
-  const MAX_EXCERPT_BLOCKS = 3;
-  const MAX_EXCERPT_WORDS = 95;
+  const MAX_EXCERPT_BLOCKS = 20;
+  const MAX_EXCERPT_WORDS = 500;
   const plainWords = countWords(stripHtml(contentHtml));
   if (plainWords <= MAX_EXCERPT_WORDS) {
     return { excerptHtml: contentHtml, isTruncated: false };
@@ -466,6 +466,146 @@ function normalizeEntry(filePath, isPage) {
   };
 }
 
+const RELATED_POSTS_LIMIT = 4;
+
+/**
+ * Promotes the first image in a post body to eager + high fetch priority so
+ * SSR prerendered article pages never delay their LCP image (avoids NG0913).
+ */
+export function prioritizeFirstImage(html) {
+  if (!html) return html;
+  return html.replace(/<img\b([^>]*?)(\s*\/?)>/i, (_full, attrs, selfClose) => {
+    let next = attrs.replace(/\bloading\s*=\s*"lazy"/i, 'loading="eager"');
+    if (!/\bloading\s*=/i.test(next)) {
+      next = `${next} loading="eager"`;
+    }
+    if (!/\bfetchpriority\s*=/i.test(next)) {
+      next = `${next} fetchpriority="high"`;
+    }
+    return `<img${next}${selfClose}>`;
+  });
+}
+
+/**
+ * Extracts normalized internal post paths (`/YYYY/MM/slug.html`) referenced in HTML.
+ */
+export function extractInternalPostLinks(html) {
+  const links = new Set();
+  if (!html) return links;
+  const hrefRegex = /\bhref\s*=\s*"([^"]+)"/gi;
+  for (const match of html.matchAll(hrefRegex)) {
+    const raw = match[1].trim();
+    if (!raw) continue;
+    let parsed;
+    try {
+      parsed = new URL(raw, CANONICAL_ORIGIN);
+    } catch {
+      continue;
+    }
+    if (parsed.origin !== CANONICAL_ORIGIN) continue;
+    const clean = parsed.pathname;
+    if (/^\/\d{4}\/\d{2}\/[^/]+\.html$/.test(clean)) {
+      links.add(clean);
+    }
+  }
+  return links;
+}
+
+/**
+ * Computes top related posts for every post using:
+ * 1. Internal hyperlink graph (outgoing links + backlinks)
+ * 2. IDF-weighted shared tags (rare tags count more than generic ones like `ideas`)
+ * 3. Mild temporal closeness tie-breaker
+ *
+ * Returns a Map keyed by `originalPath` -> compact `{ title, titleHtml?, originalPath }[]`.
+ */
+export function computeRelatedPosts(posts, limit = RELATED_POSTS_LIMIT) {
+  const totalPosts = posts.length;
+  const byPath = new Map(posts.map((p) => [p.originalPath, p]));
+  const outgoing = new Map();
+  const incoming = new Map();
+  const tagToPosts = new Map();
+
+  for (const post of posts) {
+    const out = new Set();
+    for (const target of extractInternalPostLinks(post.contentHtml)) {
+      if (target !== post.originalPath && byPath.has(target)) {
+        out.add(target);
+        if (!incoming.has(target)) incoming.set(target, new Set());
+        incoming.get(target).add(post.originalPath);
+      }
+    }
+    outgoing.set(post.originalPath, out);
+
+    for (const slug of post.tagSlugs) {
+      if (!tagToPosts.has(slug)) tagToPosts.set(slug, []);
+      tagToPosts.get(slug).push(post.originalPath);
+    }
+  }
+
+  const tagIdf = new Map();
+  for (const [slug, list] of tagToPosts.entries()) {
+    tagIdf.set(slug, Math.log(1 + totalPosts / list.length));
+  }
+
+  const relatedMap = new Map();
+
+  for (const post of posts) {
+    const scores = new Map();
+    const addScore = (targetPath, points) => {
+      if (targetPath === post.originalPath) return;
+      scores.set(targetPath, (scores.get(targetPath) || 0) + points);
+    };
+
+    // Signal 1: internal hyperlinks (highest priority)
+    for (const target of outgoing.get(post.originalPath) || []) {
+      addScore(target, 10);
+    }
+    for (const source of incoming.get(post.originalPath) || []) {
+      addScore(source, 7);
+    }
+
+    // Signal 2: IDF-weighted shared tags
+    for (const slug of post.tagSlugs) {
+      const weight = tagIdf.get(slug) || 0;
+      const peers = tagToPosts.get(slug) || [];
+      for (const peerPath of peers) {
+        addScore(peerPath, weight);
+      }
+    }
+
+    // Signal 3: mild temporal closeness nudge for scored candidates
+    const ranked = Array.from(scores.entries())
+      .map(([targetPath, baseScore]) => {
+        const candidate = byPath.get(targetPath);
+        const yearDiff = Math.abs((candidate?.year || post.year) - post.year);
+        const closeness = 1 / (1 + yearDiff * 0.15);
+        return {
+          candidate,
+          score: baseScore + closeness * 0.5,
+        };
+      })
+      .filter((entry) => Boolean(entry.candidate))
+      .sort(
+        (a, b) =>
+          b.score - a.score ||
+          new Date(b.candidate.date).getTime() - new Date(a.candidate.date).getTime() ||
+          a.candidate.originalPath.localeCompare(b.candidate.originalPath),
+      )
+      .slice(0, limit)
+      .map(({ candidate }) => ({
+        title: candidate.title,
+        ...(candidate.titleHtml ? { titleHtml: candidate.titleHtml } : {}),
+        originalPath: candidate.originalPath,
+        year: candidate.year,
+      }));
+
+    relatedMap.set(post.originalPath, ranked);
+  }
+
+  return relatedMap;
+}
+
 function runBuild() {
   // 1. Read posts and pages
   const postFiles = fs.existsSync(POSTS_SRC)
@@ -532,6 +672,8 @@ function runBuild() {
     slugCounts.set(post.slug, (slugCounts.get(post.slug) || 0) + 1);
   }
 
+  const relatedMap = computeRelatedPosts(posts, RELATED_POSTS_LIMIT);
+
   for (let i = 0; i < posts.length; i += 1) {
     const post = posts[i];
     const older = i + 1 < posts.length ? posts[i + 1] : null;
@@ -552,12 +694,20 @@ function runBuild() {
           }
         : null,
     };
+    const related = relatedMap.get(post.originalPath) || [];
     const isDuplicateSlug = (slugCounts.get(post.slug) || 0) > 1;
     const { commentKey, commentCount } = findComments(post.year, post.month, post.slug, isDuplicateSlug);
     const outFile = path.join(POSTS_OUT, `${post.year}-${post.month}-${post.slug}.json`);
     fs.writeFileSync(
       outFile,
-      JSON.stringify({ ...post, adjacent, commentKey, commentCount }),
+      JSON.stringify({
+        ...post,
+        contentHtml: prioritizeFirstImage(post.contentHtml),
+        adjacent,
+        related,
+        commentKey,
+        commentCount,
+      }),
       'utf-8',
     );
   }
@@ -663,12 +813,16 @@ function runBuild() {
   cleanDir(TAGS_OUT, (n) => n.endsWith('.json'));
   const byYear = new Map();
   const byTag = new Map();
-  for (const summary of postsIndex) {
+  for (let i = 0; i < posts.length; i += 1) {
+    const p = posts[i];
+    const summary = postsIndex[i];
+    const { excerptHtml, isTruncated } = buildExcerpt(p.contentHtml);
+    const feedItem = { ...summary, excerptHtml, isTruncated };
     if (!byYear.has(summary.year)) byYear.set(summary.year, []);
-    byYear.get(summary.year).push(summary);
+    byYear.get(summary.year).push(feedItem);
     for (const tag of summary.tags) {
       if (!byTag.has(tag.slug)) byTag.set(tag.slug, []);
-      byTag.get(tag.slug).push(summary);
+      byTag.get(tag.slug).push(feedItem);
     }
   }
   for (const [year, list] of byYear.entries()) {

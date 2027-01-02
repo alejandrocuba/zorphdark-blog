@@ -1,16 +1,17 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { combineLatest } from 'rxjs';
 import { ContentStore } from '../data/content-store';
-import type { PostSummary } from '../data/content.model';
-import { CANONICAL_ORIGIN, formatSpanishDate } from '../data/slug-utils';
+import type { FeedPostItem, PostSummary } from '../data/content.model';
+import { CANONICAL_ORIGIN } from '../data/slug-utils';
 import { SeoMeta } from '../layout/seo-meta';
+import { ArticleCard } from '../ui/article-card';
 
 @Component({
   selector: 'zd-tag-page',
   standalone: true,
-  imports: [RouterLink],
+  imports: [ArticleCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="zd-hero-backdrop py-16 sm:py-20">
@@ -26,38 +27,26 @@ import { SeoMeta } from '../layout/seo-meta';
       <div class="zd-hero-scrim" aria-hidden="true"></div>
 
       <div class="zd-reading-lane relative z-10 text-center">
-        <h1 class="zd-display-title m-0 text-[var(--zd-accent-sage)]">
+        <h1 class="zd-section-title m-0 text-[var(--zd-accent-sage)]">
           #{{ tagName() }}
         </h1>
         <p class="mt-3 text-base text-[var(--zd-text-secondary)]">
-          {{ posts().length }} entrada{{ posts().length === 1 ? '' : 's' }} con esta etiqueta
+          {{ posts().length }} post{{ posts().length === 1 ? '' : 's' }} con esta etiqueta
         </p>
       </div>
     </section>
 
-    <section class="zd-reading-lane pb-16">
-      <hr class="mb-6" />
-      <ul class="flex flex-col divide-y divide-[var(--zd-border-hairline)]">
-        @for (post of posts(); track post.originalPath) {
-          <li class="py-7">
-            <h2 class="zd-card-title m-0">
-              <a [routerLink]="post.originalPath" [innerHTML]="post.titleHtml || post.title"></a>
-            </h2>
-            <p class="mt-3 text-base text-[var(--zd-text-secondary)]">{{ post.description }}</p>
-            <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-base text-[var(--zd-text-secondary)]">
-              <time [attr.datetime]="post.date">{{ formatDate(post.date) }}</time>
-              @for (tag of post.tags; track tag.slug) {
-                <a
-                  [routerLink]="'/etiqueta/' + tag.slug"
-                  class="inline-flex min-h-11 items-center text-base text-[var(--zd-accent-sage)]"
-                >
-                  #{{ tag.name }}
-                </a>
-              }
-            </div>
-          </li>
+    <section aria-label="Posts filtrados por etiqueta" class="zd-reading-lane py-10">
+      <div class="flex flex-col">
+        @for (post of posts(); track post.originalPath; let isLast = $last) {
+          <div class="py-12">
+            <zd-article-card [post]="toFeedItem(post)" />
+          </div>
+          @if (!isLast) {
+            <hr />
+          }
         }
-      </ul>
+      </div>
     </section>
   `,
 })
@@ -84,7 +73,7 @@ export class TagPage implements OnInit {
 
         this.seo.update({
           title: `#${this.tagName()} — ZorphDark`,
-          description: `Entradas de ZorphDark etiquetadas con #${this.tagName()} (${list.length} artículos).`,
+          description: `Posts de ZorphDark etiquetados con #${this.tagName()} (${list.length}).`,
           path: `/etiqueta/${slug}/`,
           type: 'website',
           noindex: false,
@@ -101,7 +90,18 @@ export class TagPage implements OnInit {
       });
   }
 
-  formatDate(iso: string): string {
-    return formatSpanishDate(iso);
+  toFeedItem(post: PostSummary): FeedPostItem {
+    return {
+      title: post.title,
+      titleHtml: post.titleHtml,
+      slug: post.slug,
+      originalPath: post.originalPath,
+      date: post.date,
+      description: post.description,
+      excerptHtml: post.excerptHtml ?? `<p>${post.description}</p>`,
+      isTruncated: post.isTruncated ?? false,
+      tags: post.tags,
+      wordCount: post.wordCount,
+    };
   }
 }

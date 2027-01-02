@@ -20,11 +20,9 @@ test.describe('ZorphDark user journeys & technical SEO', () => {
     expect(jsonLd).toBeTruthy();
     expect(() => JSON.parse(jsonLd!)).not.toThrow();
 
-    // Load page-2.json via manual fallback button
-    const loadMore = page.getByRole('button', { name: /Cargar más/i });
-    await loadMore.scrollIntoViewIfNeeded();
-    await loadMore.click();
-    await expect.poll(async () => page.locator('article').count()).toBeGreaterThanOrEqual(24);
+    // Load page-2.json via infinite scroll IntersectionObserver
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await expect.poll(async () => page.locator('article').count(), { timeout: 10000 }).toBeGreaterThanOrEqual(24);
     expect(errors).toEqual([]);
   });
 
@@ -32,7 +30,7 @@ test.describe('ZorphDark user journeys & technical SEO', () => {
     await page.goto('/archivo/');
     await expect(page.locator('h1')).toHaveText(/Archivo/i);
     await page.goto('/2025/');
-    const firstPostHref = await page.locator('ul li a').first().getAttribute('href');
+    const firstPostHref = await page.locator('article h2 a').first().getAttribute('href');
     expect(firstPostHref).toMatch(/^\/\d{4}\/\d{2}\/.+\.html$/);
 
     const resp = await page.goto(firstPostHref!);
@@ -51,6 +49,12 @@ test.describe('ZorphDark user journeys & technical SEO', () => {
     const tagResp = await page.goto('/etiqueta/ciencia-ficcion/');
     expect(tagResp?.status()).toBe(200);
     await expect(page.locator('h1')).toContainText('#');
+
+    const contactResp = await page.goto('/p/me.html');
+    expect(contactResp?.status()).toBe(200);
+    const contactForm = page.locator('form[toolname="send_contact_message"]');
+    await expect(contactForm).toBeVisible();
+    await expect(contactForm).not.toHaveAttribute('toolautosubmit', '');
   });
 
   test('missing route returns real HTTP 404 and SPA navigation clears noindex meta', async ({ page }) => {
@@ -81,9 +85,14 @@ test.describe('ZorphDark user journeys & technical SEO', () => {
     const llms = await request.get('/llms.txt');
     expect(llms.status()).toBe(200);
     expect(await llms.text()).toContain('# ZorphDark');
+
+    const ard = await request.get('/.well-known/ard.json');
+    expect(ard.status()).toBe(200);
+    const ardJson = await ard.json() as { entries?: unknown[] };
+    expect(Array.isArray(ardJson.entries) && ardJson.entries.length > 0).toBe(true);
   });
 
-  test('Pagefind search dialog loads and returns results under production CSP', async ({ page }) => {
+  test('Pagefind inline archive search loads and returns results under production CSP', async ({ page }) => {
     const cspErrors: string[] = [];
     page.on('console', (msg) => {
       if (msg.type() === 'error' && /content security policy|wasm/i.test(msg.text())) {
@@ -91,26 +100,25 @@ test.describe('ZorphDark user journeys & technical SEO', () => {
       }
     });
 
-    const resp = await page.goto('/');
+    const resp = await page.goto('/archivo/');
     expect(resp?.headers()['content-security-policy']).toContain("'wasm-unsafe-eval'");
 
-    await page.getByRole('button', { name: /Buscar/i }).click();
-    const input = page.locator('#zd-search-input');
+    const input = page.locator('#zd-archive-search');
     await expect(input).toBeVisible();
     await input.fill('ciencia');
-    await expect(page.locator('dialog ul li a').first()).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('ul li a[href*="ciencia"], ul li a[href^="/20"]').first()).toBeVisible({ timeout: 10000 });
     expect(cspErrors).toEqual([]);
   });
 
   test('hero chevron scrolls to recent posts and reveals the single-line CC footer', async ({ page }) => {
     await page.goto('/');
-    const footer = page.locator('footer');
+    const footer = page.locator('zd-footer footer');
     await expect(footer).toHaveAttribute('inert', '');
 
-    await page.getByRole('link', { name: 'Desplazarse a más entradas' }).click();
+    await page.getByRole('link', { name: 'Desplazarse a más posts' }).click();
     await expect.poll(async () => page.evaluate(() => window.scrollY)).toBeGreaterThan(100);
     await expect(footer).not.toHaveAttribute('inert', '');
-    await expect(footer.getByRole('link', { name: /Creative Commons/i })).toHaveAttribute(
+    await expect(footer.getByRole('link', { name: /Creative Commons/i }).first()).toHaveAttribute(
       'href',
       '/2008/12/aqu-usted-es-libre-de.html',
     );

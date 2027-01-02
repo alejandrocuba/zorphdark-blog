@@ -38,7 +38,8 @@
 
   a:focus-visible,
   button:focus-visible,
-  input:focus-visible {
+  input:focus-visible,
+  textarea:focus-visible {
     outline: 2px solid var(--zd-focus-ring);
     outline-offset: 3px;
     border-radius: var(--zd-radius-sm);
@@ -74,11 +75,38 @@
   padding-inline: 1.25rem;
 }
 
+.zd-brand-wordmark {
+  font-family: var(--zd-font-display);
+  font-weight: 400;
+  font-size: 1.55rem;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
 .zd-display-title {
   font-family: var(--zd-font-display);
   font-weight: 400;
   font-size: clamp(2.1rem, 4.8vw, 3rem);
   line-height: 1.12;
+  color: var(--zd-text-primary);
+}
+
+.zd-section-title {
+  font-family: var(--zd-font-sans);
+  font-weight: 600;
+  font-size: clamp(1.45rem, 2.4vw, 1.75rem);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--zd-text-primary);
+}
+
+.zd-eyebrow-heading {
+  font-family: var(--zd-font-display);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.55rem;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
   color: var(--zd-text-primary);
 }
 
@@ -131,6 +159,7 @@
   border: 0;
   text-align: right;
   color: var(--zd-text-primary);
+  font-style: italic;
   font-size: 1.0625rem;
   line-height: 1.6;
 }
@@ -317,24 +346,6 @@
   }
 }
 
-/* Native search dialog */
-dialog.zd-search-dialog {
-  width: min(92vw, 38rem);
-  max-height: 82vh;
-  margin: 8vh auto auto;
-  padding: 0;
-  border: 1px solid var(--zd-border-strong);
-  border-radius: var(--zd-radius-md);
-  background-color: var(--zd-bg-surface);
-  color: var(--zd-text-primary);
-  box-shadow: var(--zd-shadow-dialog);
-}
-
-dialog.zd-search-dialog::backdrop {
-  background-color: var(--zd-bg-overlay);
-  backdrop-filter: blur(4px);
-}
-
 /* Skip link for keyboard accessibility */
 .zd-skip-link {
   position: fixed;
@@ -351,5 +362,40 @@ dialog.zd-search-dialog::backdrop {
 
 .zd-skip-link:focus {
   top: 1rem;
+}
+
+.zd-search-excerpt mark {
+  background: transparent;
+  color: var(--zd-text-primary);
+  font-weight: 600;
+}
+
+.zd-button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0 1.25rem;
+  border: 1px solid var(--zd-border-strong);
+  border-radius: 0;
+  background-color: var(--zd-bg-surface);
+  color: var(--zd-text-primary);
+  font-family: var(--zd-font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.zd-button:hover:not(:disabled) {
+  border-color: var(--zd-accent-sage);
+  color: var(--zd-accent-sage);
+}
+
+.zd-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
 }
 }

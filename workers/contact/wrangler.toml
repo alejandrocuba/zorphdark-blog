@@ -1,0 +1,27 @@
+name = "zorphdark-contact"
+main = "src/index.ts"
+compatibility_date = "2027-01-02"
+workers_dev = false
+preview_urls = false
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+
+[[routes]]
+pattern = "www.zorphdark.com/api/contact"
+zone_name = "zorphdark.com"
+
+[vars]
+ALLOWED_ORIGIN = "https://www.zorphdark.com"
+TURNSTILE_HOSTNAMES = "www.zorphdark.com"
+DESTINATION_EMAIL = "hola@zorphdark.com"
+
+# Native Cloudflare Email Routing / Email Sending binding (sends only to verified destination addresses).
+# Required secret: `npx wrangler secret put TURNSTILE_SECRET`
+# Configure a Cloudflare WAF Rate Limiting rule on www.zorphdark.com/api/contact
+# (e.g. 5 POST requests / minute per IP) in the dashboard to protect this endpoint.
+[[send_email]]
+name = "CONTACT_MAIL"

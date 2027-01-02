@@ -2,7 +2,7 @@
 title: Sucesión de Martíes
 slug: sucesion-de-marties
 date: '2024-11-23T16:51:00.007Z'
-updated: '2024-11-23T17:09:06.065Z'
+updated: '2027-01-02T09:30:35.582Z'
 description: Foto de José Martí posando junto a la familia del pintor venezolano Juan Peoli, compartida por El Matarrelatos . Martí nació cuando la variación de la luz…
 tags:
 - historia
@@ -13,7 +13,7 @@ tags:
 ---
 
 <figure>
-<a href="https://www.instagram.com/p/DBjZQU0t9gN"><img alt="" decoding="async" height="1200" loading="lazy" src="/images/posts/4988113547e1d135.webp" width="1200"/></a>
+<a href="https://www.instagram.com/p/DBjZQU0t9gN" rel="noopener noreferrer" target="_blank"><img alt="Foto de José Martí posando junto a la familia del pintor venezolano Juan Peoli" decoding="async" height="1200" loading="lazy" src="/images/posts/4988113547e1d135.webp" width="1200"/></a>
 <figcaption>Foto de José Martí posando junto a la familia del pintor venezolano Juan Peoli, compartida por <a href="https://www.instagram.com/p/DBjZQU0t9gN" rel="noopener noreferrer" target="_blank">El Matarrelatos</a>.</figcaption>
 </figure>
 <p>Martí nació cuando la variación de la luz comenzaba a ser capturada en tonos grisáceos de cloruro de plata sobre <a href="https://www.zorphdark.com/2009/11/daguerrotipo.html">placas metálicas</a> y de vidrio.</p>
