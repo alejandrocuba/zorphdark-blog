@@ -3,12 +3,17 @@ import { DOCUMENT } from '@angular/common';
 import { Meta, Title } from '@angular/platform-browser';
 import { CANONICAL_ORIGIN, buildCanonicalUrl } from '../data/slug-utils';
 
+export const DEFAULT_OG_IMAGE = `${CANONICAL_ORIGIN}/images/og-default.png`;
+export const DEFAULT_OG_IMAGE_WIDTH = '1200';
+export const DEFAULT_OG_IMAGE_HEIGHT = '630';
+
 export interface SeoPayload {
   title: string;
   description: string;
   path: string;
   type?: 'website' | 'article';
   image?: string;
+  imageAlt?: string;
   noindex?: boolean;
   publishedTime?: string;
   modifiedTime?: string;
@@ -25,12 +30,14 @@ export class SeoMeta {
   private readonly titleService = inject(Title);
   private readonly meta = inject(Meta);
 
-  private readonly defaultImage = `${CANONICAL_ORIGIN}/images/og-default.png`;
+  private readonly defaultImage = DEFAULT_OG_IMAGE;
   private readonly jsonLdId = 'zorphdark-jsonld';
 
   update(payload: SeoPayload): void {
     const canonical = buildCanonicalUrl(payload.path);
     const ogImage = payload.image || this.defaultImage;
+    const isDefaultImage = ogImage === this.defaultImage;
+    const ogImageAlt = payload.imageAlt || payload.title;
     const ogType = payload.type || 'website';
 
     this.titleService.setTitle(payload.title);
@@ -52,12 +59,22 @@ export class SeoMeta {
     this.meta.updateTag({ property: 'og:description', content: payload.description });
     this.meta.updateTag({ property: 'og:url', content: canonical });
     this.meta.updateTag({ property: 'og:image', content: ogImage });
+    this.meta.updateTag({ property: 'og:image:alt', content: ogImageAlt });
+
+    if (isDefaultImage) {
+      this.meta.updateTag({ property: 'og:image:width', content: DEFAULT_OG_IMAGE_WIDTH });
+      this.meta.updateTag({ property: 'og:image:height', content: DEFAULT_OG_IMAGE_HEIGHT });
+    } else {
+      this.meta.removeTag('property="og:image:width"');
+      this.meta.removeTag('property="og:image:height"');
+    }
 
     // Twitter / X Cards
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
     this.meta.updateTag({ name: 'twitter:title', content: payload.title });
     this.meta.updateTag({ name: 'twitter:description', content: payload.description });
     this.meta.updateTag({ name: 'twitter:image', content: ogImage });
+    this.meta.updateTag({ name: 'twitter:image:alt', content: ogImageAlt });
 
     if (ogType === 'article' && payload.publishedTime) {
       this.meta.updateTag({ property: 'article:published_time', content: payload.publishedTime });

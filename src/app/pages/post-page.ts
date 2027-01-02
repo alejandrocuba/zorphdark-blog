@@ -4,10 +4,26 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DomSanitizer, type SafeHtml } from '@angular/platform-browser';
 import type { FullPost, LegacyComment, PostNavLink, TagRef } from '../data/content.model';
 import { CANONICAL_ORIGIN } from '../data/slug-utils';
-import { SeoMeta } from '../layout/seo-meta';
+import { DEFAULT_OG_IMAGE, SeoMeta } from '../layout/seo-meta';
 import { ArticleHeader } from '../ui/article-header';
 import { CommentsSection } from '../ui/comments-section';
 import { NotFoundPage } from './not-found-page';
+
+export function extractFirstImageUrl(html: string): string | null {
+  for (const match of html.matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["']/gi)) {
+    const raw = match[1]?.trim();
+    if (!raw || /^data:/i.test(raw)) {
+      continue;
+    }
+    if (raw.startsWith('/')) {
+      return `${CANONICAL_ORIGIN}${raw}`;
+    }
+    if (/^https:\/\//i.test(raw)) {
+      return raw;
+    }
+  }
+  return null;
+}
 
 @Component({
   selector: 'zd-post-page',
@@ -97,11 +113,15 @@ export class PostPage implements OnInit {
       this.adjacent.set(resolved?.adjacent ?? { prev: null, next: null });
       this.comments.set(resolved?.comments ?? []);
 
+      const postImage = extractFirstImageUrl(entry.contentHtml) ?? DEFAULT_OG_IMAGE;
+
       this.seo.update({
         title: `${entry.title} — ZorphDark`,
         description: entry.description,
         path: entry.originalPath,
         type: 'article',
+        image: postImage,
+        imageAlt: entry.title,
         noindex: false,
         publishedTime: entry.date,
         modifiedTime: entry.updated || entry.date,
@@ -111,6 +131,7 @@ export class PostPage implements OnInit {
             '@type': 'BlogPosting',
             headline: entry.title,
             description: entry.description,
+            image: postImage,
             datePublished: entry.date,
             dateModified: entry.updated || entry.date,
             inLanguage: 'es',
@@ -125,6 +146,12 @@ export class PostPage implements OnInit {
               '@type': 'Organization',
               name: 'ZorphDark',
               url: `${CANONICAL_ORIGIN}/`,
+              logo: {
+                '@type': 'ImageObject',
+                url: `${CANONICAL_ORIGIN}/icon-512.png`,
+                width: 512,
+                height: 512,
+              },
             },
           },
           {

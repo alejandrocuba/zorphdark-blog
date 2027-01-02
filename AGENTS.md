@@ -17,5 +17,5 @@ Inherits [AGENTS.core.md](AGENTS.core.md). Human overview and commands: [README.
 - **Structure**: `src/app/{data,layout,ui,pages}/`, `src/styles/tokens.css`, `scripts/{build-content,new-post,postbuild,serve-dist,check-bundle-budget}.mjs`, `public/{_headers,_redirects,robots.txt}`.
 - **Naming**: English code/filenames/comments. No `.component.ts`, `.service.ts`, or `.directive.ts` suffixes (keep `.model.ts`).
 - **Styling**: Zero hex literals outside `src/styles/tokens.css` (explicit exception: `<meta name="theme-color">` and the critical anti-FOUC `<style>` block in `index.html`, which execute before external CSS loads).
-- **Routing & SEO**: Exact `/YYYY/MM/slug.html` and `/p/slug.html` (HTTP 200, no trailing slash); physical `dist/analog/public/404.html`; GA4 `G-327630778` only.
+- **Routing & SEO**: Exact `/YYYY/MM/slug.html` and `/p/slug.html` (HTTP 200, no trailing slash); physical `dist/analog/public/404.html`; no GA4 (Cloudflare Web Analytics + Search Console).
 - **Dependencies**: Never hardcode versions from memory — query `pnpm view <pkg> version peerDependencies` or scaffold with `pnpm create analog@latest`.

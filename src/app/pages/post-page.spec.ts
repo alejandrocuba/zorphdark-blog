@@ -1,12 +1,25 @@
 import { TestBed } from '@angular/core/testing';
+import { DOCUMENT } from '@angular/common';
 import { ActivatedRoute, provideRouter } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
 import { describe, expect, it } from 'vitest';
 import { ensureTestBed } from '../../test-setup';
-import { PostPage } from './post-page';
+import { PostPage, extractFirstImageUrl } from './post-page';
+
+describe('extractFirstImageUrl', () => {
+  it('resolves relative local images and skips data URIs', () => {
+    expect(extractFirstImageUrl('<p>Hello</p><img src="/images/posts/pic.webp" alt="x">')).toBe(
+      'https://www.zorphdark.com/images/posts/pic.webp',
+    );
+    expect(extractFirstImageUrl('<img src="data:image/png;base64,abc"><img src="https://example.com/a.webp">')).toBe(
+      'https://example.com/a.webp',
+    );
+    expect(extractFirstImageUrl('<p>No images</p>')).toBeNull();
+  });
+});
 
 describe('PostPage', () => {
-  it('renders resolved article, adjacent navigation links, and comments', async () => {
+  it('renders resolved article, adjacent navigation links, comments, and BlogPosting image JSON-LD', async () => {
     ensureTestBed();
     const data$ = new BehaviorSubject({
       resolved: {
@@ -24,7 +37,7 @@ describe('PostPage', () => {
           wordCount: 120,
           canonicalUrl: 'https://www.zorphdark.com/2025/05/ensayo-de-prueba.html',
           author: 'Alejandro Cuba Ruiz',
-          contentHtml: '<p>Cuerpo del ensayo</p>',
+          contentHtml: '<p>Cuerpo del ensayo</p><img src="/images/posts/hero.webp" alt="Hero">',
           commentKey: 'ensayo-de-prueba',
           commentCount: 1,
         },
@@ -60,5 +73,17 @@ describe('PostPage', () => {
     expect(el.querySelector('a[href="/2025/04/anterior.html"]')?.textContent).toContain('Anterior');
     expect(el.querySelector('a[href="/2025/06/siguiente.html"]')?.textContent).toContain('Siguiente');
     expect(el.textContent).toContain('Buen texto');
+
+    const doc = TestBed.inject(DOCUMENT);
+    const jsonLdRaw = doc.head.querySelector('script#zorphdark-jsonld')?.textContent ?? '[]';
+    const jsonLd = JSON.parse(jsonLdRaw) as Array<Record<string, unknown>>;
+    const posting = jsonLd.find((item) => item['@type'] === 'BlogPosting');
+    expect(posting?.['image']).toBe('https://www.zorphdark.com/images/posts/hero.webp');
+    expect((posting?.['publisher'] as Record<string, unknown>)?.['logo']).toEqual({
+      '@type': 'ImageObject',
+      url: 'https://www.zorphdark.com/icon-512.png',
+      width: 512,
+      height: 512,
+    });
   });
 });

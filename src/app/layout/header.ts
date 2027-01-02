@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, signal, viewChild } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { BrandMark } from './brand-mark';
 import { SearchDialog } from './search-dialog';
@@ -51,13 +51,33 @@ import { SearchDialog } from './search-dialog';
       </div>
     </header>
 
-    <zd-search-dialog #searchDialog />
+    @defer (when searchRequested()) {
+      <zd-search-dialog #searchDialog />
+    }
   `,
 })
 export class SiteHeader {
   private readonly searchDialog = viewChild<SearchDialog>('searchDialog');
+  readonly searchRequested = signal(false);
+  private pendingOpen = false;
+
+  constructor() {
+    effect(() => {
+      const dialog = this.searchDialog();
+      if (dialog && this.pendingOpen) {
+        this.pendingOpen = false;
+        void dialog.open();
+      }
+    });
+  }
 
   openSearch(): void {
-    void this.searchDialog()?.open();
+    const dialog = this.searchDialog();
+    if (dialog) {
+      void dialog.open();
+      return;
+    }
+    this.pendingOpen = true;
+    this.searchRequested.set(true);
   }
 }

@@ -61,7 +61,7 @@ describe('SeoMeta', () => {
     expect(nodes[0].textContent).toContain('"Two"');
   });
 
-  it('sets Twitter/X card meta tags', () => {
+  it('sets Twitter/X card meta tags and default OG image dimensions', () => {
     service.update({
       title: 'Card Test',
       description: 'Summary',
@@ -69,5 +69,21 @@ describe('SeoMeta', () => {
     });
     expect(doc.head.querySelector('meta[name="twitter:card"]')?.getAttribute('content')).toBe('summary_large_image');
     expect(doc.head.querySelector('meta[name="twitter:title"]')?.getAttribute('content')).toBe('Card Test');
+    expect(doc.head.querySelector('meta[property="og:image:alt"]')?.getAttribute('content')).toBe('Card Test');
+    expect(doc.head.querySelector('meta[name="twitter:image:alt"]')?.getAttribute('content')).toBe('Card Test');
+    expect(doc.head.querySelector('meta[property="og:image:width"]')?.getAttribute('content')).toBe('1200');
+    expect(doc.head.querySelector('meta[property="og:image:height"]')?.getAttribute('content')).toBe('630');
+
+    // Custom article image drops default width/height to avoid wrong aspect hints
+    service.update({
+      title: 'Custom Image',
+      description: 'Summary',
+      path: '/2025/01/custom.html',
+      image: 'https://www.zorphdark.com/images/posts/demo.webp',
+      imageAlt: 'Demo alt',
+    });
+    expect(doc.head.querySelector('meta[property="og:image:alt"]')?.getAttribute('content')).toBe('Demo alt');
+    expect(doc.head.querySelector('meta[property="og:image:width"]')).toBeNull();
+    expect(doc.head.querySelector('meta[property="og:image:height"]')).toBeNull();
   });
 });
