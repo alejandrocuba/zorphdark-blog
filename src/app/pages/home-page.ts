@@ -40,7 +40,7 @@ import { ArticleCard } from '../ui/article-card';
           width="1344"
           height="756"
           fetchpriority="high"
-          decoding="async"
+          decoding="sync"
           class="zd-hero-image will-change-[opacity,transform]"
           [class.transition-[opacity,transform]]="heroReady()"
           [class.duration-[600ms]]="heroReady()"
