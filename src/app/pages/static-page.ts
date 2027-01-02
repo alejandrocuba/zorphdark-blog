@@ -4,12 +4,13 @@ import { ActivatedRoute } from '@angular/router';
 import { DomSanitizer, type SafeHtml } from '@angular/platform-browser';
 import type { StaticPageContent } from '../data/content.model';
 import { SeoMeta } from '../layout/seo-meta';
+import { ContactForm } from '../ui/contact-form';
 import { NotFoundPage } from './not-found-page';
 
 @Component({
   selector: 'zd-static-page',
   standalone: true,
-  imports: [NotFoundPage],
+  imports: [ContactForm, NotFoundPage],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (page(); as entry) {
@@ -18,6 +19,11 @@ import { NotFoundPage } from './not-found-page';
           <h1 class="zd-display-title m-0">{{ entry.title }}</h1>
         </header>
         <div class="zd-prose" [innerHTML]="safeContent(entry.contentHtml)"></div>
+        @if (entry.slug === 'me') {
+          @defer (hydrate on viewport) {
+            <zd-contact-form />
+          }
+        }
       </article>
     } @else if (notFound()) {
       <zd-not-found-page />

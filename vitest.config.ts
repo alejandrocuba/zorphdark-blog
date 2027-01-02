@@ -10,6 +10,7 @@ export default defineConfig({
       '@angular/core',
       '@angular/common',
       '@angular/compiler',
+      '@angular/forms',
       '@angular/platform-browser',
       '@angular/router',
     ],
@@ -23,7 +24,7 @@ export default defineConfig({
     reporters: ['default'],
     server: {
       deps: {
-        inline: ['@angular/core', '@angular/common', '@angular/platform-browser', '@angular/router'],
+        inline: ['@angular/core', '@angular/common', '@angular/forms', '@angular/platform-browser', '@angular/router'],
       },
     },
   },
