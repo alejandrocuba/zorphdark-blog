@@ -13,4 +13,4 @@ wordCount: 38
 canonicalUrl: https://www.zorphdark.com/p/me.html
 ---
 
-<p>Si la entropía de la información asociada a estos enlaces excede el valor crítico de diferenciación entre máquinas y humanos, debe haber evidencia suficiente para afirmar que <strong><a href="https://about.me/zorphdark/">Alejandro Cuba Ruiz</a> se encuentra detrás de los contenidos generados</strong>.</p>
+<p>Si la entropía de la información asociada a estos enlaces excede el valor crítico de diferenciación entre máquinas y humanos, debe haber evidencia suficiente para afirmar que <a href="https://alejandrocuba.com">Alejandro Cuba Ruiz</a> se encuentra detrás de los contenidos generados.</p>
